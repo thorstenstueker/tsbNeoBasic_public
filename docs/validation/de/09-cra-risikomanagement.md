@@ -256,7 +256,8 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
   zum Erscheinen der nächsten LTS-Version.
 - Funktionen, die durch **NeoBasic Adds** hinzukommen (z. B. SQLite), haben eigene
   Sicherheitsupdates, soweit erforderlich. Für Anwender: [Versionen und Support](../../support.md).
-- **Jeder Kunde** bekommt die Wartungsreleases seiner LTS-Version 5 Jahre lang nach seinem Kauf
+- Die **Wartung je Kunde** ist von den Sicherheitsupdates getrennt und ändert deren Daten nicht:
+  Jeder Kunde bekommt die Wartungsreleases seiner LTS-Version 5 Jahre lang nach seinem Kauf
   bzw. 5 Jahre nach dem Ende seines Pflegezeitraums. Eine LTS-Version wird daher so lange
   gepflegt, bis der Zeitraum des letzten Kunden endet; ein Kunde, der spät in einer LTS-Linie
   kauft, hat die Zeit, ein Produkt auf die nächste umzustellen (Änderungsbewertung,
@@ -334,5 +335,5 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 
 1. Bereitstellung im Rahmen einer Geschäftstätigkeit: ab dem Verkaufsstart (Entscheidung 05.12.2026). Ab dann gilt der CRA für P1–P3.
 2. Kontaktadresse für Schwachstellenmeldungen (G7): security@stueker.org, festgelegt 2026-12-08 (`SECURITY.md`, Über-Fenster der IDE, `tsbneobasic --version`).
-3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version; für jeden Kunden 5 Jahre nach seinem Kauf bzw. nach dem Ende seines Pflegezeitraums (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
+3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version; davon getrennt die Wartung für jeden Kunden 5 Jahre nach seinem Kauf bzw. nach dem Ende seines Pflegezeitraums (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
 4. Verantwortliche Person für die Bewertung und die Freigabe im Prüfprotokoll.

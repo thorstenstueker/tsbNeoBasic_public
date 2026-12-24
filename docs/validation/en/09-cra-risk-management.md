@@ -250,7 +250,8 @@ building regulated products.
   after that only security updates are published, where required, until the next LTS version appears.
 - Functions added through **NeoBasic Adds** (e.g. SQLite) have security updates of their own, where
   required. For users: [Versions and support](../../support.md).
-- **Every customer** gets the maintenance releases of their LTS version for 5 years after their
+- **Maintenance per customer** is separate from the security updates and does not change their
+  dates: every customer gets the maintenance releases of their LTS version for 5 years after their
   purchase, or 5 years after the end of their maintenance period. An LTS version is therefore
   maintained until the period of its last customer ends; a customer who buys late in an LTS line
   has the time to move a product to the next one (change assessment, verification).
@@ -327,5 +328,5 @@ building regulated products.
 
 1. Making available in the course of a commercial activity: from the start of sales (decision 2026-12-05). From then on the CRA applies to P1–P3.
 2. Contact address for vulnerability reports (G7): security@stueker.org, set 2026-12-08 (`SECURITY.md`, IDE About, `tsbneobasic --version`).
-3. Support period: an LTS version every 5 years, updates for 5 years and security updates for another 5; yearly versions with new features, updates for one year, then security updates where required until the next LTS version; for every customer 5 years after their purchase or after the end of their maintenance period (section 7) (decision 2026-12-06, changed 2026-12-09 and 2026-12-24).
+3. Support period: an LTS version every 5 years, updates for 5 years and security updates for another 5; yearly versions with new features, updates for one year, then security updates where required until the next LTS version; separate from this, maintenance for every customer for 5 years after their purchase or after the end of their maintenance period (section 7) (decision 2026-12-06, changed 2026-12-09 and 2026-12-24).
 4. Person responsible for the assessment and the release in the review log.

@@ -250,28 +250,20 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 - **Erste LTS-Version: 27.1.0**, erschienen am 24.12.2026.
 - Jede LTS-Version bekommt **5 Jahre** lang Updates (Fehlerbehebungen, Sicherheitskorrekturen und
   Anpassungen, die die Werkzeugkette nutzbar halten, z. B. an ein neues Xcode oder Android-SDK) und
-  danach **weitere 5 Jahre Sicherheitsupdates**. Die Updates sind im Kaufpreis enthalten; die
-  Sicherheitsupdates danach bekommen auch Kunden, die keine Wartung buchen. Neue Funktionen gehören
-  nicht dazu.
+  danach **weitere 5 Jahre Sicherheitsupdates**. Die Sicherheitsupdates nach den
+  ersten 5 Jahren bekommen auch Kunden, die keine Wartung buchen. Neue Funktionen gehören nicht dazu.
 - Neue Funktionen kommen in neuen **Jahresversionen**. Eine Jahresversion hat **ein Jahr**
   Update-Support; danach werden nur noch Sicherheitsupdates veröffentlicht, soweit erforderlich, bis
   zum Erscheinen der nächsten LTS-Version.
 - Funktionen, die durch **NeoBasic Adds** hinzukommen (z. B. SQLite), haben eigene
   Sicherheitsupdates, soweit erforderlich. Für Anwender: [Versionen und Support](../../support.md).
-- Die **Wartung je Kunde** ist kostenpflichtig, von den Sicherheitsupdates getrennt und ändert deren
-  Daten nicht: Der Kunde bekommt die Wartungsreleases seiner LTS-Version 5 Jahre lang nach seinem Kauf
-  bzw. 5 Jahre nach dem Ende seines Pflegezeitraums. Eine LTS-Version wird daher so lange
-  gepflegt, bis der Zeitraum des letzten Kunden endet; ein Kunde, der spät in einer LTS-Linie
-  kauft, hat die Zeit, ein Produkt auf die nächste umzustellen (Änderungsbewertung,
-  Verifizierung).
 - Jede Sicherheitskorrektur bleibt mindestens 10 Jahre nach ihrem Erscheinen verfügbar
   (Art. 13 Abs. 9); die Pakete einer LTS-Version bleiben verfügbar, so dass ein Produkt auch
   später mit dem Paket bitgleich nachgebaut werden kann, mit dem es gebaut wurde.
 - Der Unterstützungszeitraum einer LTS-Version im Sinne des CRA beginnt, wenn die Version zum
   ersten Mal angeboten wird: eigenständige Software wird mit dem ersten Angebot einer Version in
   Verkehr gebracht, gleich wann eine Kopie gekauft wird (Leitlinie der Kommission C(2026) 5252,
-  Nr. 13–15); er beträgt mindestens 5 Jahre. Der Zeitraum je Kunde geht darüber hinaus und ist
-  eine Zusage von tsbSoftware. Updates, die keine wesentliche Änderung sind, verschieben das Datum
+  Nr. 13–15); er beträgt mindestens 5 Jahre. Updates, die keine wesentliche Änderung sind, verschieben das Datum
   nicht; eine wesentliche Änderung braucht einen eigenen erklärten Unterstützungszeitraum
   (Nr. 128–135), darum bleiben die Ergänzungen innerhalb einer LTS-Version klein.
 - Warum 5 Jahre (erwartete Nutzungsdauer, Art. 13 Abs. 8): eine Werkzeugkette bleibt nicht länger
@@ -280,8 +272,7 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
   Gründen der Cybersicherheit Softwareänderungen.
 - Die Updates einer LTS-Version enden **5 Jahre**, ihre Sicherheitsupdates **10 Jahre nach ihrem
   Erscheinen** (Monat und Jahr): für 27.1.0 **Dezember 2031** und **Dezember 2036**. Die Daten stehen
-  in den Versionshinweisen und in `SECURITY.md`. Das Enddatum der Wartung je Kunde wird ihm beim
-  Kauf genannt (Art. 13 Abs. 19).
+  in den Versionshinweisen und in `SECURITY.md`.
 
 ## 8 Wiederholung
 
@@ -337,5 +328,5 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 
 1. Bereitstellung im Rahmen einer Geschäftstätigkeit: ab dem Verkaufsstart (Entscheidung 05.12.2026). Ab dann gilt der CRA für P1–P3.
 2. Kontaktadresse für Schwachstellenmeldungen (G7): security@stueker.org, festgelegt 2026-12-08 (`SECURITY.md`, Über-Fenster der IDE, `tsbneobasic --version`).
-3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version; davon getrennt die kostenpflichtige Wartung je Kunde 5 Jahre nach seinem Kauf bzw. nach dem Ende seines Pflegezeitraums (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
+3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
 4. Verantwortliche Person für die Bewertung und die Freigabe im Prüfprotokoll.

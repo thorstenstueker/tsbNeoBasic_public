@@ -245,24 +245,19 @@ building regulated products.
 - **First LTS version: 27.1.0**, released 2026-12-24.
 - Each LTS version gets updates for **5 years** (bug fixes, security fixes and adjustments that keep
   the toolchain usable, e.g. to a new Xcode or Android SDK) and **security updates for another
-  5 years**. The updates are included in the purchase price; the security updates after them are
+  5 years**. The security updates after the first 5 years are
   also for customers who do not book maintenance. New features are not part of them.
 - New features come in new **yearly versions**. A yearly version has update support for **one year**;
   after that only security updates are published, where required, until the next LTS version appears.
 - Functions added through **NeoBasic Adds** (e.g. SQLite) have security updates of their own, where
   required. For users: [Versions and support](../../support.md).
-- **Maintenance per customer** is a paid service, separate from the security updates, and does not
-  change their dates: the customer gets the maintenance releases of their LTS version for 5 years after their
-  purchase, or 5 years after the end of their maintenance period. An LTS version is therefore
-  maintained until the period of its last customer ends; a customer who buys late in an LTS line
-  has the time to move a product to the next one (change assessment, verification).
 - Every security fix stays available for at least 10 years after it appeared (Art. 13(9)); the
   packages of an LTS version stay available, so a product can still be rebuilt bit-identically
   with the package it was built with.
 - The support period of an LTS version in the sense of the CRA starts when the version is first
   offered: standalone software is placed on the market with the first offering of a version,
   whenever a copy is bought (Commission guidance C(2026) 5252, points 13–15); it is at least
-  5 years. The period per customer goes beyond it and is a commitment of tsbSoftware. Updates
+  5 years. Updates
   that are no substantial modification do not move this date; a substantial modification needs
   its own declared support period (points 128–135), so the additions within an LTS version stay
   small.
@@ -272,8 +267,7 @@ building regulated products.
   time.
 - The updates of an LTS version end **5 years** and its security updates **10 years after its
   release** (month and year): for 27.1.0 **December 2031** and **December 2036**. The dates are stated
-  in the release notes and in `SECURITY.md`. The end date of maintenance per customer is stated
-  to them at purchase (Art. 13(19)).
+  in the release notes and in `SECURITY.md`.
 
 ## 8 Repetition
 
@@ -329,5 +323,5 @@ building regulated products.
 
 1. Making available in the course of a commercial activity: from the start of sales (decision 2026-12-05). From then on the CRA applies to P1–P3.
 2. Contact address for vulnerability reports (G7): security@stueker.org, set 2026-12-08 (`SECURITY.md`, IDE About, `tsbneobasic --version`).
-3. Support period: an LTS version every 5 years, updates for 5 years and security updates for another 5; yearly versions with new features, updates for one year, then security updates where required until the next LTS version; separate from this, paid maintenance per customer for 5 years after their purchase or after the end of their maintenance period (section 7) (decision 2026-12-06, changed 2026-12-09 and 2026-12-24).
+3. Support period: an LTS version every 5 years, updates for 5 years and security updates for another 5; yearly versions with new features, updates for one year, then security updates where required until the next LTS version (section 7) (decision 2026-12-06, changed 2026-12-09 and 2026-12-24).
 4. Person responsible for the assessment and the release in the review log.

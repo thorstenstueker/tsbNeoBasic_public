@@ -17,6 +17,8 @@
   published, where they are required, and these end when the next LTS version appears.
 - **NeoBasic Adds:** functions added to a project through NeoBasic Adds, such as SQLite, are not part of
   these periods. They get security updates of their own where required.
+- **Maintenance** is a separate service that is charged for. It has nothing to do with the security
+  updates and does not change their dates.
 
 A program contains the runtime of the version it was built with. An update reaches the program when
 it is built again with the updated version.
@@ -42,6 +44,8 @@ Langzeitunterstützung (LTS).**
 - **NeoBasic Adds:** Funktionen, die durch NeoBasic Adds zu einem Projekt hinzukommen, zum
   Beispiel SQLite, gehören nicht zu diesen Zeiträumen. Sie bekommen eigene Sicherheitsupdates, soweit
   erforderlich.
+- **Wartung** ist eine eigene, kostenpflichtige Leistung. Sie hat mit den Sicherheitsupdates nichts zu
+  tun und ändert deren Daten nicht.
 
 Ein Programm enthält die Laufzeit der Version, mit der es gebaut wurde. Ein Update erreicht das
 Programm, wenn es mit der aktualisierten Version neu gebaut wird.

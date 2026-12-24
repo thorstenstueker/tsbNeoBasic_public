@@ -1,0 +1,7 @@
+﻿Element;Text / Inhalt;Schriftstil / Typografie;Primärfarbe (Hex);Sekundärfarbe (Hex);Beschreibung
+Haupttitel;tsbNeoBasic;Moderne Sans-Serif (tsb leicht/normal, NeoBasic fett);#0A2540;#2B88D8;Markenname für die Programmiersprache tsbNeoBasic
+Slogan / Untertitel;Modern BASIC for a Modern World;Klare geometrische Sans-Serif (Regular);#1E293B;;Unterzeile unterhalb des Haupttitels
+Icon - Emblem / Kreis;Kreisförmiger Hintergrund;Metallischer / glänzender Gradient-Ring;#08203E;#1D5B9E;Dunkelblauer Kreis als Rahmen für das Symbol
+Icon - Monogramm 'N';Stilisiertes N;Geometrische Vektorform mit abgerundeten Ecken;#0078D7;#38BDF8;Steht für 'Neo', integriert im Zentrum des Emblems
+Icon - Blitz / Pfeil;Diagonaler Blitz / Aufwärtspfeil;Dynamische Vektorform mit Farbverlauf;#F59E0B;#FDE047;Symbolisiert Geschwindigkeit, Compiler-Performance und Moderne
+Hintergrund;Fläche;Subtiler radialer Verlauf;#FFFFFF;#E2E8F0;Heller Hintergrund für hohen Kontrast

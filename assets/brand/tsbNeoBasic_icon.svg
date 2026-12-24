@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Metallischer Ring: #08203E / #1D5B9E mit Glanzlichtern -->
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BFD9F5"/>
+      <stop offset="0.25" stop-color="#1D5B9E"/>
+      <stop offset="0.5" stop-color="#08203E"/>
+      <stop offset="0.72" stop-color="#5B93D1"/>
+      <stop offset="1" stop-color="#08203E"/>
+    </linearGradient>
+    <!-- Innere Kreisfläche -->
+    <radialGradient id="disc" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#1D5B9E"/>
+      <stop offset="1" stop-color="#08203E"/>
+    </radialGradient>
+    <!-- Monogramm N: #0078D7 -> #38BDF8 -->
+    <linearGradient id="n" gradientUnits="userSpaceOnUse" x1="160" y1="370" x2="352" y2="142">
+      <stop offset="0" stop-color="#0078D7"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <!-- Blitz: #F59E0B -> #FDE047 -->
+    <linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="124" y1="416" x2="392" y2="100">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#FDE047"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem / Kreis -->
+  <circle cx="256" cy="256" r="250" fill="url(#ring)"/>
+  <circle cx="256" cy="256" r="222" fill="url(#disc)"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#08203E" stroke-width="4" stroke-opacity="0.6"/>
+
+  <!-- Monogramm 'N' mit abgerundeten Ecken -->
+  <path d="M168 360 V152 L344 360 V152" fill="none" stroke="url(#n)"
+        stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Blitz / Aufwärtspfeil diagonal -->
+  <path d="M392 92 L186 292 L254 292 L120 428 L362 222 L302 222 Z"
+        fill="url(#bolt)" stroke="#08203E" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/>
+
+  <!-- Glanzlicht -->
+  <ellipse cx="256" cy="150" rx="180" ry="104" fill="url(#gloss)"/>
+</svg>

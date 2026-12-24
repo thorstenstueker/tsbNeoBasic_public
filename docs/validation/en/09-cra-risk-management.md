@@ -245,8 +245,8 @@ building regulated products.
 - **First LTS version: 27.1.0**, released 2026-12-24.
 - Each LTS version gets updates for **5 years** (bug fixes, security fixes and adjustments that keep
   the toolchain usable, e.g. to a new Xcode or Android SDK) and **security updates for another
-  5 years**. The security updates after the first 5 years are
-  also for customers who do not book maintenance. New features are not part of them.
+  5 years**. From the end of maintenance the customer gets
+  security updates for another 5 years. New features are not part of them.
 - New features come in new **yearly versions**. A yearly version has update support for **one year**;
   after that only security updates are published, where required, until the next LTS version appears.
 - Functions added through **NeoBasic Adds** (e.g. SQLite) have security updates of their own, where

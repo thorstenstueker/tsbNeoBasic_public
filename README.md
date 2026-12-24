@@ -184,6 +184,9 @@ The documentation is in [docs/](docs/README.md):
 
 ## License notes
 
+Everything that is not explicitly placed under a different license is subject to the commercial EULA
+of tsbSoftware; its text will follow. See [LICENSE.md](LICENSE.md).
+
 Programs built with tsbNeoBasic statically link the runtime and with it the libraries listed in
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) – all permissive licenses (no copyleft), so
 closed-source programs are fine; ship the copyright notices with your program.

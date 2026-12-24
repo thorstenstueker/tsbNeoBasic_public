@@ -45,6 +45,14 @@ copied or used for other purposes without permission.
 
 Contact tsbSoftware for either.
 
+## Versions and support
+
+**27.1.0 is the first version with long-term support (LTS):** updates until December 2031, after that
+security updates until December 2036. New features come in new yearly versions, which get updates for
+one year and after that only security updates, where required, until the next LTS version appears.
+Functions added through NeoBasic Adds, such as SQLite, get security updates of their own where required.
+See [Versions and support](docs/support.md) (English and German).
+
 ## Why things may differ
 
 tsbNeoBasic was developed out of our own work: the compiler was built and tested against about

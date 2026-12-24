@@ -243,14 +243,19 @@ Sicherheit von P1–P3 beeinträchtigen (z. B. manipulierte Pakete im Repository
 
 ## 7 Unterstützungszeitraum (Art. 13 Abs. 8)
 
-Festgelegt durch tsbSoftware (06.12.2026, geändert 09.12.2026): **Versionen mit
+Festgelegt durch tsbSoftware (06.12.2026, geändert 09.12.2026 und 24.12.2026): **Versionen mit
 Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 
 - Alle **5 Jahre** erscheint eine neue LTS-Version.
-- Jede LTS-Version bekommt **5 Jahre** lang Wartungsreleases: Fehlerbehebungen,
-  Sicherheitskorrekturen und die kleinen Ergänzungen, die die Werkzeugkette nutzbar halten: neue
-  Plattformversionen (z. B. ein neues Xcode für iOS, ein neues Android-SDK), neue
-  Mikrocontroller, kleine Funktionen. Große neue Funktionen kommen mit der nächsten LTS-Version.
+- **Erste LTS-Version: 27.1.0**, erschienen am 24.12.2026.
+- Jede LTS-Version bekommt **5 Jahre** lang Updates (Fehlerbehebungen, Sicherheitskorrekturen und
+  Anpassungen, die die Werkzeugkette nutzbar halten, z. B. an ein neues Xcode oder Android-SDK) und
+  danach **weitere 5 Jahre Sicherheitsupdates**. Neue Funktionen gehören nicht dazu.
+- Neue Funktionen kommen in neuen **Jahresversionen**. Eine Jahresversion hat **ein Jahr**
+  Update-Support; danach werden nur noch Sicherheitsupdates veröffentlicht, soweit erforderlich, bis
+  zum Erscheinen der nächsten LTS-Version.
+- Funktionen, die durch **NeoBasic Adds** hinzukommen (z. B. SQLite), haben eigene
+  Sicherheitsupdates, soweit erforderlich. Für Anwender: [Versionen und Support](../../support.md).
 - **Jeder Kunde** bekommt die Wartungsreleases seiner LTS-Version 5 Jahre lang nach seinem Kauf
   bzw. 5 Jahre nach dem Ende seines Pflegezeitraums. Eine LTS-Version wird daher so lange
   gepflegt, bis der Zeitraum des letzten Kunden endet; ein Kunde, der spät in einer LTS-Linie
@@ -270,7 +275,8 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
   unverändert nutzbar – die Plattformen ändern sich (ein neues Xcode für iOS-Versionen,
   Android-SDK, Betriebssysteme), und die damit gebauten Produkte bekommen in dieser Zeit aus
   Gründen der Cybersicherheit Softwareänderungen.
-- Das Enddatum einer LTS-Version ist **5 Jahre nach ihrem Erscheinen** (Monat und Jahr); es steht
+- Die Updates einer LTS-Version enden **5 Jahre**, ihre Sicherheitsupdates **10 Jahre nach ihrem
+  Erscheinen** (Monat und Jahr): für 27.1.0 **Dezember 2031** und **Dezember 2036**. Die Daten stehen
   in den Versionshinweisen und in `SECURITY.md`. Das Enddatum der Wartung je Kunde wird ihm beim
   Kauf genannt (Art. 13 Abs. 19).
 
@@ -328,5 +334,5 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 
 1. Bereitstellung im Rahmen einer Geschäftstätigkeit: ab dem Verkaufsstart (Entscheidung 05.12.2026). Ab dann gilt der CRA für P1–P3.
 2. Kontaktadresse für Schwachstellenmeldungen (G7): security@stueker.org, festgelegt 2026-12-08 (`SECURITY.md`, Über-Fenster der IDE, `tsbneobasic --version`).
-3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, Wartungsreleases 5 Jahre; für jeden Kunden 5 Jahre nach seinem Kauf bzw. nach dem Ende seines Pflegezeitraums (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026).
+3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version; für jeden Kunden 5 Jahre nach seinem Kauf bzw. nach dem Ende seines Pflegezeitraums (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
 4. Verantwortliche Person für die Bewertung und die Freigabe im Prüfprotokoll.

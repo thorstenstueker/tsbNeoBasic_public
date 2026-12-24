@@ -11,6 +11,7 @@ projects and compiles them.
 - [Getting started](getting-started.md) – install, first console, desktop and web program
 - [Compatibility with API 1 and Web 1](compatibility.md) – what is the same, what is new,
   what differs and why (libraries, encrypted databases, plugins)
+- [Versions and support](support.md) – LTS and yearly versions, how long they get updates (English and German)
 
 ## Reference
 

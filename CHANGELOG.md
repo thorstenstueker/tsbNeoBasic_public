@@ -2,7 +2,9 @@
 
 What changed in each version of tsbNeoBasic (the release notes; the packages are not public).
 
-## tsbNeoBasic 27.1.0 (2026-12-24)
+## tsbNeoBasic 27.1.0 (LTS) (2026-12-24)
+
+**This is the first version with long-term support (LTS):** updates until December 2031, after that security updates until December 2036. New features come in new yearly versions, which get updates for one year and after that only security updates, where required, until the next LTS version appears. Functions added through NeoBasic Adds, such as SQLite, get security updates of their own where required. Details: `docs/support.md`.
 
 ### Changes since v27.0.0
 

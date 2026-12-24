@@ -250,7 +250,9 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 - **Erste LTS-Version: 27.1.0**, erschienen am 24.12.2026.
 - Jede LTS-Version bekommt **5 Jahre** lang Updates (Fehlerbehebungen, Sicherheitskorrekturen und
   Anpassungen, die die Werkzeugkette nutzbar halten, z. B. an ein neues Xcode oder Android-SDK) und
-  danach **weitere 5 Jahre Sicherheitsupdates**. Neue Funktionen gehören nicht dazu.
+  danach **weitere 5 Jahre Sicherheitsupdates**. Die Updates sind im Kaufpreis enthalten; die
+  Sicherheitsupdates danach bekommen auch Kunden, die keine Wartung buchen. Neue Funktionen gehören
+  nicht dazu.
 - Neue Funktionen kommen in neuen **Jahresversionen**. Eine Jahresversion hat **ein Jahr**
   Update-Support; danach werden nur noch Sicherheitsupdates veröffentlicht, soweit erforderlich, bis
   zum Erscheinen der nächsten LTS-Version.

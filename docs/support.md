@@ -10,8 +10,8 @@
 | **Yearly version** | 1 year | after that year where required, until the next LTS version appears |
 
 - **LTS versions** are meant for products that have to be maintained for a long time. In the first
-  5 years they get updates (corrections and security updates), in the 5 years after that security
-  updates only.
+  5 years they get updates (corrections and security updates); these are included in the purchase
+  price. Customers who do not book maintenance get security updates for another 5 years after that.
 - **New features** come in new **yearly versions**, not in the updates of an LTS version.
 - **Yearly versions** have update support for one year only. After that only security updates are
   published, where they are required, and these end when the next LTS version appears.
@@ -35,8 +35,9 @@ Langzeitunterstützung (LTS).**
 | **Jahresversion** | 1 Jahr | nach diesem Jahr, soweit erforderlich, bis zum Erscheinen der nächsten LTS-Version |
 
 - **LTS-Versionen** sind für Produkte gedacht, die lange gepflegt werden müssen. In den ersten
-  5 Jahren bekommen sie Updates (Korrekturen und Sicherheitsupdates), in den 5 Jahren danach nur
-  noch Sicherheitsupdates.
+  5 Jahren bekommen sie Updates (Korrekturen und Sicherheitsupdates); diese sind im Kaufpreis
+  enthalten. Kunden, die keine Wartung buchen, bekommen nach Ablauf noch weitere 5 Jahre
+  Sicherheitsupdates.
 - **Neue Funktionen** kommen in neuen **Jahresversionen**, nicht in den Updates einer LTS-Version.
 - **Jahresversionen** haben nur ein Jahr lang Update-Support. Danach werden nur noch
   Sicherheitsupdates veröffentlicht, soweit sie erforderlich sind, und auch diese enden mit dem

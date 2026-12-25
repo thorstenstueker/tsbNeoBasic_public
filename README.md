@@ -25,6 +25,7 @@ tsbNeoBasic. It shows how the tool works and how we deal with errors and anomali
 | Path | Contents |
 |---|---|
 | [docs/](docs/README.md) | user documentation: language, framework, command line, targets, IDE, compatibility |
+| [docs/adds/](docs/adds/README.md) | documentation of the **NeoBasic Adds**: databases, AES, ZIP, codes, charts, MQTT, invoices and more (in German) |
 | [docs/validation/](docs/validation/README.md) | validation documents for medical device software (tool description, **list of anomalies** and how each was fixed and verified, memory safety, cybersecurity, SBOM, vulnerability scan, verification evidence) |
 | [CHANGELOG.md](CHANGELOG.md) and [releases](../../releases) | what changed in every version (notes only) |
 | [roadmap.md](roadmap.md) | what is planned, and findings with their state |
@@ -188,6 +189,7 @@ The documentation is in [docs/](docs/README.md):
 - [Command line compiler](docs/cli.md) · [Build targets](docs/targets.md) ·
   [Project format](docs/project-format.md) · [IDE](docs/ide.md)
 - [Compatibility with API 1 and Web 1](docs/compatibility.md)
+- [NeoBasic Adds](docs/adds/README.md) – features as source code for a project: databases, AES, ZIP, codes, charts, MQTT, invoices … (in German)
 - [Validation documents](docs/validation/README.md) (tool and SOUP validation, CRA)
 
 ## License notes

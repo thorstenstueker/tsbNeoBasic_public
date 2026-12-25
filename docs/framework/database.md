@@ -12,8 +12,8 @@ its database class is a subclass of `Database`, its results are subclasses of `R
 | MySQL / MariaDB | **tsbMySQL** – protocol 4.1 over `SSLSocket`, as source files (`Connector/`) | `MySQLCommunityServer` |
 | Microsoft SQL Server 2012 or newer | **tsbMSSQL** – TDS 7.4 over `SSLSocket` (TLS through TDS 8.0), as source files (`Connector/`) | `MSSQLServerDatabase` |
 
-Each driver documents its own members (encryption, backup, notifications, large objects …) in
-its project. ODBC is not available.
+The drivers come as [NeoBasic Adds](../adds/README.md#databases); their documentation there covers
+the members of each driver (encryption, backup, notifications, large objects …). ODBC is not available.
 
 Oracle is not supported, by decision: its network protocol is not publicly documented, and for security reasons we do not implement a driver for an undocumented interface.
 

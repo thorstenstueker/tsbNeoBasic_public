@@ -103,6 +103,12 @@ Complete in itself: a PIC programmer only needs this part.
 - [Shared libraries](libraries.md) – project type Library: `@Export`, the C interface and
   header, types at the boundary, errors, handles, callbacks, events, use from tsbNeoBasic
 
+## NeoBasic Adds
+
+- [NeoBasic Adds](adds/README.md) – features as source code to copy into a project: databases (SQLite,
+  PostgreSQL, MySQL/MariaDB, SQL Server), AES and ZIP, QR codes and barcodes, second factor, charts,
+  gauges and plots, MQTT, electronic invoices, sound, Banana Pi (documentation in German)
+
 ## Tools
 
 - [Command line compiler](cli.md) – `tsbneobasic`: check, build, run, test, trace (traceability

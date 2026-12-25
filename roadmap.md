@@ -919,6 +919,30 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
 
 ## Open
 
+- **Outdated statements and one dead link anchor in the documentation (open; found 2026-12-25 while writing
+  docs/iso62304).** *What:* `docs/validation/de/README.md` names version 0.22.1; `docs/validation/de/07` names 38 golden
+  programs / 76 runs (now 95, each with both code generators), says there is no coverage measurement (it exists:
+  `generated/coverage.md`) and cites `tests/lang/72_database_api1` for A-97, which no longer exists;
+  `docs/framework/web.md` line 226 links `system.md#logintrottle`, a heading that does not exist. *Proof:* read and
+  compared with the files of 27.1.0; the English validation pages were not compared. *When:* on reading. *Why:* the
+  texts were not updated with later versions. *Who:* customers and auditors who use the validation documents; the
+  evidence for A-97 cannot be followed. *Risk:* low (L 3 × I 1 = 3): no effect on programs. *Release:* not needed.
+  *Proposal:* correct de and en together, name the current test for A-97 or mark it as gone.
+
+- **`AddHandler object.Event, WeakAddressOf Method` keeps the target object alive (B-34, open; found 2026-12-24 while
+  writing the Add tsbMQTT).** *What:* the object whose method is attached is never freed as long as the object that
+  raises the event exists, although `WeakAddressOf` promises not to keep it alive (`docs/language/delegates-events.md`);
+  if the target owns the other object (its own `Timer` or socket), neither is freed and the destructor never runs.
+  *When:* every `AddHandler` with `WeakAddressOf`. *Proof:* small program, 27.1.0, Linux x64: a class with a `Timer` or
+  an `SSLSocket` attached this way is not destroyed after `x = Nil`, also not with the timer switched off, and
+  `Runtime.CollectCycles` returns 0; without a handler, with a plain `WeakAddressOf` delegate, or after `RemoveHandler`
+  it is destroyed. Other platforms not checked. *Why:* not examined; suspected: `AddHandler` stores the target as a
+  strong reference. *Who:* programs that create and drop such objects repeatedly (long-running servers most): memory
+  grows, timers and connections go on. *Risk:* low (L 2 × I 2 = 4): no wrong data, no memory error. *Release:* not
+  needed at once (decision of the user). *Way round:* `RemoveHandler`, or a small subclass with a `WeakRef` to the
+  owner (as `TsbMqttSocket` and `TsbMqttTimer` do). *Proposal:* let `AddHandler` keep the weak reference of the
+  delegate; test: the program above.
+
 - **C compiler of the package fails when the path of the home folder contains a colon (B-33, open; found 2026-12-24 in
   the package test of 27.1.0).** *What:* builds that need the C compiler (`--backend c`, ARM 32-bit, programs with an
   icon) end with `error: FileNotFound`. *When:* Linux, the folder of zig's cache (`$HOME/.cache/zig`) has a `:` in its

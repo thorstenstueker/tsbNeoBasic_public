@@ -223,7 +223,7 @@ was on its way while the program disabled it; many from one address are a change
 from `HandleURL` for the path `/.well-known/security.txt` with the type `text/plain`.
 
 For login forms and PIN entry there is `LoginThrottle`, for a log that shows later changes
-`SecurityLog` ([system.md](system.md#logintrottle)).
+`SecurityLog` ([system.md](system.md#loginthrottle)).
 
 ---
 

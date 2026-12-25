@@ -919,11 +919,10 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
 
 ## Open
 
-- **Outdated statements and one dead link anchor in the documentation (open; found 2026-12-25 while writing
+- **Outdated statements in the validation documents (open; found 2026-12-25 while writing
   docs/iso62304).** *What:* `docs/validation/de/README.md` names version 0.22.1; `docs/validation/de/07` names 38 golden
   programs / 76 runs (now 95, each with both code generators), says there is no coverage measurement (it exists:
-  `generated/coverage.md`) and cites `tests/lang/72_database_api1` for A-97, which no longer exists;
-  `docs/framework/web.md` line 226 links `system.md#logintrottle`, a heading that does not exist. *Proof:* read and
+  `generated/coverage.md`) and cites `tests/lang/72_database_api1` for A-97, which no longer exists. *Proof:* read and
   compared with the files of 27.1.0; the English validation pages were not compared. *When:* on reading. *Why:* the
   texts were not updated with later versions. *Who:* customers and auditors who use the validation documents; the
   evidence for A-97 cannot be followed. *Risk:* low (L 3 × I 1 = 3): no effect on programs. *Release:* not needed.

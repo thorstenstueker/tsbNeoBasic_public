@@ -4,7 +4,7 @@ What changed in each version of tsbNeoBasic (the release notes; the packages are
 
 ## tsbNeoBasic 27.1.0 (LTS) (2026-12-24)
 
-**This is the first version with long-term support (LTS):** updates until December 2031, after that security updates until December 2036. New features come in new yearly versions, which get updates for one year and after that only security updates, where required, until the next LTS version appears. Functions added through NeoBasic Adds, such as SQLite, get security updates of their own where required. Details: `docs/support.md`.
+**This is the first version with long-term support (LTS):** updates until December 2031, after that security updates until December 2036. New features come in new yearly versions, which get updates for one year and after that only security updates, where required, until the next LTS version appears. Functions added through NeoBasic Adds, such as SQLite, get security updates of their own where required. Details: `docs/support.md`. Important: Features delivered by tsbneoBasic Adds are not new Features of the compiler and the IDE. We will fold the compiler and IDE as clean as possible.
 
 ### Changes since v27.0.0
 
@@ -48,6 +48,7 @@ What changed in each version of tsbNeoBasic (the release notes; the packages are
 - `TabIndex` and `TabStop` were tested on Linux and on Windows under Wine, not yet on a Mac.
 
 All changes with their risk rating: `docs/validation/en/02-anomalies.md`.
+
 
 ## tsbNeoBasic 27.0.0 (2026-12-12)
 

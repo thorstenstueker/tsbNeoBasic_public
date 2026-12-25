@@ -324,4 +324,4 @@ building regulated products.
 1. Making available in the course of a commercial activity: from the start of sales (decision 2026-12-05). From then on the CRA applies to P1–P3.
 2. Contact address for vulnerability reports (G7): security@stueker.org, set 2026-12-08 (`SECURITY.md`, IDE About, `tsbneobasic --version`).
 3. Support period: an LTS version every 5 years, updates for 5 years and security updates for another 5; yearly versions with new features, updates for one year, then security updates where required until the next LTS version (section 7) (decision 2026-12-06, changed 2026-12-09 and 2026-12-24).
-4. Person responsible for the assessment and the release in the review log.
+4. Person responsible for the assessment and the release in the review log: Thorsten Stüker, responsible for the product (set 2026-12-25).

@@ -329,4 +329,4 @@ Langzeitunterstützung (LTS)** für den Bau regulierter Produkte.
 1. Bereitstellung im Rahmen einer Geschäftstätigkeit: ab dem Verkaufsstart (Entscheidung 05.12.2026). Ab dann gilt der CRA für P1–P3.
 2. Kontaktadresse für Schwachstellenmeldungen (G7): security@stueker.org, festgelegt 2026-12-08 (`SECURITY.md`, Über-Fenster der IDE, `tsbneobasic --version`).
 3. Unterstützungszeitraum: alle 5 Jahre eine LTS-Version, 5 Jahre Updates und weitere 5 Jahre Sicherheitsupdates; Jahresversionen mit neuen Funktionen, ein Jahr Updates, danach Sicherheitsupdates soweit erforderlich bis zur nächsten LTS-Version (Abschnitt 7) (Entscheidung 06.12.2026, geändert 09.12.2026 und 24.12.2026).
-4. Verantwortliche Person für die Bewertung und die Freigabe im Prüfprotokoll.
+4. Verantwortliche Person für die Bewertung und die Freigabe im Prüfprotokoll: Thorsten Stüker, Produktverantwortlicher (festgelegt 25.12.2026).

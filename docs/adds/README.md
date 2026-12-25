@@ -4,7 +4,7 @@ Adds extend tsbNeoBasic by features that are not part of the framework. An Add i
 tsbNeoBasic source code that is copied into a project; it is compiled into the program, nothing
 has to be installed next to it. The documentation of the Adds is in **German**.
 
-State: collection 2026.12.24. This documentation is taken over from the package `addInstall.zip`;
+State: collection 2026.12.25. This documentation is taken over from the package `addInstall.zip`;
 it is written in the folder of each Add.
 
 ## Using an Add

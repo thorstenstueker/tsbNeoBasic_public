@@ -66,7 +66,7 @@ gespeicherterZustand = st.ToString
 
 Ein vollständiges Beispiel mit Datenbank, Tresor, Sperre der Zeile und Wiederherstellungscodes steht
 in [beispiele.md](beispiele.md) und als übersetzbare Datei in
-`beispiel/TwoFactor.tsbnb`.
+`beispiel/TwoFactor.tsbnb.txt`.
 
 ## Was das Modul durchsetzt
 

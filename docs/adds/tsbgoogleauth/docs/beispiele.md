@@ -1,6 +1,6 @@
 # Beispiele
 
-Das vollständige Beispiel ist die Datei `beispiel/TwoFactor.tsbnb`:
+Das vollständige Beispiel ist die Datei `beispiel/TwoFactor.tsbnb.txt`:
 ein Modul für den zweiten Faktor mit einer PostgreSQL-Datenbank (tsbPostgres oder jede `Database`
 mit Parametern `$1`). `tests/run-tests.sh` übersetzt es mit, damit es richtig bleibt. Es ist nicht
 Teil des Moduls: kopieren und anpassen. Gegen eine laufende Datenbank ausgeführt wurde es nicht

@@ -1,7 +1,7 @@
 # Beispiele
 
 Vollständiges Programm (Vorlage lesen, Rechnung füllen, Ergebnis schreiben):
-beispiel/Rechnung.tsbnb. Die Ausschnitte unten gehen von einer gefüllten Rechnung `r` aus.
+beispiel/Rechnung.tsbnb.txt. Die Ausschnitte unten gehen von einer gefüllten Rechnung `r` aus.
 
 ## Rabatt und Artikelnummer
 

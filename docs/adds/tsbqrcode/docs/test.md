@@ -28,7 +28,7 @@ Ablauf (etwa 30 Sekunden):
 | UDI-Etikett (300 dpi) | ZXing: Data Matrix im Ausschnitt um das Symbol (wie ein gezielter Handscanner), GS1-128 im ganzen Etikett | 3 |
 
 4. **Übersetzen** in neuen Konsolen-, Desktop- und Webprojekten ohne Warnung, und das Beispiel
-   `docs/beispiel/CodeBeispiele.tsbnb`. (Bei Desktop und Web prüft `check` von tsbNeoBasic 27
+   `docs/beispiel/CodeBeispiele.tsbnb.txt`. (Bei Desktop und Web prüft `check` von tsbNeoBasic 27
    nur die Syntax; die Typprüfung läuft im Konsolenprojekt.)
 
 ## Voraussetzungen

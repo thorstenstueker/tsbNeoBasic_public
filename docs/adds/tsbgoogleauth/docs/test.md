@@ -41,7 +41,7 @@ Das Skript
    (BCH), beide Versionskopien (Golay), Zickzack, Blöcke nach Tabelle 9 (für L und M), alle
    Reed-Solomon-Syndrome null, Byte-Modus, Länge, Text, Ende und Füllbytes,
 5. übersetzt die Moduldateien in einem neuen Konsolen-, Desktop- und Webprojekt
-   (`tsbneobasic check`, ohne Fehler und Warnung) und das Beispiel `docs/beispiel/TwoFactor.tsbnb`.
+   (`tsbneobasic check`, ohne Fehler und Warnung) und das Beispiel `docs/beispiel/TwoFactor.tsbnb.txt`.
 
 ### Teil A: Testvektoren
 

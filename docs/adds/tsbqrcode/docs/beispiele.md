@@ -1,6 +1,6 @@
 # Beispiele
 
-Die Beispiele stehen übersetzbar in beispiel/CodeBeispiele.tsbnb
+Die Beispiele stehen übersetzbar in beispiel/CodeBeispiele.tsbnb.txt
 (der Test übersetzt die Datei in einem Konsolenprojekt).
 
 ## QR-Code einer Adresse

@@ -37,7 +37,7 @@ Dim fertig As String = TsbZugferdPdf.Embed(pdf, r)
 
 `pdf` und `fertig` sind die Bytes der Dateien als `String`. Lesen und schreiben immer mit `BinaryStream`, nie mit
 `TextInputStream`/`TextOutputStream`. Ein vollständiges Programm steht in
-beispiel/Rechnung.tsbnb.
+beispiel/Rechnung.tsbnb.txt.
 
 **Umsatzsteuer und Summen rechnet das Modul.** Für das Layout dieselben Werte nehmen (`l.LineTotal`, `r.NetTotal`,
 `r.Taxes`, `r.GrandTotal`), nicht noch einmal selbst rechnen: sonst können PDF und XML um einen Cent abweichen.

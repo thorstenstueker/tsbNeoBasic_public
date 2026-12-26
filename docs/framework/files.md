@@ -118,7 +118,7 @@ Module whose functions return well-known folders. Call them with the module name
 | `UserHome`, `Home` | The user's home folder. |
 | `Temporary` | Folder for temporary files. |
 | `Documents`, `Desktop`, `Downloads`, `Music`, `Movies`, `Pictures`, `Templates` | The user's folders. On Linux with the names the desktop gives them (`~/.config/user-dirs.dirs`, e.g. `~/Dokumente` on a German system). |
-| `ApplicationData`, `ApplicationSupport`, `Preferences` | Per-user application data: `%APPDATA%` on Windows, `~/Library/Application Support` (`Preferences`: `~/Library/Preferences`) on macOS, `~/.config` on Linux. |
+| `ApplicationData`, `ApplicationSupport`, `Preferences` | Per-user application data: `%APPDATA%` on Windows, `~/Library/Application Support` (`Preferences`: `~/Library/Preferences`) on macOS, `~/.config` on Linux; mobile apps see below. |
 | `CurrentWorkingDirectory` | The process' working directory. |
 | `Resources` | The application's resources folder: `<app name> Resources` next to the executable if it exists, otherwise `Resources` next to it. |
 | `GetResource(name)`, `Resource(name)` | An item inside `Resources`. |
@@ -130,6 +130,22 @@ Module whose functions return well-known folders. Call them with the module name
 A folder that the system does not have returns `Nil`, as in the original (on Linux e.g.
 `Cookies`, `Favorites`, `History`, `NetworkPlaces`, `Printers`, `RecentItems`, `SendTo`,
 `Extensions`, `Windows`).
+
+**Mobile apps** may write only in their own area; no permission is needed for it, and it is
+removed with the app. The folders since 27.1.1 (before, on Android only `Temporary` worked):
+
+| Function | Android | iOS |
+|----------|---------|-----|
+| `ApplicationData`, `ApplicationSupport` | the app's `files` folder (`/data/user/0/<package>/files`) | `Library/Application Support` |
+| `Preferences` | as `ApplicationData` | `Library/Preferences` |
+| `Documents` | `files/Documents` | `Documents` |
+| `InternetCache` | the app's `cache` folder (the system may empty it) | `Library/Caches` (the system may empty it) |
+| `Temporary` | the app's `cache` folder | `tmp` |
+| `Desktop`, `Downloads`, `Music`, `Movies`, `Pictures`, `Templates`, `Trash` | `Nil` | `Nil` |
+
+Databases and settings belong in `ApplicationData`. Do not store the full path: on iOS it can change
+with an update of the app. Start every path with one of these folders; a path like `"data/a.txt"`
+does not lead to the app's area.
 
 ```basic
 Var appDir As FolderItem = SpecialFolder.ApplicationData.Child("InvoiceTool")

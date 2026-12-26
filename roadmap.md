@@ -982,6 +982,20 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
 - **Asynchronous `Shell` raised `Completed` before all output had arrived – fixed 2026-12-20 (A-201),
   released in 27.1.0** (decision of the user).
 
+- **Finding of 2026-12-25 (while checking tsbDBsqlite for mobile apps): `SpecialFolder` gave mobile apps the
+  folders of Linux – fixed 2026-12-26 (A-231), released in 27.1.1** (decision of the user). On Android `ApplicationData`,
+  `Preferences`, `Documents` and `InternetCache` could not be written (shown in the emulator with 27.1.0), on iOS
+  `ApplicationData`. Now the app's own folders, see [Files](docs/framework/files.md#specialfolder).
+  Still to be checked: `tests/mobile/07_folders` on real devices.
+- **Tests on mobile systems, found with A-231 – open:** the mobile test programs covered the user interface and hardware only;
+  there is no record of the language tests (`tests/lang`) on mobile systems, and `tsbneobasic coverage` does not say on which
+  system an entry was tested. *Risk:* errors that exist only on a phone stay unseen. *Proposal:* an app that runs the
+  suitable language tests on phones and compares with `expected.txt`; coverage per platform.
+
+- **Test of the PDF signatures failed now and then – fixed 2026-12-26 (test only, the product was right).** `pdf_sign.rs` removed
+  all zeros at the end of the signature as filling, also a zero byte that belongs to it. *Proof:* 4000 signatures, all valid
+  with their true length; 4 ended with a zero byte and failed only after the test's cut. The length now comes from the DER header.
+
 - **Finding of 2026-12-20 (while making AVR programs smaller): AVR firmware with more than 4 KB of text
   constants does not start – fixed 2026-12-20 (A-205), released in 27.1.0.**
   *What:* the chip jumps to a wrong address right after the reset. *Proof:* a program with 60 `Print`

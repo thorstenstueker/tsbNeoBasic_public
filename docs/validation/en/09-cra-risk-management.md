@@ -299,6 +299,7 @@ building regulated products.
 
 | Date | Version | Occasion | Result | Release |
 |---|---|---|---|---|
+| 2026-12-26 | 27.1.1 | correction | A-231 (folders of mobile apps, no security risk); third-party packages unchanged; `cargo audit`: no new advisory | open (tsbSoftware) |
 | 2026-12-24 | 27.1.0 | version | 39 risks, none high/critical after measures; vulnerabilities unchanged: `quick-xml` (2), evaluated in 06, no new advisory; new packages in the runtime, among them `lopdf` for `PDFSignature.Normalize`; damaged XML no longer ends the program (A-225); own finding B-33 (build stops, no security risk) | open (tsbSoftware) |
 | 2026-12-12 | 27.0.0 | version | built-in database drivers removed (C-41, smaller attack surface); `serde_json` 1.0.157 (3 advisories gone); R-L22 lowered to 3 low (A-190 fixed: PDF parser bounds-checked, fuzzed); desktop host for mobile apps removed (A-191); STARTTLS/ALPN fixed (A-189) | open (tsbSoftware) |
 | 2026-12-09 | 0.43.0 | version (review after publishing on 2026-12-08) | 39 risks (new R-L22 … R-L25, R-I02/R-L16 extended), none high/critical after measures; 5 vulnerabilities: `quick-xml` (2) as before, `serde_json` (3) not exploitable (06); own finding B-23 (`PDFSignature`, medium, R-L22) and B-24 (no security risk); new places in 3.4; G5, G6, G7 done | 0.43.0 stays released; corrections (B-23, `serde_json`, removal of the mobile desktop host B-24) in the next version (decision tsbSoftware 2026-12-09) |

@@ -2,6 +2,30 @@
 
 What changed in each version of tsbNeoBasic (the release notes; the packages are not public).
 
+## tsbNeoBasic 27.1.1 (LTS) (2026-12-26)
+
+**Correction release of the LTS version 27.1.** It contains corrections only, no new features.
+
+### Fixed
+
+- **Mobile apps can save data in the folders of `SpecialFolder` (A-231).** On Android `ApplicationData`, `ApplicationSupport`, `Preferences`, `Documents` and `InternetCache` led to folders an app may not write to, on iOS `ApplicationData`. Settings and databases (also with tsbDBsqlite) could not be created there. Now they are the app's own folders and are created when missing. Table: `docs/framework/files.md`.
+
+### Please check when you update
+
+- Only mobile apps are affected. Build them again with 27.1.1; an app already delivered keeps the error until then.
+- In mobile apps `Desktop`, `Downloads`, `Music`, `Movies`, `Pictures`, `Templates` and `Trash` are `Nil` now: a phone has no such folders for an app.
+- Desktop, web and console programs and firmware: no change in behaviour.
+
+### Tested
+
+- 278 automatic tests passed (Linux x64).
+- Android emulator (Android 15, x86_64): folders and an SQLite database, also after a restart of the app.
+- **Not tested:** on a real device.
+
+The NeoBasic Adds are unchanged: `addInstall.zip` is in the release v27.1.0.
+
+Risk rating: `docs/validation/en/02-anomalies.md`, A-231.
+
 ## tsbNeoBasic 27.1.0 (LTS) (2026-12-24)
 
 **This is the first version with long-term support (LTS):** updates until December 2031, after that security updates until December 2036. New features come in new yearly versions, which get updates for one year and after that only security updates, where required, until the next LTS version appears. Functions added through NeoBasic Adds, such as SQLite, get security updates of their own where required. Details: `docs/support.md`. Important: Features delivered by tsbneoBasic Adds are not new Features of the compiler and the IDE. We will fold the compiler and IDE as clean as possible.

@@ -1,10 +1,10 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
- "serialNumber": "urn:uuid:1c2b8d44-e018-5586-99cc-806020775f17",
+ "serialNumber": "urn:uuid:e8464810-97d8-519f-a961-0c3f0d36e170",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-24T14:19:02+00:00",
+  "timestamp": "2026-12-26T10:16:18+00:00",
   "tools": [
    {
     "name": "tools/validation-facts.py"
@@ -35,7 +35,7 @@
   "component": {
    "type": "application",
    "name": "tsbNeoBasic",
-   "version": "27.1.0",
+   "version": "27.1.1",
    "bom-ref": "tsbneobasic",
    "supplier": {
     "name": "tsb Software Thorsten Stüker Büro für Technologieentwicklung",
@@ -57,7 +57,7 @@
      "hashes": [
       {
        "alg": "SHA-256",
-       "content": "ab8f87331053c477f51bdc77c3adf86ebbfdec0850d7a30e31cc6a6a169b52b2"
+       "content": "68bcd9d359372d21ebf75dc9c4454bbacdcfce6fabea8047245ad5e58fda2c05"
       }
      ]
     },
@@ -68,7 +68,7 @@
      "hashes": [
       {
        "alg": "SHA-256",
-       "content": "22db22fc2b714fc62018d2e484361f6ff66d6bbc36c4f5df24489d2be7a61625"
+       "content": "03d08451c01faf76b9bbcfb2cb4b38491a05e21f9441b6aade5a268eb170142a"
       }
      ]
     },
@@ -79,7 +79,7 @@
      "hashes": [
       {
        "alg": "SHA-256",
-       "content": "6e801e429e9bea2bd95597a7087975fe8ec39af7463cb7769801d64a317c0224"
+       "content": "08a70ab8e735e34f4cac261c7ec1f43830cde155b1d0b24211cd8d87029185c3"
       }
      ]
     },
@@ -15162,10 +15162,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_barcode@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_barcode@27.1.1",
    "name": "tsbnb_barcode",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_barcode@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_barcode@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15190,10 +15190,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_codegen@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_codegen@27.1.1",
    "name": "tsbnb_codegen",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_codegen@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_codegen@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15218,10 +15218,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_link@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_link@27.1.1",
    "name": "tsbnb_link",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_link@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_link@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15246,10 +15246,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_mcu@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_mcu@27.1.1",
    "name": "tsbnb_mcu",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_mcu@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_mcu@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15274,10 +15274,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_mcusim@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_mcusim@27.1.1",
    "name": "tsbnb_mcusim",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_mcusim@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_mcusim@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15302,10 +15302,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_office@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_office@27.1.1",
    "name": "tsbnb_office",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_office@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_office@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15330,10 +15330,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_pdf@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_pdf@27.1.1",
    "name": "tsbnb_pdf",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_pdf@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_pdf@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15358,10 +15358,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_pdfnorm@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_pdfnorm@27.1.1",
    "name": "tsbnb_pdfnorm",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_pdfnorm@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_pdfnorm@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15386,10 +15386,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_pic@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_pic@27.1.1",
    "name": "tsbnb_pic",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_pic@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_pic@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15414,10 +15414,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_project@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_project@27.1.1",
    "name": "tsbnb_project",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_project@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_project@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15442,10 +15442,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_rt@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_rt@27.1.1",
    "name": "tsbnb_rt",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_rt@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_rt@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15470,10 +15470,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_sema@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_sema@27.1.1",
    "name": "tsbnb_sema",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_sema@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_sema@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15498,10 +15498,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_str@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_str@27.1.1",
    "name": "tsbnb_str",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_str@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_str@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15526,10 +15526,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbnb_syntax@27.1.0",
+   "bom-ref": "pkg:cargo/tsbnb_syntax@27.1.1",
    "name": "tsbnb_syntax",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbnb_syntax@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbnb_syntax@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15554,10 +15554,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbneobasic@27.1.0",
+   "bom-ref": "pkg:cargo/tsbneobasic@27.1.1",
    "name": "tsbneobasic",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbneobasic@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbneobasic@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -15582,10 +15582,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/tsbneobasic-ide@27.1.0",
+   "bom-ref": "pkg:cargo/tsbneobasic-ide@27.1.1",
    "name": "tsbneobasic-ide",
-   "version": "27.1.0",
-   "purl": "pkg:cargo/tsbneobasic-ide@27.1.0",
+   "version": "27.1.1",
+   "purl": "pkg:cargo/tsbneobasic-ide@27.1.1",
    "properties": [
     {
      "name": "tsbneobasic:parts",
@@ -23637,67 +23637,67 @@
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_barcode@27.1.0",
+   "ref": "pkg:cargo/tsbnb_barcode@27.1.1",
    "dependsOn": []
   },
   {
-   "ref": "pkg:cargo/tsbnb_codegen@27.1.0",
+   "ref": "pkg:cargo/tsbnb_codegen@27.1.1",
    "dependsOn": [
     "pkg:cargo/anyhow@1.0.105",
     "pkg:cargo/cranelift-codegen@0.138.0",
     "pkg:cargo/cranelift-frontend@0.138.0",
     "pkg:cargo/cranelift-module@0.138.0",
     "pkg:cargo/cranelift-object@0.138.0",
-    "pkg:cargo/tsbnb_sema@27.1.0"
+    "pkg:cargo/tsbnb_sema@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_link@27.1.0",
+   "ref": "pkg:cargo/tsbnb_link@27.1.1",
    "dependsOn": [
     "pkg:cargo/anyhow@1.0.105",
     "pkg:cargo/fontdue@0.9.5",
     "pkg:cargo/object@0.40.0",
     "pkg:cargo/rustc-demangle@0.1.28",
     "pkg:cargo/tiny-skia@0.11.4",
-    "pkg:cargo/tsbnb_mcu@27.1.0",
-    "pkg:cargo/tsbnb_mcusim@27.1.0",
+    "pkg:cargo/tsbnb_mcu@27.1.1",
+    "pkg:cargo/tsbnb_mcusim@27.1.1",
     "pkg:cargo/zune-jpeg@0.4.21"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_mcu@27.1.0",
+   "ref": "pkg:cargo/tsbnb_mcu@27.1.1",
    "dependsOn": []
   },
   {
-   "ref": "pkg:cargo/tsbnb_mcusim@27.1.0",
+   "ref": "pkg:cargo/tsbnb_mcusim@27.1.1",
    "dependsOn": [
-    "pkg:cargo/tsbnb_mcu@27.1.0",
-    "pkg:cargo/tsbnb_pic@27.1.0"
+    "pkg:cargo/tsbnb_mcu@27.1.1",
+    "pkg:cargo/tsbnb_pic@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_office@27.1.0",
+   "ref": "pkg:cargo/tsbnb_office@27.1.1",
    "dependsOn": [
     "pkg:cargo/calamine@0.39.0",
     "pkg:cargo/docx-rs@0.4.22",
     "pkg:cargo/flate2@1.1.11",
     "pkg:cargo/rust_xlsxwriter@0.105.0",
     "pkg:cargo/serde_json@1.0.157",
-    "pkg:cargo/tsbnb_barcode@27.1.0",
-    "pkg:cargo/tsbnb_str@27.1.0",
+    "pkg:cargo/tsbnb_barcode@27.1.1",
+    "pkg:cargo/tsbnb_str@27.1.1",
     "pkg:cargo/zip@9.9.0"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_pdf@27.1.0",
+   "ref": "pkg:cargo/tsbnb_pdf@27.1.1",
    "dependsOn": [
     "pkg:cargo/chrono@0.4.45",
     "pkg:cargo/comemo@0.5.1",
     "pkg:cargo/ecow@0.2.6",
     "pkg:cargo/fontdb@0.23.0",
     "pkg:cargo/serde_json@1.0.157",
-    "pkg:cargo/tsbnb_barcode@27.1.0",
-    "pkg:cargo/tsbnb_str@27.1.0",
+    "pkg:cargo/tsbnb_barcode@27.1.1",
+    "pkg:cargo/tsbnb_str@27.1.1",
     "pkg:cargo/typst-layout@0.15.1",
     "pkg:cargo/typst-pdf@0.15.1",
     "pkg:cargo/typst-render@0.15.1",
@@ -23705,25 +23705,25 @@
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_pdfnorm@27.1.0",
+   "ref": "pkg:cargo/tsbnb_pdfnorm@27.1.1",
    "dependsOn": [
     "pkg:cargo/lopdf@0.48.0",
-    "pkg:cargo/tsbnb_str@27.1.0"
+    "pkg:cargo/tsbnb_str@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_pic@27.1.0",
+   "ref": "pkg:cargo/tsbnb_pic@27.1.1",
    "dependsOn": [
-    "pkg:cargo/tsbnb_mcu@27.1.0",
-    "pkg:cargo/tsbnb_sema@27.1.0"
+    "pkg:cargo/tsbnb_mcu@27.1.1",
+    "pkg:cargo/tsbnb_sema@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_project@27.1.0",
+   "ref": "pkg:cargo/tsbnb_project@27.1.1",
    "dependsOn": []
   },
   {
-   "ref": "pkg:cargo/tsbnb_rt@27.1.0",
+   "ref": "pkg:cargo/tsbnb_rt@27.1.1",
    "dependsOn": [
     "pkg:cargo/aes-gcm@0.11.1",
     "pkg:cargo/block2@0.6.2",
@@ -23762,69 +23762,69 @@
     "pkg:cargo/socket2@0.6.5",
     "pkg:cargo/sys-locale@0.3.2",
     "pkg:cargo/tiny-skia@0.11.4",
-    "pkg:cargo/tsbnb_barcode@27.1.0",
-    "pkg:cargo/tsbnb_office@27.1.0",
-    "pkg:cargo/tsbnb_pdf@27.1.0",
-    "pkg:cargo/tsbnb_pdfnorm@27.1.0",
-    "pkg:cargo/tsbnb_project@27.1.0",
-    "pkg:cargo/tsbnb_str@27.1.0",
-    "pkg:cargo/tsbnb_syntax@27.1.0",
+    "pkg:cargo/tsbnb_barcode@27.1.1",
+    "pkg:cargo/tsbnb_office@27.1.1",
+    "pkg:cargo/tsbnb_pdf@27.1.1",
+    "pkg:cargo/tsbnb_pdfnorm@27.1.1",
+    "pkg:cargo/tsbnb_project@27.1.1",
+    "pkg:cargo/tsbnb_str@27.1.1",
+    "pkg:cargo/tsbnb_syntax@27.1.1",
     "pkg:cargo/ttf-parser@0.25.1",
     "pkg:cargo/webpki-roots@1.0.12",
     "pkg:cargo/zune-jpeg@0.4.21"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_sema@27.1.0",
+   "ref": "pkg:cargo/tsbnb_sema@27.1.1",
    "dependsOn": [
     "pkg:cargo/sha2@0.11.3",
-    "pkg:cargo/tsbnb_project@27.1.0",
-    "pkg:cargo/tsbnb_syntax@27.1.0"
+    "pkg:cargo/tsbnb_project@27.1.1",
+    "pkg:cargo/tsbnb_syntax@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbnb_str@27.1.0",
+   "ref": "pkg:cargo/tsbnb_str@27.1.1",
    "dependsOn": []
   },
   {
-   "ref": "pkg:cargo/tsbnb_syntax@27.1.0",
+   "ref": "pkg:cargo/tsbnb_syntax@27.1.1",
    "dependsOn": [
-    "pkg:cargo/tsbnb_project@27.1.0"
+    "pkg:cargo/tsbnb_project@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbneobasic-ide@27.1.0",
+   "ref": "pkg:cargo/tsbneobasic-ide@27.1.1",
    "dependsOn": [
     "pkg:cargo/anyhow@1.0.105",
     "pkg:cargo/eframe@0.37.0",
     "pkg:cargo/rfd@0.18.0",
     "pkg:cargo/tiny-skia@0.11.4",
-    "pkg:cargo/tsbnb_barcode@27.1.0",
-    "pkg:cargo/tsbnb_link@27.1.0",
-    "pkg:cargo/tsbnb_mcu@27.1.0",
-    "pkg:cargo/tsbnb_mcusim@27.1.0",
-    "pkg:cargo/tsbnb_office@27.1.0",
-    "pkg:cargo/tsbnb_pdf@27.1.0",
-    "pkg:cargo/tsbnb_project@27.1.0",
-    "pkg:cargo/tsbnb_sema@27.1.0",
-    "pkg:cargo/tsbnb_syntax@27.1.0",
-    "pkg:cargo/tsbneobasic@27.1.0"
+    "pkg:cargo/tsbnb_barcode@27.1.1",
+    "pkg:cargo/tsbnb_link@27.1.1",
+    "pkg:cargo/tsbnb_mcu@27.1.1",
+    "pkg:cargo/tsbnb_mcusim@27.1.1",
+    "pkg:cargo/tsbnb_office@27.1.1",
+    "pkg:cargo/tsbnb_pdf@27.1.1",
+    "pkg:cargo/tsbnb_project@27.1.1",
+    "pkg:cargo/tsbnb_sema@27.1.1",
+    "pkg:cargo/tsbnb_syntax@27.1.1",
+    "pkg:cargo/tsbneobasic@27.1.1"
    ]
   },
   {
-   "ref": "pkg:cargo/tsbneobasic@27.1.0",
+   "ref": "pkg:cargo/tsbneobasic@27.1.1",
    "dependsOn": [
     "pkg:cargo/anyhow@1.0.105",
     "pkg:cargo/clap@4.6.9",
     "pkg:cargo/libc@0.2.191",
-    "pkg:cargo/tsbnb_codegen@27.1.0",
-    "pkg:cargo/tsbnb_link@27.1.0",
-    "pkg:cargo/tsbnb_mcu@27.1.0",
-    "pkg:cargo/tsbnb_mcusim@27.1.0",
-    "pkg:cargo/tsbnb_pic@27.1.0",
-    "pkg:cargo/tsbnb_project@27.1.0",
-    "pkg:cargo/tsbnb_sema@27.1.0",
-    "pkg:cargo/tsbnb_syntax@27.1.0",
+    "pkg:cargo/tsbnb_codegen@27.1.1",
+    "pkg:cargo/tsbnb_link@27.1.1",
+    "pkg:cargo/tsbnb_mcu@27.1.1",
+    "pkg:cargo/tsbnb_mcusim@27.1.1",
+    "pkg:cargo/tsbnb_pic@27.1.1",
+    "pkg:cargo/tsbnb_project@27.1.1",
+    "pkg:cargo/tsbnb_sema@27.1.1",
+    "pkg:cargo/tsbnb_syntax@27.1.1",
     "pkg:cargo/windows-sys@0.61.2"
    ]
   },
@@ -25116,9 +25116,9 @@
   {
    "ref": "tsbneobasic",
    "dependsOn": [
-    "pkg:cargo/tsbnb_rt@27.1.0",
-    "pkg:cargo/tsbneobasic-ide@27.1.0",
-    "pkg:cargo/tsbneobasic@27.1.0",
+    "pkg:cargo/tsbnb_rt@27.1.1",
+    "pkg:cargo/tsbneobasic-ide@27.1.1",
+    "pkg:cargo/tsbneobasic@27.1.1",
     "pkg:generic/rust-std@1.99.0",
     "pkg:generic/zig@0.16.0"
    ]

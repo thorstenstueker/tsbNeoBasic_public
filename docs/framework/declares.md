@@ -55,7 +55,7 @@ End Try
 ```basic
 // read the system load averages (Linux/macOS: getloadavg in libc)
 Declare Function getloadavg Lib "libc" (loads As Ptr, count As Int32) As Int32
-Var buf As New MemoryBlock(3 * 8)
+Dim buf As New MemoryBlock(3 * 8)
 If getloadavg(buf, 3) = 3 Then
   Print Format(buf.DoubleValue(0), "0.00") + " " + Format(buf.DoubleValue(8), "0.00") + " " + Format(buf.DoubleValue(16), "0.00")
 End If

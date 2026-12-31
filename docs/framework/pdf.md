@@ -117,7 +117,7 @@ An error in the text or the data raises a `PDFException`:
 Try
   doc.SaveAs(f)
 Catch e As PDFException
-  MessageBox("The invoice layout has an error in line " + Str(e.Line) + ": " + e.Message)
+  MsgBox("The invoice layout has an error in line " + Str(e.Line) + ": " + e.Message)
 End Try
 ```
 
@@ -279,7 +279,7 @@ data: `New DOCXDocument(New Invoice)`, `New XLSXWorkbook(New Invoice)` – see
 ## PDFSignature
 
 Signs a PDF so that PDF readers (Adobe Acrobat Reader, Poppler, …) show the signature and check
-that the file has not changed since: PAdES baseline B-B (`/SubFilter /ETSI.CAdES.detached`,
+that the file has not changed since: PAdES baseline B-B, or B-T with a time stamp (`/SubFilter /ETSI.CAdES.detached`,
 CMS with SHA-256 and the signing-certificate-v2 attribute). An addition of tsbNeoBasic.
 
 **PDFs made by the program itself** (with `PDFDocument`, including reports) are signed as they
@@ -319,15 +319,30 @@ Dim signed As String = sig.Sign(doc.ToString)
 | `PrivateKey As String` | PEM text of the private key: PKCS#8 (`PRIVATE KEY`, also `ENCRYPTED PRIVATE KEY`), PKCS#1 (`RSA PRIVATE KEY`) or SEC1 (`EC PRIVATE KEY`); RSA or ECDSA with the curve P-256. Empty: the key is in `Certificate` |
 | `Password As String` | the password of an encrypted key |
 | `SignerName`, `Reason`, `Location`, `ContactInfo As String` | shown by the reader with the signature (optional) |
+| `ShowOnPage(page As Integer, left, top, width, height As Double)` | shows the signature on a page: 1 is the first page, -1 the last; points (1/72 inch) from the top left corner. Page 0: invisible again |
+| `Appearance As Picture` | what a visible signature shows, for example a company stamp; `Nil`: name, reason, location and time as text |
+| `TimeStampURL As String` | address of a time stamp authority (RFC 3161), `http://…` or `https://…`; empty: no time stamp |
+| `TimeStampTimeout As Integer` | seconds to wait for the time stamp (30) |
 | `Sign(pdf As String) As String` | the PDF (its bytes) with the signature |
 | `Shared Normalize(pdf As String) As String` | a PDF of another program, written again in the form `Sign` needs (see above) |
 | `SignFile(source As FolderItem, destination As FolderItem)` | signs a file into another (or the same) file |
 
 The signature is **appended** to the file (an incremental update): the bytes of the original
 file stay as they were, a PDF/A file stays PDF/A, and a signed file can be signed again (both
-signatures stay valid; the reader shows what each one covers). The signature is invisible: the
-reader lists it in its signature panel. The signing time is the computer's clock (`/M`); a
-trusted time stamp (PAdES B-T) is not added.
+signatures stay valid; the reader shows what each one covers). Without `ShowOnPage` the signature
+is invisible: the reader lists it in its signature panel.
+
+```basic
+sig.ShowOnPage(-1, 340, 700, 200, 60)            ' last page, bottom right on A4
+sig.TimeStampURL = "https://tsa.example.com"     ' the address your authority gives you
+```
+
+The signing time in the file (`/M`) is the computer's clock. With `TimeStampURL` the signature also
+gets a **trusted time stamp** (PAdES B-T), which proves that it existed at that time, even after the
+certificate has expired. Only a hash of the signature is sent to the authority, never the document.
+`Sign` checks that the answer belongs to this signature; it does **not** judge the authority's
+certificate, the PDF reader does that. If no time stamp comes, `Sign` raises a `PDFException` and
+nothing is signed.
 
 Whether the reader calls the signature *valid* depends on the certificate: a certificate of a
 trusted authority (for Adobe: the AATL list) is accepted at once; for a certificate of your own

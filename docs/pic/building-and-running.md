@@ -16,6 +16,7 @@ The settings are lines in the project file (`.tsbnbproj`). In the IDE you set th
 | `MCU` | – | the chip, for example `PIC16F18857`, `PIC12F675` or `PIC18F45K22`. Case does not matter. |
 | `ClockHz` | 16 MHz on chips with OSCFRQ, a 4-bit IRCF or a 16 MHz internal oscillator (most enhanced midrange and PIC18 K chips); 8 MHz on other chips with an internal oscillator; else 4 MHz | The CPU clock. The startup code sets the internal oscillator to it. Chips without an internal oscillator need a crystal of exactly this frequency. |
 | `Baud` | 9600 | Speed of the serial port. |
+| `SerialLineEnd` | `LF` | The end of a line sent by `Print`: `LF`, or `CRLF` for terminal programs that need a carriage return. |
 | `IntegerBits` | 16 | Width of `Integer`: 32 makes programs bigger and slower. |
 | `StringBytes` | 32 | The longest text made while the program runs, in bytes (4 to 60). Every variable that can hold one takes this plus 3 bytes of RAM; see [language.md](language.md#strings-and-print). |
 | `SerialPin` | chips without a serial port: RA0 or GP0; chips with pin select: the pin next to the receive pin's default (RC6 on the PIC16F18857) | The pin `Print` sends on. |
@@ -130,7 +131,25 @@ electrical questions need the chip.
 
 ## Flashing
 
-Flashing from the IDE is planned. Until then, a PIC programmer writes the HEX file.
+A PIC programmer writes the HEX file: PICkit 3/4/5, MPLAB SNAP or ICD 4/5. Their USB protocol is not
+published, so tsbNeoBasic calls Microchip's `ipecmd`. It comes with **MPLAB X** (free from Microchip,
+not part of tsbNeoBasic).
+
+```sh
+tsbneobasic flash MyProject --programmer pickit4
+tsbneobasic flash MyProject --programmer pickit5 --power 3.3      # the PICkit powers the chip
+tsbneobasic flash MyProject --programmer snap --monitor /dev/ttyUSB0
+```
+
+- The names are `pickit5`, `pickit4`, `pickit3`, `snap`, `icd4`, `icd5`. The project settings
+  `Programmer` and `ProgrammerPower` keep both for the project.
+- **In the IDE:** choose the programmer in **Project → Build settings …**, then *Chip on the programmer*
+  in the toolbar; **Run** writes the chip.
+- `ipecmd` is looked for in the search path and in the usual folder of MPLAB X; `TSBNB_IPECMD` names
+  another one.
+- This call is tested with a stand-in for `ipecmd`, not yet with a programmer.
+
+The same by hand:
 
 **MPLAB IPE** is free from Microchip and comes with MPLAB X. It supports PICkit 3/4/5, MPLAB SNAP,
 ICD 4/5 and PM3.
@@ -222,7 +241,7 @@ tsbneobasic api MyProject --find Delay      # every name containing "Delay"
 | The build: "… calls itself … recursion is not possible" | Rewrite the recursion as a loop. |
 | The build: "strings made while the program runs are not available" | `+` or `Str` outside `Print`. Join inside `Print`; see [language.md](language.md#strings-and-print). |
 | The build: "comparing strings is not available" | Compare numbers instead, for example state numbers or ASCII codes. |
-| The build: "floating point numbers … are not available" | `/` or a `Double`. Use `\` and integers (fixed point). |
+| The build: "floating point numbers are not available on baseline PIC chips" | `/` or a `Double`. Use `\` and integers (fixed point), or a chip of a larger family. |
 | The build: the program or RAM does not fit | Smaller types (`UInt8`, `Int16`), fewer 32-bit calculations, smaller arrays; or a larger chip. |
 | The serial output is garbage | Wrong baud rate in the terminal, or (with a crystal) `ClockHz` differs from the crystal. |
 | No serial output | On chips with pin select, the output is on `SerialPin` (RC6 by default on the PIC16F18857), not necessarily on the pin the data sheet calls TX. On chips without a serial port, it is on RA0/GP0. |

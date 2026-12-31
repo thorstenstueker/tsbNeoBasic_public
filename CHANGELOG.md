@@ -2,6 +2,50 @@
 
 What changed in each version of tsbNeoBasic (the release notes; the packages are not public).
 
+## tsbNeoBasic 27.1.2 (LTS) (2026-12-31)
+
+**Maintenance release of the LTS version 27.1.** Corrections in the compiler, the runtime and the framework, and new functions, mostly in the IDE and for microcontrollers.
+
+### Build these programs again
+
+- **Programs with pictures or sounds of the project (A-238).** The program held only the path of the file on the computer it was built on: on every other computer the pictures were empty, without a message. Now their content is in the program. AVR, SAM and PIC firmware is not affected.
+- **Programs for PIC chips (A-237).** The result of a method handed directly to another method (`Show(Total(x))`) could arrive as a wrong number, without a message. Until you build again: store the result in a variable first.
+- **PIC programs that print on a PIC18 J94/J99 (A-235)**, or that use `Print`/`Serial` together with `I2CBus` or `SPIDevice` on chips with 8, 14 or 20 pins (A-236): the serial output did not work there. In the second case a bus line can be on **another pin** now; the build names it, please compare it with your wiring.
+
+### New
+
+- **Debugger in the IDE**: breakpoints, stepping and variables; also on another Linux computer over SSH and on Android.
+- **Insert Adds from the IDE**: choose the folder with the Adds, pick from the list with descriptions.
+- **Flashing**: AVR and PIC chips from the IDE and the command line, SAM D21 through the bootloader of the Arduino boards.
+- **PIC chips**: `Single`/`Double`, mathematical functions and `Input`.
+- **Callbacks from C** for `Declare` (example `examples/pulse_devices`).
+- **PDF signatures**: visible signature and time stamp.
+- Error messages say what to do; errors as JSON (`--json`); SBOM also as SPDX (`--sbom-format spdx`).
+
+### Fixed
+
+- `AddHandler` and delegates with `WeakAddressOf`: objects were kept alive (A-232), or used after they were freed (A-234).
+- Windows: window events caused by the program itself (A-241), `MouseEnter`/`MouseExit` of windows (A-242), clicks after a drag (A-243), formatting a `TextArea` by code (A-244), `SelectFolderDialog` (A-247), `MouseDrag` in lists (A-248).
+- Linux: mouse events and contextual menu of `ContainerControl` (A-246).
+- All systems: `ContainerControl.BackColor` changed at run time was not drawn (A-245); `Sound` in the project file was ignored (A-239); fonts and network interfaces were missing on some systems (A-240).
+- Linux: builds that need the C compiler failed with a colon in the path of the home folder (A-233).
+- Security: `quick-xml` updated (RUSTSEC-2026-0194, RUSTSEC-2026-0195). The dependency check reports no known vulnerability.
+
+### Please check when you update
+
+- Events that did not come before now run your code: `Activate`, `Deactivate`, `Resized` and `MouseEnter` on Windows, mouse events of `ContainerControl` on Linux.
+
+### Tested
+
+- 317 automatic tests passed (Linux x64). Afterwards two tests were extended and unused code was removed from the ESP32 runtime; these were checked on their own.
+- Desktop: 31 cases on Linux (GTK); 33 on Windows under Wine, 3 left out (HTML viewer, video).
+- Android emulator (Android 15, x86_64): language tests and the mobile framework.
+- **Not tested:** real Windows and Mac computers, phones and microcontroller boards. The PIC corrections were checked in the simulator.
+
+The NeoBasic Adds are not part of this release.
+
+Risk ratings: `docs/validation/en/02-anomalies.md`, A-232 to A-248.
+
 ## tsbNeoBasic 27.1.1 (LTS) (2026-12-26)
 
 **Correction release of the LTS version 27.1.** It contains corrections only, no new features.

@@ -375,7 +375,7 @@ browser.
 | Remove | `Sub Remove(name As String, domain As String = "", path As String = "/")` | Deletes a cookie. |
 
 ```basic
-Var expires As New Date
+Dim expires As New Date
 expires.Day = expires.Day + 30
 Session.Cookies.Set("user", NameField.Text, expires)
 ```
@@ -521,8 +521,8 @@ A reusable group of controls, designed like a page, placed in the layout or at r
 | `ScrollPositionChanged()` (event) | The user scrolled. |
 
 ```basic
-For i As Integer = 0 To Session.Cart.LastIndex
-  Var row As New CartRow
+For i As Integer = 0 To Session.Cart.Ubound
+  Dim row As New CartRow
   row.EmbedWithin(Self, 20, 80 + i * 48, 560, 44)
   row.Load(Session.Cart(i))
 Next
@@ -614,10 +614,10 @@ Handles Sub Shown()
   Orders.Heading(0) = "No."
   Orders.Heading(1) = "Customer"
   Orders.Heading(2) = "Total"
-  Var rs As RowSet = DB.SelectSQL("SELECT id, customer, total FROM orders ORDER BY id DESC")
+  Dim rs As RowSet = DB.SelectSQL("SELECT id, customer, total FROM orders ORDER BY id DESC")
   For Each r As DatabaseRow In rs
     Orders.AddRow(r.Column("id").StringValue, r.Column("customer").StringValue, Format(r.Column("total").DoubleValue, "0.00"))
-    Orders.RowTag(Orders.LastIndex) = r.Column("id").IntegerValue
+    Orders.RowTag(Orders.Ubound) = r.Column("id").IntegerValue
   Next
 End Sub
 ```
@@ -771,7 +771,7 @@ disabled or hidden uploader takes no files.
 
 ```basic
 Handles Sub Uploader1.UploadComplete(Files() As WebUploadedFile)
-  Var inbox As FolderItem = SpecialFolder.ApplicationData.Child("uploads")
+  Dim inbox As FolderItem = SpecialFolder.ApplicationData.Child("uploads")
   If Not inbox.Exists Then inbox.CreateAsFolder
   For Each up As WebUploadedFile In Files
     up.Save(inbox.Child(up.Name))
@@ -792,7 +792,7 @@ long as the context object lives:
 // App: push a message to every open session from a server-side Timer
 Handles Sub NewsTimer.Action()
   For Each s As Session In OpenSessions      // your own list, filled in Session.Open
-    Var ctx As New WebSessionContext(s)
+    Dim ctx As New WebSessionContext(s)
     s.CurrentPage.MsgBox("New data is available.")
   Next
 End Sub

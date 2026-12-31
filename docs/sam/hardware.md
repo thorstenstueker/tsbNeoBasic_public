@@ -249,7 +249,7 @@ End If
 
 | Member | Description |
 |---|---|
-| `Print text` | Sends the text and a line end (LF). It takes a `String`: numbers need `Str`. |
+| `Print text` | Sends the text and a line end (LF; CR and LF with the project setting `SerialLineEnd = CRLF`). It takes a `String`: numbers need `Str`. |
 | `Input As String` | Waits until a line arrives and returns it without the line end. The line must end with LF; CR is ignored. At most 80 characters are kept. |
 | `Serial.Available As Integer` | Bytes received and not read yet. |
 | `Serial.ReadByte As Integer` | The next byte, or -1 when nothing is there. |
@@ -263,6 +263,35 @@ End If
   it is full are lost.
 - **The chip's own USB** is not driven. `Print` goes to the pins only. On the Arduino Zero, the
   *programming port* shows what is sent on `SerialTX = PB22`, `SerialRX = PB23`.
+
+### Event of the serial port
+
+```vb
+' file Commands.tsbnb
+Class Commands Inherits SerialReceiver
+  Property Line As String
+  Handles Sub DataAvailable()
+    Dim b As Integer = Serial.ReadByte
+    If b = 10 Then
+      Print "command: " + Line
+      Line = ""
+    ElseIf b <> 13 Then
+      Line = Line + Chr(b)
+    End If
+  End Sub
+End Class
+
+' in Run
+Dim c As New Commands
+Do
+  DoEvents(100)
+Loop
+```
+
+| Member | Description |
+|---|---|
+| `DataAvailable` event | Received bytes wait. Raised by `DoEvents`, again and again until they are read: read at least one byte in the handler. |
+| `Close`, `Open` | Ends the events, starts them again. A `SerialReceiver` is open from `New` on and stays in memory until `Close`. |
 
 ## Time: EmbeddedSystem
 

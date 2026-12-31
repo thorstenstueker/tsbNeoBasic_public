@@ -122,7 +122,7 @@ released – its `Destructor` runs, with the properties set so far.
 
 ```basic
 Try
-  Var j As New JSONItem("{broken")   // raises a JSONException
+  Dim j As New JSONItem("{broken")   // raises a JSONException
 Catch e As JSONException
   Print "not JSON: " + e.Message
 End Try

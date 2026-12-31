@@ -77,17 +77,17 @@ Module with the node type constants: `ELEMENT_NODE` (1), `ATTRIBUTE_NODE` (2),
 ### Example: building and reading a document
 
 ```basic
-Var doc As New XmlDocument
-Var root As XmlNode = doc.AppendChild(doc.CreateElement("inventory"))
-Var item As XmlNode = root.AppendChild(doc.CreateElement("item"))
+Dim doc As New XmlDocument
+Dim root As XmlNode = doc.AppendChild(doc.CreateElement("inventory"))
+Dim item As XmlNode = root.AppendChild(doc.CreateElement("item"))
 item.SetAttribute("sku", "LAMP-01")
 item.AppendChild(doc.CreateTextNode("Desk lamp"))
 Print doc.ToString
 // <?xml version="1.0" encoding="UTF-8"?>
 // <inventory><item sku="LAMP-01">Desk lamp</item></inventory>
 
-Var parsed As New XmlDocument(doc.ToString)
-Var first As XmlNode = parsed.DocumentElement.FirstChild
+Dim parsed As New XmlDocument(doc.ToString)
+Dim first As XmlNode = parsed.DocumentElement.FirstChild
 Print first.GetAttribute("sku") + " = " + first.FirstChild.Value
 ```
 
@@ -118,12 +118,12 @@ result is not a node-set (`count(//item)`) returns an empty list; an invalid que
 `XmlException`.
 
 ```basic
-Var xml As String = "<orders><order id='7' state='open'><total>19.90</total></order>" + _
+Dim xml As String = "<orders><order id='7' state='open'><total>19.90</total></order>" + _
   "<order id='8' state='paid'><total>5.00</total></order></orders>"
-Var d As New XmlDocument(xml)
-Var open As XmlNodeList = d.XQL("//order[@state='open']")
+Dim d As New XmlDocument(xml)
+Dim open As XmlNodeList = d.XQL("//order[@state='open']")
 For i As Integer = 0 To open.Length - 1
-  Var o As XmlNode = open.Item(i)
+  Dim o As XmlNode = open.Item(i)
   Print "order " + o.GetAttribute("id") + ": " + o.XQL("total").Item(0).FirstChild.Value
 Next
 ```
@@ -165,14 +165,14 @@ Class TitleCollector Inherits XmlReader
     If InTitle Then Titles.Add("")
   End Sub
   Handles Sub CharacterData(s As String)
-    If InTitle Then Titles(Titles.LastIndex) = Titles(Titles.LastIndex) + s
+    If InTitle Then Titles(Titles.Ubound) = Titles(Titles.Ubound) + s
   End Sub
   Handles Sub EndElement(name As String)
     InTitle = False
   End Sub
 End Class
 
-Var r As New TitleCollector
+Dim r As New TitleCollector
 r.Parse(SpecialFolder.Documents.Child("feed.xml"))
 For Each t As String In r.Titles
   Print t
@@ -225,12 +225,12 @@ the operations of the service can be called like methods of the SOAPMethod objec
 
 ```basic
 // explicit call without WSDL
-Var sm As New SOAPMethod
+Dim sm As New SOAPMethod
 sm.URL = "http://services.example.net/units.asmx"
 sm.MethodNamespace = "http://example.net/units"
 sm.Action = "http://example.net/units/InchToCm"
 sm.Parameter("inches") = "12"
-Var r As SOAPResult = sm.Invoke("InchToCm")
+Dim r As SOAPResult = sm.Invoke("InchToCm")
 If r.Error Then
   Print "failed: " + r.ErrorMessage
 Else
@@ -238,6 +238,6 @@ Else
 End If
 
 // with WSDL: operations become methods
-Var svc As New SOAPMethod("http://services.example.net/units.asmx?WSDL")
+Dim svc As New SOAPMethod("http://services.example.net/units.asmx?WSDL")
 Print svc.InchToCm("12")
 ```

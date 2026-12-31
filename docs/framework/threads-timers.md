@@ -50,7 +50,7 @@ Class Heartbeat Inherits Timer
 End Class
 
 // in App.Run
-Var hb As New Heartbeat
+Dim hb As New Heartbeat
 hb.Period = 500
 hb.Mode = Timer.ModeMultiple
 While hb.Beats < 5
@@ -139,9 +139,9 @@ Class Indexer Inherits Thread
   Property Files() As FolderItem
 
   Handles Sub Run()
-    For i As Integer = 0 To Files.LastIndex
-      Var t As TextInputStream = TextInputStream.Open(Files(i))
-      Var words As Integer = t.ReadAll.Split(" ").Count
+    For i As Integer = 0 To Files.Ubound
+      Dim t As TextInputStream = TextInputStream.Open(Files(i))
+      Dim words As Integer = t.ReadAll.Split(" ").Count
       t.Close
       Me.AddUserInterfaceUpdate("file" : Files(i).Name, "words" : words, "done" : i + 1)
     Next
@@ -154,7 +154,7 @@ Class Indexer Inherits Thread
   End Sub
 End Class
 
-Var job As New Indexer
+Dim job As New Indexer
 job.Files = SpecialFolder.Documents.Children
 job.Start
 While job.State <> Thread.NotRunning
@@ -177,12 +177,12 @@ A counting semaphore. A thread that waits lets the other threads run.
 
 ```basic
 // at most two downloads at the same time
-Var slots As New Semaphore(2)
+Dim slots As New Semaphore(2)
 
 // in each download thread:
 slots.Signal
 Try
-  Var http As New URLConnection
+  Dim http As New URLConnection
   http.SendSync("GET", fileURL, targetFile, 120)
 Finally
   slots.Release
@@ -210,7 +210,7 @@ between the threads of one program; it is not a lock between different processes
 Sub LogLine(s As String)
   logLock.Enter
   Try
-    Var o As TextOutputStream = TextOutputStream.Append(logFile)
+    Dim o As TextOutputStream = TextOutputStream.Append(logFile)
     o.WriteLine(s)
     o.Close
   Finally

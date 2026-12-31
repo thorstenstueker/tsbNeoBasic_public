@@ -120,7 +120,7 @@ use. With `New` you create additional, independent instances.
 ```basic
 PrefsWindow.Show                 // the implicit instance
 
-Var doc As New DocumentWindow    // a second document window
+Dim doc As New DocumentWindow    // a second document window
 doc.Title = "Untitled 2"
 doc.Show
 ```
@@ -546,8 +546,8 @@ Contacts.ColumnType(2) = ListBox.TypeCheckbox
 Contacts.ColumnWidths = "50%, 35%, 15%"
 
 Contacts.AddRow("Rosa Fink", "0316 123456")
-Contacts.RowTag(Contacts.LastIndex) = 1001       // database id
-Contacts.CellCheck(Contacts.LastIndex, 2) = True
+Contacts.RowTag(Contacts.Ubound) = 1001       // database id
+Contacts.CellCheck(Contacts.Ubound, 2) = True
 
 Handles Sub Contacts.DoubleClick()
   If Contacts.ListIndex >= 0 Then OpenContact(Contacts.RowTag(Contacts.ListIndex))
@@ -593,9 +593,9 @@ positioned relative to it.
 
 ```basic
 // one AddressBlock container per address, stacked vertically
-Var y As Integer = 10
+Dim y As Integer = 10
 For Each a As Address In customer.Addresses
-  Var block As New AddressBlock
+  Dim block As New AddressBlock
   block.Show(a)                          // a method of the container
   block.EmbedWithin(Self, 10, y)
   y = y + block.Height + 8
@@ -628,16 +628,16 @@ Property Values() As Double
 Handles Sub Paint(g As Graphics, areas() As Rect)
   g.DrawingColor = &cFFFFFF
   g.FillRectangle(0, 0, g.Width, g.Height)
-  If Values.LastIndex < 1 Then Return
-  Var hi As Double = Values(0)
+  If Values.Ubound < 1 Then Return
+  Dim hi As Double = Values(0)
   For Each v As Double In Values
     hi = Max(hi, v)
   Next
   g.DrawingColor = &c1565C0
   g.PenSize = 2
-  For i As Integer = 1 To Values.LastIndex
-    Var x1 As Double = (i - 1) * g.Width / Values.LastIndex
-    Var x2 As Double = i * g.Width / Values.LastIndex
+  For i As Integer = 1 To Values.Ubound
+    Dim x1 As Double = (i - 1) * g.Width / Values.Ubound
+    Dim x2 As Double = i * g.Width / Values.Ubound
     g.DrawLine(x1, g.Height - Values(i - 1) / hi * g.Height, x2, g.Height - Values(i) / hi * g.Height)
   Next
 End Sub
@@ -918,7 +918,7 @@ End Function
 | `MessageDialog.Show(message)` (shared) | One-line message. |
 
 ```basic
-Var d As New MessageDialog
+Dim d As New MessageDialog
 d.Icon = MessageDialog.GraphicCaution
 d.Message = "Delete 3 selected invoices?"
 d.Explanation = "This cannot be undone."
@@ -944,11 +944,11 @@ If d.ShowModalWithin(Self) = d.ActionButton Then DeleteSelected
 | `Left`, `Top` | Stored for compatibility. |
 
 ```basic
-Var dlg As New SaveAsDialog
+Dim dlg As New SaveAsDialog
 dlg.Title = "Export"
 dlg.SuggestedFileName = "contacts.csv"
 dlg.InitialFolder = SpecialFolder.Documents
-Var target As FolderItem = dlg.ShowModalWithin(Self)
+Dim target As FolderItem = dlg.ShowModalWithin(Self)
 If target <> Nil Then WriteCSV(target)
 ```
 
@@ -977,7 +977,7 @@ clipboard format names on Windows (`HTML Format`, `Rich Text Format`), UTIs on m
 are read from PNG or the system's own picture format.
 
 ```basic
-Var c As New Clipboard
+Dim c As New Clipboard
 c.Text = Contacts.Cell(Contacts.ListIndex, 1)
 c.Close
 ```
@@ -996,7 +996,7 @@ Module with the state of the modifier keys: `Keyboard.ShiftKey`, `ControlKey`, `
 
 ```basic
 // centre a window on the main screen
-Var s As Screen = Screen(0)
+Dim s As Screen = Screen(0)
 w.Left = s.AvailableLeft + (s.AvailableWidth - w.Width) \ 2
 w.Top = s.AvailableTop + (s.AvailableHeight - w.Height) \ 2
 ```

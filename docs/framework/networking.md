@@ -89,9 +89,9 @@ Class TimeClient Inherits TCPSocket
 End Class
 
 // in App.Run
-Var c As New TimeClient
+Dim c As New TimeClient
 c.Connect("192.168.1.20", 7000)
-Var started As Double = Microseconds
+Dim started As Double = Microseconds
 While Not c.Done And Microseconds - started < 5000000
   App.DoEvents(20)
 Wend
@@ -166,7 +166,7 @@ Class EchoServer Inherits ServerSocket
   End Function
 End Class
 
-Var server As New EchoServer
+Dim server As New EchoServer
 server.Port = 9100
 server.Listen
 ```
@@ -195,12 +195,12 @@ server.Listen
 `Datagram` has the properties `Address`, `Port` and `Data`.
 
 ```basic
-Var u As New UDPSocket
+Dim u As New UDPSocket
 u.Port = 5005
 u.Connect
 u.Write("192.168.1.255", "HELLO")      // broadcast in the local network
 // later, e.g. in DataAvailable:
-Var d As Datagram = u.Read
+Dim d As Datagram = u.Read
 If d <> Nil Then Print d.Address + ": " + d.Data
 ```
 
@@ -255,16 +255,16 @@ another host, port or scheme.
 
 ```basic
 // synchronous: fine for console tools
-Var http As New URLConnection
+Dim http As New URLConnection
 http.RequestHeader("Accept") = "application/json"
-Var body As String = http.SendSync("GET", "https://api.example.org/v1/status", 15)
+Dim body As String = http.SendSync("GET", "https://api.example.org/v1/status", 15)
 If http.HTTPStatusCode = 200 Then
-  Var info As New JSONItem(body)
+  Dim info As New JSONItem(body)
   Print info.Value("state").StringValue
 End If
 
 // POST with a JSON body
-Var post As New URLConnection
+Dim post As New URLConnection
 post.SetRequestContent("{""name"":""sensor-3""}", "application/json")
 Call post.SendSync("POST", "https://api.example.org/v1/devices")
 ```
@@ -315,11 +315,11 @@ Properties: `HTTPProxyAddress`, `HTTPProxyPort`, `Yield`, `RequestHeaders As Int
 | `AuthenticationRequired(Realm, Headers, ByRef Name, ByRef Password) As Boolean` | Basic, Digest or NTLM authentication (as for `URLConnection`). |
 
 ```basic
-Var h As New HTTPSocket
-Var form As New Dictionary
+Dim h As New HTTPSocket
+Dim form As New Dictionary
 form.Value("q") = "tide tables"
 h.SetFormData(form)
-Var page As String = h.Post("http://intranet.local/search", 10)
+Dim page As String = h.Post("http://intranet.local/search", 10)
 Print Str(h.HTTPStatusCode)
 ```
 
@@ -419,17 +419,17 @@ server runs in the background.
 | `AcceptUntrustedCertificates As Boolean` | Skip certificate verification. |
 
 ```basic
-Var m As New EmailMessage
+Dim m As New EmailMessage
 m.FromAddress = "Backup Robot <robot@example.org>"
 m.AddRecipient("admin@example.org")
 m.Subject = "Nightly backup finished"
 m.BodyPlainText = "All 3 volumes were copied without errors."
-Var log As New EmailAttachment
+Dim log As New EmailAttachment
 log.LoadFromFile(SpecialFolder.Temporary.Child("backup.log"))
 log.MIMEType = "text/plain"
 m.Attachments.Add(log)
 
-Var smtp As New SMTPSecureSocket
+Dim smtp As New SMTPSecureSocket
 smtp.Address = "mail.example.org"
 smtp.Port = 587
 smtp.SMTPConnectionMode = SMTPSecureSocket.ModeSTARTTLS
@@ -522,7 +522,7 @@ Class Peers Inherits AutoDiscovery
   End Sub
 End Class
 
-Var p As New Peers
+Dim p As New Peers
 p.Port = 47123
 p.Bind(17)
 p.SendMessageToAll(1, "ready")
@@ -543,13 +543,14 @@ p.SendMessageToAll(1, "ready")
 | MACAddress | `String` | Hardware address. |
 
 `Name` is the system's name of the interface: `eth0`, `wlan0` on Linux, `en0` on macOS, the
-name the system settings show on Windows (`Ethernet`, `WLAN`). An interface without IPv4 address
+name the system settings show on Windows (`Ethernet`, `WLAN`). Android does not tell apps the hardware
+address; it is `00:00:00:00:00:00` there. An interface without IPv4 address
 has an empty `IPAddress` and `SubnetMask`; one without hardware address (the loopback) has
 `00:00:00:00:00:00`.
 
 ```basic
 For i As Integer = 0 To System.NetworkInterfaceCount - 1
-  Var n As NetworkInterface = System.GetNetworkInterface(i)
+  Dim n As NetworkInterface = System.GetNetworkInterface(i)
   Print n.Name + "  " + n.IPAddress
 Next
 ```

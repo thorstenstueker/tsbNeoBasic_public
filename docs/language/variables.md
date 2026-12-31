@@ -220,7 +220,7 @@ What this protects against, honestly: the text is not found by searching the pro
 **obfuscation, not protection** – the key to decrypt it is in the program too, and anyone
 with a debugger, or who watches the program's memory or its network traffic, gets the text.
 After use the decrypted text is an ordinary String in memory (the runtime overwrites only its
-own working buffers). For more, keep secrets outside the program: in the system's key store
+own working buffers; see [Secrets in memory](#secrets-in-memory)). For more, keep secrets outside the program: in the system's key store
 (`Keychain`), in a configuration file with restricted rights, or bound to the device by your
 own code (for example derived from a serial number).
 
@@ -232,6 +232,24 @@ a call at run time, so it cannot be used in `#If`.
 `tsbneobasic check` and `build` warn about texts that look like secrets and are not marked:
 String constants and variables named like `password`, `apikey`, `secret`, `token` that get a
 text, PEM private keys, and long random-looking texts ([cli.md](../cli.md#check-check-without-building)).
+
+### Secrets in memory
+
+A String cannot be overwritten: it never changes, and several variables may share it. When the last
+one is gone, its memory is freed, but the bytes stay there until something else uses the place. A
+memory dump taken in the meantime contains them. The bytes of a `MemoryBlock` can be overwritten:
+
+```basic
+For i As Integer = 0 To key.Size - 1
+  key.UInt8Value(i) = 0
+Next
+```
+
+That helps only as long as the secret never becomes a String, for example a key that you get from
+and pass to a library by `Declare`. The functions of `Crypto` take keys as String, and text typed by
+the user or read from a file is a String as well. Therefore keep the time short – a local variable
+instead of a property – and switch off memory dumps on systems that need it (Linux: `ulimit -c 0`, or
+`LimitCORE=0` in the systemd unit).
 
 ## Properties and global variables
 

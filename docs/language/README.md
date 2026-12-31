@@ -46,6 +46,10 @@ differently from what programmers of those projects may expect, the pages below 
   tsbNeoBasic item format (`.tsbnb` files, see [program-structure.md](program-structure.md)).
 * `Print` writes a line to standard output in console applications and is used throughout the
   examples to show results. The expected output is shown in a comment.
+* Several names often do the same, because existing projects use them. The examples keep to one:
+  `Dim` (not `Var`), `Append` (not `Add` or `AddRow`) and `Ubound` (not `LastIndex`) for arrays,
+  `MsgBox` (not `MessageBox`), `Str` and `Val` for numbers as text. The other names are listed in the
+  tables and work equally well.
 
 ## A first look
 

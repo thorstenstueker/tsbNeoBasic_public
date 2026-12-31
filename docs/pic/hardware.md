@@ -58,7 +58,7 @@ The `mode` values:
 | `ModeInput` | Input. |
 | `ModeOutput` | Output (TRIS bit cleared). |
 | `ModeInputOutput` | Like `ModeOutput`; reading `Value` gives the real pin level. |
-| `ModeOpenDrain` | Not built as open drain yet: the pin stays an input, and `Value = …` has no effect on it. For a line that must only be pulled low, switch between two `GPIOPin`s or use `ModeOutput`. |
+| `ModeOpenDrain` | `Value = False` pulls the pin low. `Value = True` releases it, so another device or a pull-up makes it high. With `PullUp`, the internal pull-up is on while it is released. The pin starts released; reading `Value` gives the real level. |
 
 **Pull-ups (`pull = PullUp`):**
 
@@ -108,7 +108,7 @@ led.Close                                    ' a normal output again, low
 
 | Member | Description |
 |---|---|
-| `New PWMOutput(pin, frequency = 0)` | Starts PWM on the pin at 0 % duty; `frequency = 0` means 1 kHz. **When the pin cannot carry PWM, nothing happens**, and `Value` has no effect. |
+| `New PWMOutput(pin, frequency = 0)` | Starts PWM on the pin at 0 % duty; `frequency = 0` means 1 kHz. **When the pin cannot carry PWM, nothing happens**, and `Value` has no effect; for a pin given as a constant the build says so and names the pins with PWM. |
 | `Value As Integer` | The duty from 0 (always low) to 255 (always high); other values are clamped. The module works with 10 bits inside. |
 | `Close` | Ends PWM; the pin stays an output, low. |
 | `Pin As Integer` | The pin. |
@@ -233,11 +233,14 @@ receiver, so SPI and serial receiving exclude each other there.
 
 - the class routes the module to RC3 (clock), RC4 (SDA or SDI) and RC5 (SDO), where the chip
   allows it, and else to other allowed pins;
+- **chips with 8, 14 or 20 pins:** the serial port may have one of these pins (RC4 on many 14-pin
+  chips, RA0 on 8-pin chips). When the program also uses `Print` or `Serial`, the bus line goes to
+  another pin, and the build names it: `the serial port uses RC4, so SDA/SDI is on RC1`;
 - the routing is done once at startup and does not change.
 
-A few chip families lack the needed pin-select codes in Microchip's device data: PIC16F1764–1779
-(no SCK), PIC16F1614–1619 (no SDA), and the PIC18 J94/J99 with their different pin select. There
-I2C or SPI does nothing.
+**PIC18 J94/J99:** I2C has the fixed pins RC3 (SCL) and RC4 (SDA). SPI is on RC3 (SCK), RC5 (SDI) and
+RC4 (SDO), so use I2C or SPI, not both. `Print` sends on RC6 and the chip receives on RC7;
+`SerialPin` can move the output to the pins RP2, RP6, RP10 … of the data sheet.
 
 ## EEPROM
 
@@ -256,16 +259,15 @@ EEPROM.Write(0, n + 1)
 | `EEPROM.Write(address, value)` | Writes the byte when it differs, and waits until it is written (a few ms). **Ignored outside the EEPROM.** Interrupts are off during the unlock sequence. |
 
 - **Supported:** chips with EECON1, the PIC16F18xxx (NVMREGS), the PIC18 K40/K42/K83, and the
-  PIC18 Q series with NVMLOCK.
-- **Not yet supported:** the PIC18 Q10. `Size` is 0 there.
+  PIC18 Q series.
 - **Wear:** a cell lasts about 100,000 writes. Do not write in a fast loop.
 - **Flashing:** programming the chip usually erases the EEPROM as well. MPLAB IPE can keep it: in
   *Advanced Mode*, choose to preserve the EEPROM memory before programming.
 
 ## The serial port: Print, Serial
 
-`Print` writes a line. The class `Serial` sends and receives single bytes. `Input` does not
-exist on PIC chips.
+`Print` writes a line. The class `Serial` sends and receives single bytes. `Input`
+waits for a whole line.
 
 ```vb
 Print "pot: " + Str(pot.Read) + " = " + Str(pot.Millivolts) + " mV"
@@ -279,7 +281,8 @@ Serial.WriteByte(65)                 ' "A"
 
 | Member | Description |
 |---|---|
-| `Print text` | Sends the text and LF (byte 10). The text can join constants and `Str(…)` of numbers and Booleans with `+`; see [language.md](language.md#strings-and-print). |
+| `Print text` | Sends the text and LF (byte 10; CR and LF with the project setting `SerialLineEnd = CRLF`). The text can join constants and `Str(…)` of numbers and Booleans with `+`; see [language.md](language.md#strings-and-print). |
+| `Input As String` | Waits for a line and returns it without its end. The program does nothing else meanwhile. Needs a chip that receives (build error on others). |
 | `Serial.Available As Integer` | 1 when a received byte is waiting, else 0. |
 | `Serial.ReadByte As Integer` | The next received byte, or -1. A receive overrun is cleared, so the receiver keeps working. |
 | `Serial.WriteByte(value)` | Sends one byte. |
@@ -308,13 +311,12 @@ input.
 |---|---|
 | `EmbeddedSystem.Milliseconds As UInt32` | Milliseconds since the start; **wraps after 71 minutes** on PIC chips. |
 | `EmbeddedSystem.MicrosecondsCount As UInt32` | Microseconds since the start; wraps after 71 minutes. |
+| `EmbeddedSystem.Uptime As Double` | Seconds since the start; wraps after 71 minutes. |
 | `EmbeddedSystem.Delay(milliseconds)` | Waits, up to 32767 ms per call. |
 | `EmbeddedSystem.DelayMicroseconds(microseconds)` | Waits by counted instruction cycles. |
 | `EmbeddedSystem.FreeMemory As Integer` | RAM bytes no variable uses (fixed when the program is built). |
 | `EmbeddedSystem.ChipModel As String` | The chip's name, such as "PIC16F18857". |
 | `EmbeddedSystem.Restart` | Restarts the chip. |
-
-`Uptime` does not exist on PIC chips (no floating point).
 
 **How the clock works:** Timer0 runs freely with the prescaler 1:256, so it advances in steps of
 64 µs at 16 MHz and 256 µs at 4 MHz. Each call of `Milliseconds` or `MicrosecondsCount` adds the

@@ -43,7 +43,8 @@ The consequences:
 - **Strings have a fixed maximum length** (setting `StringBytes`, default 32 bytes). `Print` puts texts
   and numbers together as it sends them, without a buffer.
 - **Arrays have a fixed size.**
-- **No floating point and no exceptions yet.**
+- **Floating point with 32 bits** (`Double` too), not on baseline chips; it takes 1,300 words and more.
+- **No exceptions.**
 
 In return, a program runs on a PIC12F675 with 64 bytes of RAM. The build reports every limit
 with a clear message. [language.md](language.md) explains the model and what works.
@@ -104,13 +105,7 @@ The dimmer is bigger because the PWM frequency is computed with 32-bit division.
 
 ## What is not there yet
 
-- **Flashing from the IDE:** for now MPLAB IPE or another programmer does it, see
-  [building-and-running.md](building-and-running.md).
-- **Language:** floating point, exceptions, `Input`, and arrays that grow.
-- **Hardware classes** (by registers all of it is usable already):
-  - EEPROM on the PIC18 Q10;
-  - I2C and SPI on chips whose device data lack pin-select codes (PIC16F1614–1619,
-    PIC16F1764–1779, PIC18 J94/J99).
+- **Language:** exceptions, and arrays that grow.
 - **16-bit chips** (PIC24, dsPIC) follow after the 8-bit chips.
 
 Other microcontrollers: the ESP32 is in [../embedded/README.md](../embedded/README.md), the AVR

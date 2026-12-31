@@ -117,7 +117,7 @@ Interrupts are off when the program starts. `EmbeddedSystem.DisableInterrupts` c
   build checks the total against the chip's hardware stack.
 - **PIC18 priorities:** leave `RCON.IPEN` at 0 (the reset value). With IPEN on, low-priority
   interrupts would go to the vector at 0x18, which only returns, so their flag would interrupt
-  again and again.
+  again and again. One routine serves all sources: test the urgent one first.
 - **Chips without interrupts:** the baseline chips (PIC10F2xx, PIC12F5xx, PIC16F5x) have no
   interrupts. `Interrupt Sub` there is a build error.
 

@@ -8,7 +8,7 @@ flashing change.
 
 - tsbNeoBasic. It contains everything for building and simulating.
 - To put the program on a chip:
-  - **avrdude**: Linux package `avrdude`; Windows and macOS from the avrdude project.
+  - only for programmers with a USB driver of their own (USBasp, AVRISP mkII …) **avrdude**: Linux package `avrdude`; Windows and macOS from the avrdude project.
   - **A board or a programmer:** an Arduino board with its bootloader needs only a USB cable. A
     bare chip needs an ISP programmer (USBasp, AVRISP mkII, an Arduino as ISP) or, for the newer
     chips, a UPDI adapter (a USB serial adapter with a resistor).
@@ -143,15 +143,15 @@ before and after plugging in), Windows `COM3` and so on (Device Manager), macOS
 `/dev/cu.usbmodem…`. Then:
 
 ```sh
-avrdude -c arduino -P /dev/ttyACM0 -b 115200 -p m328p -U flash:w:Blink/build/atmega328p/Blink.hex:i
+tsbneobasic flash Blink --port /dev/ttyACM0
 ```
 
 The Arduino bootloader stays on the chip; you can flash again as often as you like. Commands for
 other boards, ISP programmers and UPDI are in
-[building-and-running.md](building-and-running.md#flashing-with-avrdude).
+[building-and-running.md](building-and-running.md#flashing).
 
 On Linux, add your user to the group that owns the port (`dialout` on most systems,
-`uucp` on Arch) if avrdude cannot open it; log out and in again afterwards.
+`uucp` on Arch) if the port cannot be opened; log out and in again afterwards.
 
 ## 7. See the output
 

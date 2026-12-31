@@ -42,14 +42,15 @@ opens by itself.
 |---|---|
 | **File** | New project (Desktop / Web / Console / Mobile), Open …, Open recent, Save, Save all, Close tab, Import API1/Web1 project …, Quit |
 | **Edit** | Undo / Redo of project changes (see [Undo and redo](#undo-and-redo)), Find in project … (see [Finding text in the project](#finding-text-in-the-project)) |
-| **Insert** | New project item (the kinds that fit the project type). Then, for the item selected on the left: methods, properties, constants and the other member kinds, Event handler ▸, Menu handler ▸ |
-| **Project** | Build settings …, Open output folder, Check, Build, Run, Run tests, Stop, Open in browser |
+| **Insert** | New project item (the kinds that fit the project type), Folder …, [Insert Add …](#inserting-adds). Then, for the item selected on the left: methods, properties, constants and the other member kinds, Event handler ▸, Menu handler ▸ |
+| **Project** | Build settings …, Open output folder, Check, Build, Run, Run without debugger, Run tests, Stop, Open in browser |
 | **View** | the three panels, Language (Deutsch / English), Appearance (Follow system / Light / Dark), Size (100 % … 250 %) |
 | **Help** | Help (F1), Getting started, Language reference, Framework reference, Mobile apps, The IDE, Compatibility, Keyboard shortcuts …, About tsbNeoBasic … (the version, the build date and the copyright notice, and – from the menu – the manufacturer with the addresses for support and for security incidents; at start the splash screen shows the version and the build date for three seconds, a click or a key closes it) |
 
 The toolbar below the menus has the most used commands: Open, Save (saves all), Insert,
 Check, Build, the current build settings ("for: …", click to change them), **Run** (red arrow)
-or, while a program runs, **Stop** (black square on a light green button), and Open in browser
+or, while a program runs, **Stop** (black square on a light green button) and the buttons of the
+[debugger](#debugger), and Open in browser
 while a web program runs. The project name is on the right. Long names
 are shortened.
 
@@ -129,7 +130,7 @@ right. Its values are settings of the project file and apply when the program st
 | **Theme** | Web, Mobile | `Theme = Standard \| Glass` | the look of the controls: the standard look or see-through glass (light and dark as *Appearance* says); `App.Theme` switches it while the program runs. The mobile designer shows the glass look too |
 | **Port** | Web | `WebPort = 8000` | the HTTP port (empty: 8080; `--port` at start wins) |
 | **Largest upload (MiB)** | Web | `WebMaxUpload = 20` | the largest file a `WebFileUploader` takes (empty: 256; `--maxupload` at start wins); it is kept in memory until `UploadComplete` |
-| **Microcontroller** | Embedded | `MCU`, `ClockHz`, `Baud`, `IntegerBits`, `SerialPin` (AVR, PIC), `SerialRxPin` (AVR), `SerialTX` … `EepromBytes` (SAM), `EspChip` … (ESP32) | ESP32 or a chip without an operating system (AVR, PIC, SAM); see below |
+| **Microcontroller** | Embedded | `MCU`, `ClockHz`, `Baud`, `SerialLineEnd`, `IntegerBits`, `SerialPin` (AVR, PIC), `SerialRxPin` (AVR), `SerialTX` … `EepromBytes` (SAM), `EspChip` … (ESP32) | ESP32 or a chip without an operating system (AVR, PIC, SAM); see below |
 
 **Microcontroller (embedded projects):** choose *ESP32* or *chip without an operating
 system*. For the latter, type part of its name into the search field (`atmega328`, `16f877`,
@@ -137,7 +138,9 @@ system*. For the latter, type part of its name into the search field (`atmega328
 **Clock** offers the usual values of the chip's family: its internal oscillator (on a PIC only
 when the chip has one), common crystals and the crystals that give exact baud rates
 (3.6864, 7.3728, 11.0592, 14.7456, 18.432 MHz); any other value can be typed in Hz. On classic
-AVRs the clock comes from the fuses, so the setting must match them. **Baud** offers the usual
+AVRs the clock comes from the fuses, so the setting must match them; **Fuses …** in the toolbar reads them
+from the chip and changes them (through an Arduino as ISP or UPDI, not through a bootloader). Fields that could
+lock the programmer out are shown but cannot be changed there. **Baud** offers the usual
 rates. For a SAM chip the list holds exactly the possible clocks, and there
 are fields for the pins of the serial port, I2C and SPI, the bootloader and the EEPROM
 ([sam/building-and-running.md](sam/building-and-running.md)). The same choice is in *Project →
@@ -192,6 +195,29 @@ folders) chooses where the item's file goes. For **Subclass of …**, enter the
 superclass or pick a common one from **Choose …** (for example `TCPSocket`, `Canvas`,
 `ListBox`, `WebContainer`). After **Add**, the new item opens: its layout for windows
 and pages, its `Run` or `Action` handler for threads and timers.
+
+### Inserting Adds
+
+An [Add](adds/README.md) is a folder with source code that extends a project: a database driver,
+charts, a QR code. **Insert → Insert Add …** copies Adds into the project:
+
+1. **Folder with the Adds**: type or choose the folder in which the Adds are, for example where
+   you unpacked `addInstall.zip`. The IDE remembers it.
+2. The list shows the Adds that fit the type of the project (all of them with **show Adds for other
+   project types too**), each with its version. Click a name to read its **description**: the
+   `LIESMICH.md` or `README.md` in the folder of the Add.
+3. Tick the Adds you want and press **Insert**. Adds they need come along (the dialog names
+   them). An Add that is in the project already, or that cannot be combined with another one,
+   cannot be ticked; the reason is next to it.
+
+The folders are copied next to the project file, and the project is checked at once. Nothing is
+copied when a name of the Add is taken in the project, or when a file of the Add does not match
+its `SHA256SUMS`. **Undo** takes the Add out again (its documents stay in the folder). Newer
+versions: [`tsbneobasic adds update`](cli.md#adds-source-code-that-extends-a-project).
+
+Own Adds work the same way: a folder with `.tsbnb` files and a description. How the description
+tells the version, the project types and the Adds it needs is explained
+[there](cli.md#adds-source-code-that-extends-a-project).
 
 ### Inserting members
 
@@ -504,6 +530,8 @@ project:
   Pi), Windows x64, macOS Intel, macOS Apple Silicon. The computer you are using is
   marked "(this computer)" and is the default.
 - **Kind**: Debug (builds faster, with checks) or Release (optimized, to ship).
+- **Manufacturer and license**: version, manufacturer, web site, e-mail and license for the
+  program's bill of materials (SBOM, see [cli.md](cli.md#build-compile-into-an-executable)).
 - **Output folder**: default `<project folder>/build`. Each target gets its own
   subfolder in it (for example `windows-x64`).
 - **Theme** (web and mobile projects): *Standard* or *Glass* (see-through, blurred surfaces;
@@ -521,7 +549,15 @@ the app's name, identifier, version, app icon, launch screen color and picture, 
 texts that iOS shows when the app asks for a permission. These are stored in the project
 file (see [mobile/building-and-running.md](mobile/building-and-running.md#app-settings)).
 
-The toolbar has a **device list** next to Run: *Automatic* (a running emulator or a
+For an **AVR** project the toolbar has the choice between the *Simulator* and a board on a serial
+port. With a board chosen, **Run** writes the program to it and, for boards with a USB serial
+port of their own, shows its output. Which programmer is used is set in **Project → Build
+settings …** ([avr/building-and-running.md](avr/building-and-running.md#flashing)).
+
+For a **PIC** project the choice is between the *Simulator* and the *Chip on the programmer*
+([pic/building-and-running.md](pic/building-and-running.md#flashing)).
+
+For a mobile project the toolbar has a **device list** next to Run: *Automatic* (a running emulator or a
 connected device, else the first virtual device is started), the connected Android
 devices, the running and the not yet started Android emulators, on a Mac the iOS
 simulators (mobile apps do not run on the desktop – see
@@ -534,11 +570,96 @@ are in [mobile/building-and-running.md](mobile/building-and-running.md#running-f
 |---|---|
 | **Check** | Checks the whole project now (the background check also runs while you type). |
 | **Build** (Ctrl+B) | Saves all changes, then builds for every chosen target, one after the other, with progress in the output panel. |
-| **Run** (F5) | Saves all changes, builds for **this computer** (Debug or Release as chosen) and starts the program. Its standard output and error output appear in the output panel. It gets no standard input. |
+| **Run** (F5) | Saves all changes, builds for **this computer** (Debug or Release as chosen) and starts the program – a debug build of a console, desktop or web project in the [debugger](#debugger). Its standard output and error output appear in the output panel. It gets no standard input. |
+| **Run without debugger** (Ctrl+F5) | The same without the debugger: the ordinary debug build. |
 | **Run tests** (Shift+F5, button **Tests**) | Saves all changes and runs the methods marked `@Test`, as [`tsbneobasic test`](cli.md#test-run-the-projects-tests) does: built into a folder of their own (removed afterwards), without windows. Each test gives a line `ok` or `FAIL` (red, with the reason) in the output panel; **click a line to open the test**. For console, desktop and web projects. |
 | **Stop** | Ends the running program and every program it started (`Shell` commands, helper programs): first asking them to end, by force after two seconds. Closing the IDE does the same – also when the IDE crashes or is killed – so a web program started from the IDE never keeps running in the background and blocking its port. A program that ends by itself leaves what it started running, as in a terminal. |
 | **Open in browser** | For a running web program: opens the address it reported (`http://localhost:8080/` by default) in the default browser. |
 | **Open output folder** | Opens the folder of the last build in the file manager. |
+
+## Debugger
+
+**F5** starts console, desktop and web programs in the debugger when the build settings say
+*Debug*, and mobile apps on an Android device or emulator. Release builds, microcontrollers and
+libraries run without it.
+
+**Breakpoints.** Click beside a line number, or press **F9** for the line of the cursor. A
+right-click there offers **Condition and hits …** (stop only if an expression is true, or only from
+the n-th time on), switching the breakpoint off, and **Run to here**. A breakpoint on a line
+without a statement (blank, comment, `End If` …) goes to the next statement. Breakpoints move with
+the text when you edit, and are kept with the project's settings. The statement `Break` in the
+source stops as well.
+
+**When the program is stopped**, the line is marked yellow, the lines of the calling methods
+green. Holding the mouse over a variable shows its value. The tab **Debugger** below shows:
+
+| | |
+|---|---|
+| **Calls** | the methods that are running, innermost first. Click one to go to its line and see its variables. Below it all breakpoints with a tick to switch them off. |
+| **Variables** | parameters and variables of the method, `Me` and – in the event handlers of a control – `Self`. Objects, arrays, `Dictionary`, `JSONItem` and `MemoryBlock` open level by level; *Modules and shared properties* shows those of the whole project. Values that changed since the last stop are orange. |
+| **Watch** | expressions of your own, evaluated at every stop. |
+
+A double click on a number, text, Boolean, Currency or Color **changes the value**. Local variables
+can be changed in the innermost method, properties and array elements everywhere.
+
+| Keys | |
+|---|---|
+| F5 | Continue |
+| F10 | Step over: the next line, methods it calls in one go |
+| F11 | Step into: the next line, also in a called method |
+| Shift+F11 | Step out: to the end of this method |
+| Ctrl+F10 | Run to the cursor |
+| Shift+F5 | Stop the program |
+
+**Pause** in the toolbar stops at the next statement of the project's own code. A program that
+waits – for a click, a timer, the network – stops when it does something again.
+
+**Web programs.** The headline of the panel names the session whose code is running: its number, the
+address of the browser and the start of `Session.Identifier`. Without this it is code outside of
+sessions, as `App.Open`.
+
+**`System.DebugLog`** goes to the tab **Output** in blue. *Only System.DebugLog* there hides all other
+lines.
+
+**On another computer (Raspberry Pi).** Beside the Run button, choose *This computer → another
+computer* and enter `user@host`. Run then builds for the system of that computer (Linux on x64, arm64 or
+armhf), copies the program to `~/.tsbneobasic-run/<program>` there, starts it and shows its output. The
+debugger works as here, *Stop* ends the program there, and the page of a web program opens in the browser
+of this computer. It needs:
+
+- `ssh` on this computer and a connection that works without a password (`ssh-copy-id user@host`; ports
+  and keys come from `~/.ssh/config`);
+- the port of a web program free on both computers;
+- for desktop programs a screen on that computer: the window opens there (display `:0`).
+
+Everything, also the debugger's connection, goes through the encrypted SSH connection; no port is open
+to the network.
+
+**On an Android device.** F5 with a device or emulator chosen starts the app in the debugger, over the USB
+connection of `adb`. Such an APK is marked *debuggable* and must not be published; an ordinary build is
+not. While the app is stopped it does not react, and after a few seconds Android asks whether to close
+it: choose *Wait*.
+
+**Exceptions.** By default the program stops where an exception is raised that no `Catch` will
+take; *Stop on exceptions* can be set to all or none. Stopping does not change whether and where
+the exception is caught. An exception that only a last resort takes (`App.UnhandledException`,
+the framework's own handling in events) counts as unhandled.
+
+**Expressions** (conditions, watch, new values) know variables, properties, array elements
+(`a(3)`, `grid(1, 2)`), module properties, numbers, `"text"`, `True`, `False`, `Nil`, the
+operators `+ - * / \ Mod = <> < <= > >= Is And Or Not` and brackets. They call no methods and no
+computed properties: looking at a program must not change it.
+
+**Good to know**
+
+- While the program is stopped, all its threads, timers and connections stand still. The window of
+  a desktop program does not redraw, a browser waits for the answer of a web program.
+- The debugger shows the source of the project, not the inside of the framework.
+- A program built for the debugger is larger and slower than an ordinary debug build. It has to be
+  built by F5 or with `tsbneobasic build --debugger` and is not meant to be passed on.
+- The program connects to the IDE through `127.0.0.1` with a key that is new for every
+  run; it opens no port itself. Without the IDE it runs normally.
+- When you change the source while the program runs, the lines shown can differ until the next start.
 
 ## Help
 
@@ -626,8 +747,8 @@ it on the `PATH`; the environment variable `TSBNB_CLAUDE` can name the program i
 | **Appearance** | View → Appearance: Follow system, Light or Dark |
 | **Size** | View → Size (100 % to 250 %), or Ctrl + / Ctrl − |
 
-The settings, the recently opened projects (up to 10), the folded panels and the build
-settings of each project are kept in a small text file:
+The settings, the recently opened projects (up to 10), the folded panels, the folder of the Adds
+and the build settings, breakpoints and watch expressions of each project are kept in a small text file:
 
 | System | File |
 |---|---|
@@ -648,8 +769,12 @@ inside the IDE.
 | Ctrl+W | Close tab |
 | Ctrl+N | Insert item |
 | Ctrl+B | Build |
-| F5 | Run |
-| Shift+F5 | Run tests |
+| F5 | Run (in the debugger); while stopped: continue |
+| Ctrl+F5 | Run without debugger |
+| Shift+F5 | Run tests; while a program is being debugged: stop it |
+| F9 | Set or remove a breakpoint |
+| F10 / F11 / Shift+F11 | Debugger: step over / into / out |
+| Ctrl+F10 | Debugger: run to the cursor |
 | Ctrl+Space | Complete |
 | F12 | In the code editor: go to the definition of the word under the cursor |
 | F1 | Help; in the code editor: help for the word under the cursor |

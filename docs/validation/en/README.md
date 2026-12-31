@@ -10,7 +10,7 @@ cybersecurity, bill of materials (SBOM), vulnerability scan and verification evi
 | | |
 |---|---|
 | Product | tsbNeoBasic (compiler `tsbneobasic`, IDE `tsbneobasic-ide`, runtime library `tsbnb_rt`, framework classes) |
-| Version | 0.22.1 (contains the fixes of anomalies A-01 to A-19) |
+| Version | the one named in the [configuration identification](../generated/facts.md); [02](02-anomalies.md) says which anomaly is fixed in which version |
 | Exact state | see [configuration identification](../generated/facts.md) (commit, toolchain, versions of the embedded libraries) |
 | Manufacturer | tsbSoftware |
 

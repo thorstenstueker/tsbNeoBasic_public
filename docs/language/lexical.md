@@ -178,8 +178,8 @@ Shared  Soft  Sub  Super  True  Using  WeakAddressOf
 ```
 
 `GoTo label` jumps to a line label (`label:` alone on its line) in the same method; see
-[control-flow.md](control-flow.md#goto). `Break` (a debugger breakpoint in other environments) is accepted and does
-nothing. `Using Namespace` is accepted and ignored.
+[control-flow.md](control-flow.md#goto). `Break` stops the program in the
+[debugger of the IDE](../ide.md#debugger); in every other build and run it does nothing. `Using Namespace` is accepted and ignored.
 
 `If` followed directly by `(` is the inline conditional `If(condition, a, b)`; elsewhere it
 starts an `If` statement. `CType(` is the conversion operator.

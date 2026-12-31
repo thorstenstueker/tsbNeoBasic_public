@@ -14,8 +14,8 @@ tsbNeoBasic turns a BASIC program into firmware for 8-bit AVR chips:
 - **megaAVR 0**, such as the ATmega4809 of the Arduino Nano Every;
 - **AVR Dx and Ex**, such as the AVR128DA48 or AVR64DD32.
 
-The result is an Intel HEX file. You write it to the chip with avrdude, through the Arduino
-bootloader, an ISP programmer or UPDI. Before that you can run the program on your computer in
+The result is an Intel HEX file. `tsbneobasic flash` or the IDE writes it to the chip, through the
+Arduino bootloader, an Arduino as ISP programmer or UPDI. Before that you can run the program on your computer in
 the built-in AVR simulator. It shows what the program prints, how the pins change and how much
 stack it uses.
 
@@ -112,8 +112,9 @@ These chips are not supported, and the build says so:
 
 ## What is not there yet
 
-- **Flashing from the IDE:** for now avrdude does it, see
-  [building-and-running.md](building-and-running.md).
+- **Programmers with a USB driver of their own** (USBasp, AVRISP mkII …) and setting fuses from the
+  IDE: `tsbneobasic flash` calls an installed avrdude and has `--fuse`, see
+  [building-and-running.md](building-and-running.md#flashing).
 - **More hardware classes** (by registers all of it is usable already):
   - I2C and SPI on the USI (ATtiny85, ATtiny84);
   - a second I2C, SPI or serial port;

@@ -219,8 +219,8 @@ four times.
 
 ## Serial commands
 
-`Input` does not exist on PIC chips. The shortest way are commands of a single character,
-read with `Serial.ReadByte` and compared as numbers (the ASCII code). Wiring: a USB serial
+`Input` waits for a whole line, and the program stands still meanwhile. A program with other work to do
+takes commands of a single character, read with `Serial.ReadByte` and compared as numbers (the ASCII code). Wiring: a USB serial
 adapter, its RX to RC6 and its TX to RC7.
 
 ```vb
@@ -304,7 +304,7 @@ address 16 holds 42
 no display at &h3C
 ```
 
-- `Hex` is not available on PIC chips, so the scan prints addresses in decimal (80 = &h50).
+- The scan prints addresses in decimal (80 = &h50); `Hex(address)` prints them in hexadecimal.
 - A 24C02 takes the memory address as its "register": `WriteRegister(Eeprom, 16, 42)` writes 42
   to address 16. It needs up to 5 ms per write before it answers again.
 

@@ -78,7 +78,7 @@ End Class
 - When `Run` ends, the chip sleeps. A real firmware loops forever with `Do … Loop`.
 
 While you type, the IDE checks the program against the chip and the PIC rules. A pin the chip
-does not have, a `Double`, or a `New` in a loop are underlined or reported by the build.
+does not have, a `Variant`, or a `New` in a loop are underlined or reported by the build.
 
 ## 4. Run it in the simulator
 
@@ -142,7 +142,8 @@ With MPLAB IPE:
 3. Choose the tool (PICkit 5, SNAP …) and press *Connect*.
 4. Choose the HEX file under *Browse* and press *Program*.
 
-On the command line, `ipecmd` does the same:
+With MPLAB X installed, `tsbneobasic flash Blink --programmer pickit4` does all of this. By hand, `ipecmd`
+does the same:
 
 ```sh
 ipecmd -TPPK4 -P16F18857 -M -F"Blink/build/pic16f18857/Blink.hex"     # PICkit 4
@@ -160,7 +161,7 @@ Open the USB serial adapter's port at 9600 baud, 8 data bits, no parity, 1 stop 
 picocom -b 9600 --imap lfcrlf /dev/ttyUSB0
 ```
 
-`Print` ends each line with LF; `--imap lfcrlf` shows each line at the left edge.
+`Print` ends each line with LF; `--imap lfcrlf` shows each line at the left edge. For terminals without such an option set `SerialLineEnd = CRLF` in the project.
 
 ## Next steps
 

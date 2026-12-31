@@ -220,7 +220,8 @@ Print New Date(2024, 5, 1).SQLDate
 ## `AddressOf` and `WeakAddressOf`
 
 `AddressOf method` produces a reference to a method that can be stored in a delegate or passed
-to `AddHandler`. See [delegates-events.md](delegates-events.md).
+to `AddHandler`. `WeakAddressOf method` does the same without keeping the method's object alive.
+See [delegates-events.md](delegates-events.md).
 
 ## The Pair operator
 

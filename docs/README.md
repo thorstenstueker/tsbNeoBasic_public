@@ -8,6 +8,7 @@ projects and compiles them.
 
 ## Start here
 
+- [Learn programming](learn.md) – never written a program? Eight short steps from "Hello" to a window
 - [Getting started](getting-started.md) – install, first console, desktop and web program
 - [Compatibility with API 1 and Web 1](compatibility.md) – what is the same, what is new,
   what differs and why (libraries, encrypted databases, plugins)

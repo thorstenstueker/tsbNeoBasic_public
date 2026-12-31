@@ -118,6 +118,7 @@ operating system or local users; (4) the supply chain of the tool.
 | `TSBNB_WEB_CSP` | script part of the Content Security Policy: `report` (default), `enforce`, `off` | `enforce` once the program runs without reported violations |
 | `TSBNB_WEB_SESSION_LIMIT` | session end without a request from the browser (default 60 s) | – |
 | `TSBNB_WEB_EXIT_AFTER` | stops the server after N requests (for tests) | do not set in operation |
+| `TSBNB_DEBUG` | only programs built with `--debugger` (the IDE's F5): port and key of the debugger on `127.0.0.1`; the program connects to it, opens no port and removes the variable at once. Whoever sets it controls the program – as anyone can who starts it | do not pass such builds on; release builds and ordinary debug builds contain no debugger code |
 | `TSBNB_PRINT_FILE` | printing to a PDF file instead of the printer (for tests) | do not set in operation |
 | `SSL_CERT_FILE`, `http_proxy`, `https_proxy`, `no_proxy` | trust store and proxy for outgoing connections | define in the operating environment |
 | `TSBNB_NO_GUI` | without user interface | – |

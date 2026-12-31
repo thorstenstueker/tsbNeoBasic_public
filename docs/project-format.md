@@ -65,7 +65,8 @@ Sound Click = "Resources/click.wav"
 - `Key = Value` lines are settings.
 - `Picture <Name> = "<path>"` and `Sound <Name> = "<path>"` add a picture or sound
   resource. The path is relative to the project folder. In code, the resource is
-  available under its name, for example `Logo.Width`.
+  available under its name, for example `Logo.Width` or `Click.Play`. The content of the file goes
+  into the program when the code uses it; the file itself need not be delivered.
 
 Settings the compiler uses:
 
@@ -76,6 +77,7 @@ Settings the compiler uses:
 | `DefaultWindow` | The window (desktop), page (web) or screen (mobile) that opens at start. `DefaultWebPage` is accepted as well. |
 | `AppName` | Name of the executable. `LinuxX86AppName`, `WindowsAppName` and `MacOSXAppName` take precedence if they are set. Default: the name of the project file. |
 | `MajorVersion`, `MinorVersion`, `BugVersion`, `ShortVersion`, `LongVersion` | The version of the application, available to the program at run time. |
+| `Manufacturer`, `ManufacturerURL`, `ManufacturerEmail`, `License` | For the program's [bill of materials](cli.md#build-compile-into-an-executable) (SBOM): who makes the program, how to reach them, and its licence – an SPDX expression (`MIT`, `LicenseRef-ACME-EULA`) or a text (`All rights reserved`). The Cyber Resilience Act and BSI TR-03183-2 ask for them; a `--release` build says when one is missing. |
 | `Theme` | `Standard` (default) or `Glass`: the look of the controls of web and mobile programs, see-through glass over a soft background (light or dark as `Appearance` says). `App.Theme` switches it while the program runs; see [the web glass theme](framework/web.md#the-glass-theme) and [the mobile one](mobile/user-interface.md#the-glass-theme). In the IDE: the App properties. |
 | `Appearance` | `System` (default), `Light` or `Dark`: the light or dark look when the program starts (desktop, web, mobile, embedded). `App.Appearance` switches it while the program runs; see [Light and dark appearance](framework/appearance.md). In the IDE: the App properties. |
 | `WebPort` | Web: the HTTP port (default 8080). `--port` and `TSBNB_WEB_PORT` take precedence when the program starts. |

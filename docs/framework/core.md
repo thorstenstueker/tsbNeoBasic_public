@@ -32,7 +32,7 @@ desktop, web or service).
 `Object` can hold any instance; use `IsA` and a cast to get back the concrete type.
 
 ```basic
-Var things() As Object
+Dim things() As Object
 things.Add(New Dictionary)
 things.Add(New Random)
 For Each o As Object In things
@@ -95,7 +95,7 @@ End Class
 
 Sub Reserve(n As Integer)
   If n > 100 Then
-    Var e As New QuotaExceeded
+    Dim e As New QuotaExceeded
     e.Message = "at most 100 seats"
     e.Limit = 100
     Raise e
@@ -147,12 +147,12 @@ objects. Entries keep their insertion order.
 ### Creating
 
 ```basic
-Var ages As New Dictionary
+Dim ages As New Dictionary
 ages.Value("Mira") = 34
 ages.Value("Jonas") = 29
 
 // with initial entries (Pair syntax `key : value`)
-Var colors As New Dictionary("sky" : &c3399FF, "grass" : &c33AA33)
+Dim colors As New Dictionary("sky" : &c3399FF, "grass" : &c33AA33)
 ```
 
 ### Members
@@ -275,8 +275,8 @@ goes away, the object is freed and `Value` returns `Nil`.
 | Value | `Computed Value As Object` (read-only) | The object, or `Nil` once it is gone. |
 
 ```basic
-Var cache As New Dictionary
-Var w As New WeakRef(cache)
+Dim cache As New Dictionary
+Dim w As New WeakRef(cache)
 cache = Nil
 If w.Value Is Nil Then Print "the cache has been released"
 ```
@@ -300,7 +300,7 @@ method returns an object implementing `Iterator`.
 Class Countdown Implements Iterable
   Property From As Integer
   Function GetIterator() As Iterator
-    Var it As New CountdownIterator
+    Dim it As New CountdownIterator
     it.Current = From + 1
     Return it
   End Function
@@ -318,7 +318,7 @@ Class CountdownIterator Implements Iterator
 End Class
 
 // usage
-Var c As New Countdown
+Dim c As New Countdown
 c.From = 3
 For Each n As Integer In c
   Print Str(n)     // 3, 2, 1, 0
@@ -342,10 +342,10 @@ interchangeably.
 ### Creating
 
 ```basic
-Var mb As New MemoryBlock(16)       // 16 zero bytes
-Var fromText As MemoryBlock = "ABC" // 3 bytes
-Var bytes() As UInt8 = Array(1, 2, 3)
-Var fromArray As New MemoryBlock(bytes)
+Dim mb As New MemoryBlock(16)       // 16 zero bytes
+Dim fromText As MemoryBlock = "ABC" // 3 bytes
+Dim bytes() As UInt8 = Array(1, 2, 3)
+Dim fromArray As New MemoryBlock(bytes)
 ```
 
 A block created from a foreign pointer (`New MemoryBlock(p)`) has an unknown size (`Size` is -1);
@@ -411,7 +411,7 @@ All accessors take a 0-based byte `offset`. Each one is a get/assign pair:
 ```basic
 // 2-byte magic, 1-byte version, 4-byte big-endian payload length
 Function MakeHeader(payloadLength As Integer) As String
-  Var h As New MemoryBlock(7)
+  Dim h As New MemoryBlock(7)
   h.LittleEndian = False
   h.StringValue(0, 2) = "TB"
   h.UInt8Value(2) = 1
@@ -456,7 +456,7 @@ available, as are the operators `And`, `Or`, `Xor` and `Not` on integers.
 ```basic
 Const kReadable = &b001
 Const kWritable = &b010
-Var flags As Integer = kReadable Or kWritable
+Dim flags As Integer = kReadable Or kWritable
 If Bitwise.BitAnd(flags, kWritable) <> 0 Then Print "writable"
 Print Str(Bitwise.ShiftLeft(1, 10))   // 1024
 ```
@@ -507,7 +507,7 @@ sequence reproducible. `System.Random` returns a new generator.
 | RandomizeSeed | `Sub RandomizeSeed()` | Picks a new random seed. |
 
 ```basic
-Var dice As New Random
+Dim dice As New Random
 dice.Seed = 2024          // same rolls every run
 For i As Integer = 1 To 5
   Print Str(dice.InRange(1, 6))
@@ -542,13 +542,13 @@ The hash algorithm is selected with `Crypto.Algorithm` (or the 2019r2 name
 
 ```basic
 // store a password hash with a random salt
-Var salt As String = Crypto.GenerateRandomBytes(16)
-Var stored As String = EncodeHex(salt) + "$" + _
+Dim salt As String = Crypto.GenerateRandomBytes(16)
+Dim stored As String = EncodeHex(salt) + "$" + _
   EncodeHex(Crypto.PBKDF2(salt, "correct horse", 100000, 32, Crypto.Algorithm.SHA256))
 
 // encrypt data for a database field; the row's id is protected with it
-Var key As String = Crypto.PBKDF2(salt, passphrase, 600000, 32, Crypto.Algorithm.SHA256)
-Var sealed As String = Crypto.AESGCMEncrypt(key, secret, "row 17")
+Dim key As String = Crypto.PBKDF2(salt, passphrase, 600000, 32, Crypto.Algorithm.SHA256)
+Dim sealed As String = Crypto.AESGCMEncrypt(key, secret, "row 17")
 rec.Column("secret") = EncodeBase64(sealed)
 Try
   secret = Crypto.AESGCMDecrypt(key, sealed, "row 17")
@@ -557,9 +557,9 @@ Catch e As RuntimeException
 End Try
 
 // sign and verify
-Var priv, pub As String
+Dim priv, pub As String
 If Crypto.RSAGenerateKeyPair(2048, priv, pub) Then
-  Var sig As MemoryBlock = Crypto.RSASign("invoice #17", priv)
+  Dim sig As MemoryBlock = Crypto.RSASign("invoice #17", priv)
   Print Str(Crypto.RSAVerifySignature("invoice #17", sig, pub))   // True
 End If
 ```
@@ -627,11 +627,11 @@ Array members:
 | Remove / RemoveAt | `Sub RemoveAt(index As Integer)` | Removes an element. |
 
 ```basic
-Var order As New JSONItem
+Dim order As New JSONItem
 order.Value("id") = 1042
 order.Value("paid") = False
-Var lines As New JSONItem
-Var l As New JSONItem
+Dim lines As New JSONItem
+Dim l As New JSONItem
 l.Value("sku") = "PEN-RED"
 l.Value("qty") = 3
 lines.Add(l)
@@ -639,7 +639,7 @@ order.Value("lines") = lines
 order.Compact = False
 Print order.ToString
 
-Var back As New JSONItem(order.ToString)
+Dim back As New JSONItem(order.ToString)
 Print back.Child("lines").Child(0).Value("sku").StringValue   // PEN-RED
 ```
 
@@ -651,7 +651,7 @@ Dictionary (with nested Dictionaries, JSONItems and scalar values). Both are als
 their namespace prefix.
 
 ```basic
-Var d As Dictionary = ParseJSON("{""city"":""Graz"",""zip"":8010}")
+Dim d As Dictionary = ParseJSON("{""city"":""Graz"",""zip"":8010}")
 Print d.Value("city").StringValue
 d.Value("country") = "AT"
 Print GenerateJSON(d)
@@ -738,9 +738,9 @@ uses the computer's local time.
 | SecondsFromGMT | `Property SecondsFromGMT As Integer` | Offset to UTC at the moment the object was created (for a fixed zone: the offset). |
 
 ```basic
-Var berlin As New TimeZone("Europe/Berlin")
-Var meeting As New DateTime(2024, 7, 1, 14, 0, 0, 0, berlin)
-Var ny As New DateTime(meeting.SecondsFrom1970, New TimeZone("America/New_York"))
+Dim berlin As New TimeZone("Europe/Berlin")
+Dim meeting As New DateTime(2024, 7, 1, 14, 0, 0, 0, berlin)
+Dim ny As New DateTime(meeting.SecondsFrom1970, New TimeZone("America/New_York"))
 Print ny.SQLDateTime                // 2024-07-01 08:00:00
 ```
 
@@ -768,16 +768,16 @@ locale; they always use `.` and `,`.
 ### Example
 
 ```basic
-Var due As New Date(2025, 1, 31)
+Dim due As New Date(2025, 1, 31)
 due.Month = due.Month + 1          // normalizes to 2025-03-03
 Print due.SQLDate
 
-Var start As New Date(2025, 3, 1)
-Var later As Date = start + New DateInterval(0, 0, 10)
-Var gap As DateInterval = later - start
+Dim start As New Date(2025, 3, 1)
+Dim later As Date = start + New DateInterval(0, 0, 10)
+Dim gap As DateInterval = later - start
 Print Str(gap.Days) + " days"       // 10 days
 
-Var stamp As DateTime = DateTime.Now
+Dim stamp As DateTime = DateTime.Now
 Print stamp.ToString(DateTime.FormatStyles.Long, DateTime.FormatStyles.Short)
 ```
 
@@ -785,7 +785,7 @@ The global functions `Ticks` (sixtieths of a second since the program started) a
 `Microseconds` (a Double with the microseconds since the program started) measure elapsed time:
 
 ```basic
-Var t0 As Double = Microseconds
+Dim t0 As Double = Microseconds
 DoTheWork
 Print "took " + Format((Microseconds - t0) / 1000, "0.0") + " ms"
 ```
@@ -812,7 +812,7 @@ Instance methods on numbers: `n.ToString` / `n.ToText`, `n.Equals(other)`, and f
 grouped digits, for example `1.234.567` for `de-DE`).
 
 ```basic
-Var mask As Integer = Integer.FromHex("FF00")
+Dim mask As Integer = Integer.FromHex("FF00")
 Print mask.ToBinary
 Print Str(Double.Parse("2.5") * 2)
 ```

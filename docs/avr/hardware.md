@@ -334,7 +334,7 @@ End If
 
 | Member | Description |
 |---|---|
-| `Print text` | Sends the text and a line end (LF, byte 10). It takes a `String`: numbers need `Str`. It waits until the bytes are in the transmitter, so at 9600 baud a character takes about 1 ms. |
+| `Print text` | Sends the text and a line end (LF, byte 10; CR and LF with the project setting `SerialLineEnd = CRLF`). It takes a `String`: numbers need `Str`. It waits until the bytes are in the transmitter, so at 9600 baud a character takes about 1 ms. |
 | `Input As String` | Waits until a line arrives and returns it without the line end. **The line must end with LF** (`\n`); CR is ignored. At most 80 characters are kept. Nothing is echoed. |
 | `Serial.Available As Integer` | Bytes received and not read yet. |
 | `Serial.ReadByte As Integer` | The next byte, or -1 when nothing is there. |
@@ -348,12 +348,45 @@ Fast baud rates need a fast clock: at 1 MHz, 9600 is the limit; at 8 or 16 MHz, 
 read from the same buffer. Bytes that arrive while the buffer is full are lost, so read often
 enough.
 
+### Event of the serial port
+
+```vb
+' file Commands.tsbnb
+Class Commands Inherits SerialReceiver
+  Property Line As String
+  Handles Sub DataAvailable()
+    Dim b As Integer = Serial.ReadByte
+    If b = 10 Then
+      Print "command: " + Line
+      Line = ""
+    ElseIf b <> 13 Then
+      Line = Line + Chr(b)
+    End If
+  End Sub
+End Class
+
+' in Run
+Dim c As New Commands
+Do
+  DoEvents(100)
+Loop
+```
+
+| Member | Description |
+|---|---|
+| `DataAvailable` event | Received bytes wait. Raised by `DoEvents`, again and again until they are read: read at least one byte in the handler. |
+| `Close`, `Open` | Ends the events, starts them again. A `SerialReceiver` is open from `New` on and stays in memory until `Close`. |
+
+On chips without a serial port the event never comes.
+
+### Terminal programs
+
 **Your terminal must send LF at the end of a line:**
 
 | Terminal | Setting |
 |---|---|
 | Arduino Serial Monitor | line ending *Newline* or *Both NL & CR* |
-| picocom | `picocom -b 9600 --omap crlf --imap lfcrlf /dev/ttyACM0` (sends CR LF, shows each line at the left edge) |
+| picocom | `picocom -b 9600 --omap crlf --imap lfcrlf /dev/ttyACM0` (sends CR LF, shows each line at the left edge; without `--imap lfcrlf` when the project has `SerialLineEnd = CRLF`) |
 | PuTTY | *Terminal → Implicit CR in every LF*; PuTTY sends CR only, so use `Serial` and treat CR (13) as the end, or send Ctrl+J |
 | screen | sends CR only, so `Input` never returns: use `Serial` and treat CR (13) as the end |
 

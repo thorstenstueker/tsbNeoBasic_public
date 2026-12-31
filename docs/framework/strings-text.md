@@ -126,8 +126,8 @@ Shared members of the type names:
 | `Text.FromCString(p, enc)` | String from a zero-terminated buffer at `p`. |
 
 ```basic
-Var line As String = "2025-04-07;Graz;12.5"
-Var parts() As String = line.Split(";")
+Dim line As String = "2025-04-07;Graz;12.5"
+Dim parts() As String = line.Split(";")
 Print parts(1)                          // Graz
 Print Str(line.IndexOf("Graz"))         // 11
 If line.BeginsWith("2025") Then Print "this year"
@@ -146,8 +146,8 @@ Print Uppercase(NthField(line, ";", 2)) // GRAZ
 | `EndOfLine.Macintosh` | CR |
 
 ```basic
-Var normalized As String = ReplaceLineEndings(fileText, EndOfLine.Unix)
-Var rows() As String = normalized.Split(EndOfLine.Unix)
+Dim normalized As String = ReplaceLineEndings(fileText, EndOfLine.Unix)
+Dim rows() As String = normalized.Split(EndOfLine.Unix)
 ```
 
 ---
@@ -192,7 +192,7 @@ Print Format(7, "000")                 // 007
 | `DecodeURLComponent(s)` | Decodes it. |
 
 ```basic
-Var digest As String = Crypto.SHA1("hello")
+Dim digest As String = Crypto.SHA1("hello")
 Print EncodeHex(digest)
 Print "https://example.org/search?q=" + EncodeURLComponent("rock & roll")
 ```
@@ -292,17 +292,17 @@ An invalid pattern raises `RegExException`.
 
 ```basic
 // collect all e-mail-like words
-Var re As New RegEx
+Dim re As New RegEx
 re.SearchPattern = "([\w.]+)@([\w.]+)"
-Var text As String = "Ask anna@example.org or tom@test.net"
-Var m As RegExMatch = re.Search(text)
+Dim text As String = "Ask anna@example.org or tom@test.net"
+Dim m As RegExMatch = re.Search(text)
 While m <> Nil
   Print m.SubExpressionString(1) + " at " + m.SubExpressionString(2)
   m = re.Search
 Wend
 
 // reformat dates
-Var d As New RegEx
+Dim d As New RegEx
 d.SearchPattern = "(\d{4})-(\d{2})-(\d{2})"
 d.ReplacementPattern = "$3.$2.$1"
 d.Options.ReplaceAllMatches = True

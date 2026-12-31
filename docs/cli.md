@@ -36,18 +36,41 @@ Errors are printed to standard error in the usual compiler form:
 
 ```text
 path/to/Item.tsbnb:12:5: error: unknown method `Foo`
+    what to do [E203]: Check the spelling. A method of a module may need its module: `Module.Method`; …
 ```
+
+The second line says what to do. The code in brackets stays the same between versions, also when
+the wording changes. The IDE shows the advice under each error.
 
 The line number refers to the item file. For API 1 text projects it is the line in the
 original `.xojo_code`/`.xojo_window` file. A command that finds errors ends with exit
 code 1. Informational messages start with `note:`.
+
+### Errors as JSON
+
+For editors, build scripts and AI tools, `check --json` and `build --json` write one document to
+the standard output:
+
+```json
+{
+  "version": 1,
+  "ok": false,
+  "messages": [
+    {"severity": "error", "file": "path/to/App.tsbnb", "line": 4, "column": 11, "message": "unknown identifier `cuont`", "code": "E202", "advice": "Check the spelling. …"}
+  ]
+}
+```
+
+`severity` is `error`, `warning` or `note`; a message without a place has no `file`, `line` and
+`column`; `code` and `advice` belong to errors of the compiler. `column` is 0 when it is not known. A
+successful `build` adds `built`, the path of the program. The exit code is the same as without `--json`.
 
 ## Commands
 
 ### `check`: check without building
 
 ```sh
-tsbneobasic check <project> [--parse-only] [--report-usage]
+tsbneobasic check <project> [--parse-only] [--report-usage | --json]
 ```
 
 Loads the project and lists its items with their member and control counts. Then it
@@ -88,17 +111,21 @@ characters without spaces, upper and lower case and digits; not names made of wo
 App.tsbnb:12:18: warning: a text given to `Password` in `App` looks like a secret; it can be read in the program with `strings`: mark it `@Secret` (obfuscated) or keep it outside the program
 ```
 
+[Adds](adds/README.md) that do not fit are reported as well: one that `add.toml` says is needed and that
+is missing, two that exclude each other, one for another kind of project, a manifest without a version.
+
 Warnings do not stop the build.
 
 | Option | Meaning |
 |---|---|
 | `--parse-only` | Check the syntax only and skip the type check. |
+| `--json` | Errors, warnings and notes as one JSON document on the standard output, see [JSON](#errors-as-json). |
 | `--report-usage` | Also print which framework classes, controls, superclasses, functions and members the project uses, and how often. This is useful to see which parts of the framework a project depends on. |
 
 ### `build`: compile into an executable
 
 ```sh
-tsbneobasic build <project> [--target <target>] [--release] [-o <dir>] [--backend cranelift|c] [--emit-obj]
+tsbneobasic build <project> [--target <target>] [--release] [-o <dir>] [--backend cranelift|c] [--emit-obj] [--debugger] [--sbom-format cyclonedx|spdx] [--json]
                   [--sign-key <key> [--sign-alias <alias>] [--provisioning-profile <file>]]
 ```
 
@@ -109,6 +136,9 @@ tsbneobasic build <project> [--target <target>] [--release] [-o <dir>] [--backen
 | `-o`, `--out <dir>` | Output folder. Default: `<project folder>/build/<target>/`. |
 | `--backend <b>` | Code generator: `cranelift` (default) or `c`. `linux-armhf` always uses `c`. Asking for `cranelift` there is an error. |
 | `--emit-obj` | Keep the intermediate object file `<name>.o` (and `<name>.c` with the C backend) in the output folder. |
+| `--debugger` | Build for the [debugger of the IDE](ide.md#debugger): the methods of the project report their lines and variables. Larger and slower; not together with `--release`, not for passing on. Has no effect on microcontrollers. |
+| `--json` | Errors, warnings, notes and the built file as one [JSON document](#errors-as-json). |
+| `--sbom-format <f>` | The bill of materials next to the program: `cyclonedx` (CycloneDX 1.6, `<name>.cdx.json`, the default) or `spdx` (SPDX 2.3, `<name>.spdx.json`). |
 | `--sign-key <key>` | Sign the result with your own key: an Android keystore (`.jks`, `.keystore`, `.p12`; the APK is signed again with apksigner instead of the debug key), a Windows code signing certificate with its key (`.pfx`/`.p12`; osslsigncode on Linux and macOS, signtool on Windows), an Apple developer certificate (`.p12`, signed with rcodesign on every system; on a Mac also the name of a keychain certificate, signed with codesign; macOS programs get the hardened runtime). The password comes from `TSBNB_SIGN_PASSWORD`. Linux programs have no signature format; sign the package instead. Without the option nothing changes (debug key, ad hoc or unsigned). |
 | `--sign-alias <alias>` | Android: the key in the keystore. |
 | `--provisioning-profile <file>` | iOS devices: the `.mobileprovision` to embed; its entitlements are used for the signature. |
@@ -116,8 +146,11 @@ tsbneobasic build <project> [--target <target>] [--release] [-o <dir>] [--backen
 On success, the command prints `built <path of the executable>`. For mobile projects this
 is the APK or the `.app` bundle.
 
-Next to the program it writes its bill of materials, `<name>.cdx.json` (CycloneDX 1.5): the
-runtime packages whose code is in this program, with version, licence and checksum – see
+Next to the program it writes its bill of materials (SBOM), `<name>.cdx.json`: the program with
+its manufacturer, version, licence and hash, the Adds, the runtime packages whose code is in this
+program, and the native libraries it opens with `Declare`. Manufacturer and licence come from the
+[project settings](project-format.md#the-project-file). For the same document from every build set
+`SOURCE_DATE_EPOCH` (its time stamp). See
 [validation/en/05-sbom.md](validation/en/05-sbom.md#bill-of-materials-of-each-program).
 
 The executable is named after the project. The first of the project settings
@@ -258,7 +291,16 @@ $ tsbneobasic trace Dosing --run-tests --requirements requirements.csv
 
 ```sh
 tsbneobasic flash <project> [--target esp32|esp32s3|esp32c3|esp32c6] [--port <serial port>] [--monitor <serial port>] [--qemu] [--seconds <n>] [--release]
+                          [--programmer <name>] [--baud <n>] [--fuse <field>=<setting>] [--power <volts>]
 ```
+
+For an AVR chip the command writes the program through `--port` with the Arduino bootloader, an
+Arduino as ISP programmer or a UPDI adapter, reads it back and compares. `--baud` and
+`--fuse` are for AVR only ([avr/building-and-running.md](avr/building-and-running.md#flashing)).
+
+For a PIC chip `--programmer` names the programmer (`pickit5`, `pickit4`, `snap` …); the `ipecmd` of an installed
+MPLAB X writes the chip, `--power` has the programmer supply it
+([pic/building-and-running.md](pic/building-and-running.md#flashing)).
 
 For a SAM chip the command builds the firmware and copies it to the drive of the board's UF2
 bootloader; `--port` names the drive when there are several
@@ -275,6 +317,7 @@ after that time. The firmware is built in an empty folder every time
 
 ```sh
 tsbneobasic api <project> [<name>] [--find <text>] [--own] [--source]
+tsbneobasic api <project> --add <Add>
 ```
 
 Shows what really exists for the kind of the project (desktop, web, console or mobile): the
@@ -289,6 +332,7 @@ It is meant for looking something up quickly, and for AI assistants (see
 | `api <project> ListBox` | The class with its own and its inherited members (`--own`: only its own) |
 | `api <project> ListBox.AddRow` | One member, with all overloads, also when inherited |
 | `api <project> ListBox.AddRow --source` | The same with each member's source as the framework writes it (members implemented in the runtime show their runtime call) |
+| `api <project> --add tsbzip` | What an [Add](adds/README.md) of the project offers: version, licence, and its classes and modules with their public members |
 | `api <project> --find Cell` | Every class, module, member and global function (`EncodeBase64`, `Microseconds` …) whose name contains the text |
 
 A name that does not exist is reported as such, with similar names, and with a note for names of
@@ -311,7 +355,7 @@ Similar names: MobileTable, MutableMemoryBlock
 ### `coverage`: which framework entries the tests use
 
 ```sh
-tsbneobasic coverage [<folder> …] [-o <report.md>] [--baseline <file>] [--write-baseline <file>]
+tsbneobasic coverage [<folder> …] [--system android|ios] [-o <report.md>] [--baseline <file>] [--write-baseline <file>]
 ```
 
 Analyses every project below the folders (default `tests`) and writes down which entries of
@@ -322,6 +366,11 @@ through a subclass counts for the class that declares it. The report (Markdown) 
 share per framework part, the entries not covered per class, and the projects that could not
 be analysed (with their first error). It shows the gaps; whether a test checks what it uses is
 up to the test.
+
+`--system` counts for one mobile system: only console programs and mobile apps below the folders, without the
+tests that do not run there (a file `only.txt` names the systems of a test, `android.txt` or `ios.txt` says why it
+cannot run on that one). `tsbneobasic coverage tests/lang tests/mobile --system android` is
+[docs/validation/generated/coverage-android.md](validation/generated/coverage-android.md).
 
 `--write-baseline` writes the entries not covered into a file (one per line,
 `<part> Class.Member (Kind)`); `--baseline` exits with 1 and names every entry that is not
@@ -394,6 +443,56 @@ tsbneobasic add MyApp thread Importer
 tsbneobasic add MyApp webpage LoginPage --folder Pages
 ```
 
+### `adds`: source code that extends a project
+
+An [Add](adds/README.md) is a folder with tsbNeoBasic source code that is copied into the project
+folder and compiled into the program. In the IDE: **Insert → Insert Add …**.
+
+```sh
+tsbneobasic adds list <project or folder with Adds>
+tsbneobasic adds insert <project> --from <folder with Adds> <name>…
+tsbneobasic adds outdated <project> --from <folder with Adds>
+tsbneobasic adds update <project> <name> --from <folder with Adds> [--force] [--no-test]
+tsbneobasic adds new <folder>
+```
+
+| Command | What it does |
+|---|---|
+| `list` | The Adds of a project, or those in a folder, with version, project types and the Adds they need. |
+| `insert` | Copies the named Adds and the Adds they need. Nothing is copied when one of them does not fit: another project type, a name the project uses already, an Add it cannot be combined with, a file that does not match `SHA256SUMS`. |
+| `outdated` | Lists the Adds of the project that have a newer version in the folder; exit code 1 when there are any. |
+| `update` | Replaces the folder of an Add, then checks the project and runs its tests; when they fail the old version comes back (`--no-test`: without this). When you changed files in it, or added some, the command names them and stops; `--force` replaces it anyway. |
+| `new` | Starts an Add of your own: `add.toml`, `README.md`, a module and a test. |
+
+`--from` is the folder that contains the Adds, for example the unpacked `addInstall.zip`, or a git
+repository: `https://host/adds.git`, `ssh://…` or `git@host:…`, with `#v1.2` for a tag or branch (the
+program `git` must be installed; it uses the access you have set up for it).
+
+**What describes an Add.** Its folder has a description, `LIESMICH.md` or `README.md`, that is read
+like this:
+
+```text
+# tsbzip – ZIP archives                                  title
+Version 1.0.1 · Project types: console, desktop, web     version and project types
+- **Needs tsbaes** (class `TsbAes`).                     Adds it needs
+- **Not together with otherzip** …                       Adds it cannot be combined with
+```
+
+(German: `Projektarten:`, `Braucht`, `Nicht zusammen mit`.) A file `add.toml` can say the same and
+wins over the description:
+
+```toml
+version = "1.0.1"
+title = "ZIP archives"
+kinds = ["console", "desktop", "web"]
+needs = ["tsbaes"]
+conflicts = []
+licence = "MIT"
+```
+
+Test programs in the Add's folder (folders with a project file of their own) and hidden files are
+not copied.
+
 ### `import`: convert an API 1 / Web 1 project
 
 ```sh
@@ -463,6 +562,7 @@ How the linker is chosen when `TSBNB_LINKER` is not set is described in
 | Variable | Meaning |
 |---|---|
 | `TSBNB_NO_GUI=1` | Desktop programs run without a window system: windows and controls exist only inside the program, and no native window is opened. The same happens when there is no display. Used for automated tests. |
+| `TSBNB_DEBUG` | Set by the IDE for programs built with `--debugger`: port and key of the debugger on this computer. Any other program ignores it. |
 | `TSBNB_WEB_PORT` | HTTP port of a web program if `--port` is not given (default 8080). |
 | `TSBNB_WEB_CERT` | Certificate file for HTTPS if `--certificate` is not given. |
 | `TSBNB_WEB_SESSION_LIMIT` | Seconds without any request from a browser after which a web session is closed (default 60). |

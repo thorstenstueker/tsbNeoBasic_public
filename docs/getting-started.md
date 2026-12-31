@@ -5,7 +5,8 @@ compatible with API 1 and Web 1. It compiles console, desktop and web programs i
 executables for Linux, Windows and macOS. It can also read and compile existing "API 1"
 and "Web 1" text projects directly.
 
-This page covers installation and your first console, desktop and web program.
+This page covers installation and your first console, desktop and web program. If you have never
+programmed before, continue after the installation with [Learn programming](learn.md).
 
 - [Command line compiler](cli.md)
 - [Build targets](targets.md)

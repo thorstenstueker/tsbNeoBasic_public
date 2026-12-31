@@ -91,7 +91,8 @@ Dim p As Ptr = report
 Dim again As New Pipeline.Reporter(p)
 ```
 
-This is used to pass callbacks to native libraries ([declares.md](declares.md#callbacks)). A
+C code must not call this address: to give a native library a callback, declare the parameter
+with the delegate type ([declares.md](declares.md#callbacks)). A
 delegate rebuilt from a pointer has no bound object, so this round trip is only meaningful for
 module and shared methods.
 
@@ -208,6 +209,10 @@ End Class
   handler, that implementation runs and a handler attached with `AddHandler` is not called.
   Use `AddHandler` for events that the class leaves unimplemented.
 * The handler method may be an instance method, a shared method, or a module method.
+* The event keeps the object of an instance method alive as long as the object that raises it
+  exists. With `AddHandler object.EventName, WeakAddressOf method` it does not: when that object is
+  gone, the event no longer has this handler. Use it when the object with the method owns the one
+  that raises the event (its own `Timer` or socket); otherwise the two keep each other alive.
 
 This is the usual way to handle events of objects that are created in code, such as timers,
 sockets and threads.

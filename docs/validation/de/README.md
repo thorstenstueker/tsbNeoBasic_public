@@ -11,7 +11,7 @@ Schwachstellenprüfung und Verifikationsnachweise.
 | | |
 |---|---|
 | Produkt | tsbNeoBasic (Compiler `tsbneobasic`, IDE `tsbneobasic-ide`, Laufzeitbibliothek `tsbnb_rt`, Framework-Klassen) |
-| Version | 0.22.1 (enthält die Korrekturen der Anomalien A-01 bis A-19) |
+| Version | die in der [Konfigurationsidentifikation](../generated/facts.md) genannte; welche Anomalie in welcher Version behoben ist, steht in [02](02-anomalien.md) |
 | Genauer Stand | siehe [Konfigurationsidentifikation](../generated/facts.md) (Commit, Toolchain, Versionen der eingebetteten Bibliotheken) |
 | Hersteller | tsbSoftware |
 

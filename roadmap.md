@@ -346,15 +346,22 @@ use. Docs: [docs/avr](docs/avr/README.md). Tests: `cargo test -p tsbneobasic --t
 1. **Flashing from the IDE and the command line** with own implementations of the documented
    protocols: Arduino bootloader (STK500v1/v2, AVR109), UPDI over a USB serial adapter, ISP
    through a programmer (USBasp, AVRISP mkII, Arduino as ISP); clock and fuses from the IDE.
-   Until then avrdude (installed by the user, not shipped).
+   **Done 2026-12-30 (27.1.2):** `avrflash.rs`: STK500v1 (Arduino bootloader, Arduino as ISP), STK500v2
+   (Mega), AVR109 (Leonardo), UPDI; `flash --programmer/--baud/--fuse`; in the IDE the board is chosen
+   in the toolbar. Tested against played programmers that avrdude also writes to (`tests/avrflash.rs`),
+   **not on a board yet**. The IDE reads and changes fuses (**Fuses …**, `fuses_dialog.rs`). USBasp, AVRISP mkII
+   and jtag2updi go to an installed avrdude, also from the IDE.
 2. Chips with 4 KB of flash or less: **done 2026-12-20, released in 27.1.0** (a small program runs on 270 of
    285 chips; programs of every AVR and SAM chip got smaller, a blinking LED 4 instead of 7.5 KB).
-   Still refused: the reduced core (ATtiny4/5/9/10/20/40/102/104) and ATtiny11/12/15.
+   Refused for good: ATtiny11/12/15 (no RAM) and the reduced core (ATtiny4/5/9/10/20/40/102/104). Tried
+   2026-12-30: start code, linking and simulator are ready for the reduced core, but LLVM's AVR back end (zig
+   0.16) fails on ordinary functions ("no registers from class available to allocate", three functions of the
+   runtime), so programs could break at any change. To be tried again with a newer LLVM.
 3. Events of the hardware classes: **done 2026-12-20 for pins (`GPIOPin.Edge`, `Changed`) and `Timer`,
-   released in 27.1.0**, also on SAM (not yet on a board). Open: an event for serial receive (`Serial` has no
-   instance to handle it in; `Serial.Available` in a `Timer` does the job).
-4. `Input` on chips without a UART: **done 2026-12-20, released in 27.1.0** (setting `SerialRxPin`). Still
-   open: `Print` ends lines with LF only.
+   released in 27.1.0**, also on SAM (not yet on a board). The event for serial receive:
+   **done 2026-12-30 (27.1.2)**, class `SerialReceiver` with `DataAvailable` (AVR, SAM).
+4. `Input` on chips without a UART: **done 2026-12-20, released in 27.1.0** (setting `SerialRxPin`). The
+   end of the lines of `Print` is chosen with `SerialLineEnd = CRLF` (**done 2026-12-30, 27.1.2**, AVR, PIC, SAM).
 5. Tests on real boards (ATmega328P/2560, ATtiny85, tinyAVR 1-series, AVR DA) by the user.
 
 ## 5. PIC (PIC10/12/16/18)
@@ -386,90 +393,49 @@ picker, build and run in the simulator. Docs: [docs/pic](docs/pic/README.md). Te
 
 **Open**
 
-1. **Flashing from the IDE and the command line** (ICSP through a programmer, protocol and
-   hardware to be chosen). Until then MPLAB IPE / `ipecmd` (free from Microchip, not shipped).
-2. Not available yet: `Single`/`Double`, exceptions, `Input`, `Split`/`Join`/`Format`, arrays that grow,
-   destructors. Index checks on arrays: **done 2026-12-21, released in 27.1.0** (an index outside ends the program
+1. **Flashing from the IDE and the command line: done 2026-12-30 (27.1.2)** through the `ipecmd` of an
+   installed MPLAB X (`picflash.rs`, PICkit 3/4/5, SNAP, ICD 4/5): the USB protocol of the programmers is not
+   published. Tested with a stand-in for `ipecmd`, **not with a programmer yet**.
+2. `Single`/`Double` with the mathematical functions and `Input`: **done 2026-12-30 (27.1.2)** (`float.rs`,
+   `pic.bas`; compared with numpy in the simulator, not on a chip). Found and fixed on the way: A-237, wrong
+   numbers in released versions. Not available by design, as on AVR or for want of a heap: exceptions,
+   `Split`/`Join`/`Format`, arrays that grow, destructors. Index checks on arrays: **done 2026-12-21, released in 27.1.0** (an index outside ends the program
    with the report of an OutOfBoundsException). Strings at run time, comparisons and string functions:
    **done 2026-12-23, released in 27.1.0** (fixed buffers, setting `StringBytes`; not on baseline chips; see
    [the language on PIC chips](docs/pic/language.md#strings-and-print)).
-3. Hardware gaps: EEPROM on the PIC18 Q10 (NVM with SECRD/SECWR); pin select data missing in
-   the packs for PIC16F1614–1619, PIC16F1764–1779 and PIC18 J94/J99 (I2C/SPI do nothing there);
-   `GPIOPin.ModeOpenDrain` leaves the pin an input; `PWMOutput` below about clock/16384
-   (50 Hz servos) and silently nothing on a pin without PWM; low-priority interrupts on PIC18.
-4. Events of the hardware classes raised from interrupts.
+3. Hardware gaps, **done 2026-12-30 (27.1.2)**, checked in the simulator: EEPROM on the PIC18 Q10; I2C and
+   SPI on PIC16F1614–1619, PIC16F1764–1779 and PIC18 J94/J99 (codes from the data sheets);
+   `GPIOPin.ModeOpenDrain`; a note of the build for `PWMOutput` on a pin without PWM. Found on the way and
+   fixed: A-235 (`Print` on PIC18 J94/J99 had no pin), A-236 (I2C or SPI took the pin of `Print` on 70 small
+   chips). Left: `PWMOutput` below about clock/16384 – a limit of Timer2; servos as in
+   [Servos](docs/pic/hardware.md#servos); low-priority interrupts on PIC18 (**not in the LTS line**: one routine
+   serves all sources by their flags; a second one would need methods and helpers of its own).
+4. Events of the hardware classes raised from interrupts: **refused 2026-12-30.** A PIC has no data stack, so a method
+   (also a handler, `GPIOPin` or `Str`) cannot run in the interrupt and in the main program; such events would
+   be of no use. `Interrupt Sub` does it with registers.
 5. Tests on real chips by the user (the register sequences of the newer PIC18 modules are
    checked only in the simulator).
 6. Later: **16-bit PIC24 / dsPIC** (note of 03.12.2026: first the 8-bit chips).
 
 ## 6. Debugger in the IDE and in the language
 
-A debug mode as good IDEs have it: run a program from the IDE, stop it at breakpoints, step
-through the code and watch the variables. Request (30.11.2026). The language gets the matching
-parts, so debugging works the same in the IDE and from code.
+**Done in 27.1.2** (request 30.11.2026): F5 runs console, desktop and web programs in the
+debugger; breakpoints (click, F9, condition, hit count), continue/pause/step over/into/out/run to
+cursor, call stack, variables level by level with changing values, watch expressions, tooltips,
+stop on exceptions, `Break`. See [docs/ide.md](docs/ide.md#debugger). The compiler puts a frame and
+a call before each statement into the methods of the project (`Target::debugger`,
+`tsbnb_sema/src/debug.rs`); the runtime's side and the protocol are in `runtime/tsbnb_rt/src/dbg.rs`.
+Ordinary debug builds and release builds contain none of it.
 
-In the IDE:
-
-- **Debug run** (F5) next to the normal run; the program is built as a debug build and started
-  under the IDE's control. Toolbar and menu: *Continue*, *Pause*, *Stop*, *Step over*,
-  *Step into*, *Step out*, *Run to cursor*.
-- **Breakpoints** in the code editor gutter (click or F9), kept with the project; enabled and
-  disabled; **conditional breakpoints** (an expression, e.g. `count > 100`) and hit counts;
-  a list of all breakpoints.
-- **Stop on exceptions**: on every exception, or only on unhandled ones (default); the editor
-  shows the line and the exception with its message and stack.
-- When stopped: the current line is marked, the **call stack** is shown (methods with file and
-  line, click to go there), and the **variables** of the selected frame: parameters, locals,
-  `Self` with its properties, module and `App` properties. Objects, arrays, `Dictionary`,
-  `Variant`, `JSONItem`, `MemoryBlock` and structures can be opened level by level; strings
-  show their encoding; Nil is shown as Nil.
-- **Watch expressions**: any expression, evaluated in the selected frame whenever the program
-  stops; values that changed since the last stop are highlighted. Tooltips show the value of
-  the variable under the mouse.
-- Changing a variable's value while stopped (simple types and strings).
-- Program output (`Print`, `System.DebugLog`) in a pane of the IDE.
-- Debugging **web programs** (the server, all sessions; `Session` shows which session the
-  stopped code runs in), **desktop** and **console** programs; later **remote debugging** of a
-  program running on another computer (e.g. a Raspberry Pi) or on an Android device, over the
-  network.
-
-In the language:
-
-- `Break` stops the program in the debugger (today it is accepted and does nothing); in a
-  release build and outside the debugger it does nothing.
-- `#If DebugBuild` and `System.DebugLog` as today; `DebugLog` output goes to the IDE while
-  debugging.
-- Exception handling stays unchanged by the debugger: stopping on an exception does not
-  change whether and where it is caught.
-
-Approach (to be decided in detail):
-
-- **Instrumentation by the compiler** rather than an external debugger (gdb/lldb): in a debug
-  build every statement calls a small hook in the runtime (one check of a flag when no
-  debugger is attached), and every method describes its variables (name, type, location) to
-  the runtime. This works the same on all targets and both code generators (Cranelift and C,
-  so also 32-bit ARM), needs nothing installed, and lets the runtime show framework values
-  (strings, objects, arrays) correctly. Release builds contain none of it.
-- The program and the IDE talk over a local socket (later the network for remote debugging);
-  a stopped program keeps its other threads stopped as well; timers and sockets do not fire
-  while it is stopped.
-- Expressions for watches and conditions are evaluated by the runtime with the compiler's
-  type information (no recompile while stopped).
-
-Order:
-
-1. Debug hook and variable descriptions in both code generators; stop/continue/step; the
-   connection between program and IDE; breakpoints and the current line in the editor.
-2. Call stack and variables (all framework types, level by level), stop on exceptions,
-   `Break`.
-3. Watch expressions, conditional breakpoints, changing values, tooltips.
-4. Web programs with sessions; remote debugging (Raspberry Pi, Android).
-5. Documentation (`docs/ide.md`, language reference for `Break`) and validation entries.
+Also done 2026-12-30 (27.1.2): running and debugging on another computer with Linux over SSH
+(`crates/tsbneobasic/src/remote.rs`) and on Android (`adb reverse`), `System.DebugLog` with a filter
+in the output panel, the session of a stopped web program.
+iPhones and iPads run without the debugger.
 
 ## 7. Collected 2026-12-07/08: improvements for IDE, language, runtime, web server
 
-Collected in the evening of 2026-12-07 and the night to 2026-12-08. **Nothing of it is started
-yet**; the order below is a proposal (urgency first), to be confirmed before work begins.
+Collected in the evening of 2026-12-07 and the night to 2026-12-08. **All items
+of the table are done** (2026-12-08; exceptions are named in the items).
 Estimates are in sessions.
 
 ### Proposed order
@@ -496,8 +462,8 @@ Estimates are in sessions.
    (`crates/tsbneobasic-ide/src/search.rs`): all lines of all items (code, declarations, notes,
    layouts), unsaved editors instead of the disk, case/whole-word options, the place as
    "Item.Method, line n" / "Item, layout", the hits marked, click jumps (layout → designer),
-   at most 2000 listed; tested on a private display. Still open from the list below: find/replace
-   in the editor (Ctrl+F), go to definition / references, project-wide replace. Original text: Today the IDE searches only in the help, the
+   at most 2000 listed; tested on a private display. Find/replace in the
+   editor, go to definition, rename with references and project-wide replace are done too (`docs/ide.md`). Original text: Today the IDE searches only in the help, the
    control palette and the device list. Wanted: search across all items (code, methods,
    properties, events, possibly layouts), result list with item / method / line, a click jumps
    there. To discuss alongside: find/replace in the editor (Ctrl+F), go to definition / find
@@ -591,8 +557,8 @@ special key chips – done in the application's own code or in own shared librar
    position → accelerometer/gravity/gyro/rotation, light, proximity, steps, permissions,
    sensors, battery, charging, network; test `tests/mobile/08_simulated`. Windows checked under
    Wine (07 and 08 equal to expected, pictures looked at); macOS built and linked for x64 and
-   arm64 and run on a Mac by the user (2026-12-08). Open: device frame (decoration only), camera/photos via a
-   file picker.
+   arm64 and run on a Mac by the user (2026-12-08). **Removed again in 27.0.0 (A-191)**, so its open
+   points (device frame, camera/photos via a file picker) no longer apply.
 
 ### 7.5 Web server hardening (`runtime/tsbnb_rt/src/web`)
 
@@ -684,7 +650,10 @@ exists); cargo-deny / cargo-vet in addition to RustSec.
 - Signed updates with rollback protection: the update channel belongs to the program's
   manufacturer, not to the runtime.
 - Zeroizing secrets in memory: the strings are shared and immutable in the runtime; wiping them
-  in place would be undefined behaviour. Open as a design question (a `SecretString` type).
+  in place would be undefined behaviour. A `SecretString` type: decided 2026-12-30, not in the LTS line. Every
+  function that takes a secret (`Crypto`, sockets, databases, text fields) takes a String, so the type would
+  protect nothing until all of them had a second form. What a program can do itself is described in
+  `docs/language/variables.md` (“Secrets in memory”).
 - Landlock/seccomp: Linux-only; the systemd unit's sandboxing covers it on systemd devices.
   Revisit if a customer runs without systemd.
 - cargo-deny / cargo-vet: not installed here; RustSec audit stays in `validation-facts.py`.
@@ -722,8 +691,9 @@ exists); cargo-deny / cargo-vet in addition to RustSec.
    B-B (ETSI.CAdES.detached, SHA-256, signing-certificate-v2), incremental update (original
    bytes kept, PDF/A kept, signing twice works), invisible field; RSA and ECDSA P-256 through
    rustls/ring (no `rsa` crate), keys PKCS#8 (also encrypted)/PKCS#1/SEC1. Checked by Poppler
-   `pdfsig` and `openssl cms -verify` (`tests/pdf_sign.rs`). Open: visible signature with an
-   appearance, time stamp (B-T), PDFs with xref streams.
+   `pdfsig` and `openssl cms -verify` (`tests/pdf_sign.rs`). **Done 2026-12-30 (27.1.2):**
+   visible signature (`ShowOnPage`, `Appearance`) and time stamp (B-T, `TimeStampURL`). PDFs with xref
+   streams go through `Normalize` (27.1.0).
 
 **Keep these strengths** (they make AI-assisted work productive): `tsbneobasic api` (real
 signatures for the project's kind), `tsbneobasic check` (fast, correct lines), the readable
@@ -749,9 +719,12 @@ Open:
 
 - **Board tests (user):** `tests/sam` on the evaluation boards, see `tests/sam/README.md`; the results go
   into validation 07. Until then every hardware function counts as unproven.
-- **Flashing with SAM-BA** and SWD/CMSIS-DAP: not started. It writes the flash by commands that can only
-  be tried on a board.
-- **Cortex-M7** (SAM E70, S70, V70, V71): not started.
+- **Flashing with SAM-BA** (Arduino Zero, MKR: SAM D21): **done 2026-12-30 (27.1.2)**, `samba.rs`, `flash --port`
+  and *Run* in the IDE; tested against a played bootloader (`tests/samba.rs`), **not on a board yet**. SWD/CMSIS-DAP:
+  not in the LTS line, the manufacturer's tools write the `.hex` file.
+- **Cortex-M7** (SAM E70, S70, V70, V71): not started. A new chip family with other peripherals (clocks, ports, serial
+  port, ADC, PWM, I2C, SPI all differ from the D and L families), so an extension of compiler and runtime: a matter
+  for a new version, not for the maintenance of the LTS line.
 - Serial monitor for SAM boards in the IDE and on the command line (`monitor`, `flash --monitor`):
   **done 2026-12-20**, released in 27.1.0; tried with a pseudo terminal, not with a board yet.
 - Mathematical functions (`Sqrt`, `Sin`, `Abs`, `Round`, `^`, `Rnd` …): **done 2026-12-20** for AVR and SAM
@@ -843,6 +816,17 @@ The time saved is meant to go into security updates and maintenance.
 
 ### 9.1 Adds: versioned source libraries instead of a growing prelude
 
+**Points 1 to 3 done in 27.1.2** (with the request of 2026-12-30: insert Adds from the IDE):
+`tsbneobasic adds list/insert/outdated/update/new`, **Insert → Insert Add …** in the IDE
+(`crates/tsbneobasic/src/adds.rs`). The description of each Add (`LIESMICH.md`) is the manifest,
+`add.toml` is optional, so the existing Adds work unchanged. Also done 2026-12-30: a git repository as
+the source (`--from https://…#tag`), tests after an update with return to the old version, Adds
+that do not fit in `check` and `build`, `api --add <name>`. Point 5 works with these and the SBOM (9.2).
+
+Point 4, decided 2026-12-30: nothing is moved out of the prelude in the 27.1 line. It is LTS: programs that
+use a moved class would no longer build. It would also gain little, the linker leaves out what a program does
+not use. New parts come as Adds.
+
 An *Add* is a folder of `.tsbnb` source that is placed in (or linked into) a project:
 `tsbMultimedia`, `tsbDBus` and `tsbTelephony` in `phoneAndroid/lib` are the first examples. The
 prelude stays small; each Add can be maintained, tested and updated on its own.
@@ -872,25 +856,14 @@ prelude stays small; each Add can be maintained, tested and updated on its own.
 
 ### 9.2 SBOM for the Cyber Resilience Act straight from the compiler
 
-Today the compiler writes CycloneDX **1.5** without serial number, timestamp, supplier, the
-program's version and licence, or SHA-512 hashes. `phoneAndroid/packaging/make-sbom.py` adds all
-of that, and its result is valid CycloneDX 1.6 after BSI TR-03183-2; it shows the target
-format. The compiler should write it directly (the per-program SBOM of 7.4 item 1 exists since
-2026-12-08; this completes its fields; see also the Open entry "Generated SBOM without dependency
-graph and manufacturer" for the framework's own SBOM):
+**Done 2026-12-30, for 27.1.2:** CycloneDX 1.6 or, with `--sbom-format spdx`, SPDX 2.3; the program with
+manufacturer, version, licence and SHA-512; Adds; native libraries from `Declare`; packages with SHA-512,
+authors, repository and their dependencies; changed copies with `pedigree`; tested against the official
+schemas ([validation/en/05-sbom.md](docs/validation/en/05-sbom.md#bill-of-materials-of-each-program)).
+The runtime's licence is named `LicenseRef-tsbSoftware-EULA` (LICENSE.md).
 
-- CycloneDX **1.6**, `serialNumber`, `timestamp`, manufacturer/supplier (project settings),
-  the program's version, licence (SPDX) and SHA-512 of the executable;
-- every Add from its manifest (9.1), with version, licence and SHA-512 over its sources;
-- crates with SHA-512 of their `.crate` archives, authors and repository; the runtime's own
-  crates (`tsbnb_*`) and patched copies (`third_party/docx-rs`, with `pedigree`) marked as such;
-- the system libraries named in `Declare ... Lib "…"` as `scope: required` components (not
-  shipped), so dynamic dependencies are visible;
-- `--sbom-format spdx` (SPDX 2.3) as an alternative, since both formats are accepted;
-- a validation test against the official CycloneDX schema.
-
-Also needed: a **licence file for tsbNeoBasic and its runtime**. Every program contains the
-runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a placeholder.
+Open: the text of the EULA itself (LICENSE.md, tsbSoftware); a licence line in the existing Adds
+(`add.toml`), without it the SBOM shows none for them.
 
 ### 9.3 Diagnostics that teach
 
@@ -898,58 +871,62 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
    a member of its class or module.
 2. **A comparison of an expression with itself** – **done 2026-12-23** (`x <> x`, the usual test for
    "not a number", is not reported).
-3. **Every error message gets one line "what to do"**, written for beginners. For example:
-   - "`val` is a local variable here and hides `Val`: rename it";
-   - "comments are not allowed between `Computed` and `Get`: move it above".
-4. **`--json` diagnostics** (file, line, column, code, message, fix suggestion) for the IDE
-   and for AI tools.
+3. **Every error message has a line "what to do"** and a lasting code – **done 2026-12-30, for 27.1.2**
+   (`explain.rs`, in the IDE under each error). A test reads the messages out of the compiler's sources: a new
+   one without advice fails it.
+4. **`--json` diagnostics** – **done 2026-12-30, for 27.1.2**: `check --json`, `build --json` ([cli.md](docs/cli.md#errors-as-json)).
 
 ### 9.4 Easy to learn
 
 1. A **beginner path** in the docs: from "Hello" to a small desktop app in short steps, each
    with a runnable example project in `examples/learn/`. It must not need any knowledge of
-   other languages.
+   other languages. **Done 2026-12-30, for 27.1.2:** [learn.md](docs/learn.md), eight steps; the test
+   `learn` runs each example and compares the page with the files.
 2. **One way to do a thing** in examples and docs: where API 1 compatibility gives several
-   spellings, the docs teach one.
+   spellings, the docs teach one – **done 2026-12-30, for 27.1.2** (`Dim`, `Append`, `Ubound`, `MsgBox`, `Str`/`Val`; said in
+   `docs/language/README.md`, the other names stay in the tables).
 3. **Readable by non-programmers:** an Add's public API (`api --add <name>`) prints as a short
-   reference that a reviewer can check against the code.
+   reference that a reviewer can check against the code – **done 2026-12-30, for 27.1.2**.
 4. Measure it: let someone without programming experience build a small app with the beginner
    path (and once with an AI), and note where they get stuck. That list becomes the next
    doc and diagnostic tasks.
 
 ## Open
 
-- **Outdated statements in the validation documents (open; found 2026-12-25 while writing
-  docs/iso62304).** *What:* `docs/validation/de/README.md` names version 0.22.1; `docs/validation/de/07` names 38 golden
-  programs / 76 runs (now 95, each with both code generators), says there is no coverage measurement (it exists:
-  `generated/coverage.md`) and cites `tests/lang/72_database_api1` for A-97, which no longer exists. *Proof:* read and
-  compared with the files of 27.1.0; the English validation pages were not compared. *When:* on reading. *Why:* the
-  texts were not updated with later versions. *Who:* customers and auditors who use the validation documents; the
-  evidence for A-97 cannot be followed. *Risk:* low (L 3 × I 1 = 3): no effect on programs. *Release:* not needed.
-  *Proposal:* correct de and en together, name the current test for A-97 or mark it as gone.
+- **Desktop tests under Wine (B-22) – cleared up 2026-12-30, for 27.1.2.** Most deviations were real errors, not Wine. *On
+  Windows:* `Activate`, `Deactivate`, `Minimize`, `Maximize`, `Restore`, `Resized` did not come when the program caused them
+  (A-241), `MouseEnter` of windows (A-242), clicks went to the old control after a drag begun in `MouseDown` (A-243), formatting
+  of a `TextArea` lost the selection after the first step (A-244), `SelectFolderDialog` ignored `InitialDirectory` (A-247),
+  `ListBox.MouseDrag` (A-248). *On Linux:* a `ContainerControl` got no mouse events (A-246). *Everywhere:* `BackColor` of a
+  container changed at run time was not drawn (A-245). *Who:* desktop programs up to 27.1.1. *Risk:* at most L 3 × I 2 = 6,
+  medium. *Release:* yes, 27.1.2. All cases pass now (Wine 33, GTK 31). Still to do: real Windows, and whether a Mac reports the
+  events of A-241.
 
-- **`AddHandler object.Event, WeakAddressOf Method` keeps the target object alive (B-34, open; found 2026-12-24 while
-  writing the Add tsbMQTT).** *What:* the object whose method is attached is never freed as long as the object that
-  raises the event exists, although `WeakAddressOf` promises not to keep it alive (`docs/language/delegates-events.md`);
-  if the target owns the other object (its own `Timer` or socket), neither is freed and the destructor never runs.
-  *When:* every `AddHandler` with `WeakAddressOf`. *Proof:* small program, 27.1.0, Linux x64: a class with a `Timer` or
-  an `SSLSocket` attached this way is not destroyed after `x = Nil`, also not with the timer switched off, and
-  `Runtime.CollectCycles` returns 0; without a handler, with a plain `WeakAddressOf` delegate, or after `RemoveHandler`
-  it is destroyed. Other platforms not checked. *Why:* not examined; suspected: `AddHandler` stores the target as a
-  strong reference. *Who:* programs that create and drop such objects repeatedly (long-running servers most): memory
-  grows, timers and connections go on. *Risk:* low (L 2 × I 2 = 4): no wrong data, no memory error. *Release:* not
-  needed at once (decision of the user). *Way round:* `RemoveHandler`, or a small subclass with a `WeakRef` to the
-  owner (as `TsbMqttSocket` and `TsbMqttTimer` do). *Proposal:* let `AddHandler` keep the weak reference of the
-  delegate; test: the program above.
+- **Pictures of a project were missing on every other computer (A-238) – found and fixed 2026-12-30, for 27.1.2.** *What:*
+  `Picture Logo = "Resources/Logo.png"`: the finished program read the file from the project folder of the computer it was
+  built on; elsewhere the picture was empty, no message; the program also told that folder. *When:* always, also with
+  `--release`. *Who:* every delivered program with pictures of the project, up to 27.1.1 (proven). *Risk:* L 4 × I 2 = 8,
+  high. *Release:* yes, 27.1.2; such programs must be built again. Test `tests/resources.rs`. Found with it: `Sound Name =`
+  was ignored (A-239), no list of fonts on Windows, macOS, Android, iOS and no network interfaces on Android, iOS (A-240); all
+  fixed.
 
-- **C compiler of the package fails when the path of the home folder contains a colon (B-33, open; found 2026-12-24 in
-  the package test of 27.1.0).** *What:* builds that need the C compiler (`--backend c`, ARM 32-bit, programs with an
-  icon) end with `error: FileNotFound`. *When:* Linux, the folder of zig's cache (`$HOME/.cache/zig`) has a `:` in its
-  path. *Proof:* the bundled zig 0.16.0 alone, the same file: home folder `fresh1` works, `fresh:2` fails. *Why:*
-  suspected, not proven: zig reads the list of the files it depends on, where `:` separates. *Who:* only computers with
-  such a home folder (unusual on Linux; a normal or an empty new home folder works); output and project folders may
-  contain a colon. *Risk:* low (L 1 × I 2 = 2): the build stops with an error, no wrong program. *Release:* not needed.
-  *Proposal:* place zig's cache in a folder without a colon, or say so in the error message.
+- **PIC: a 4-byte result handed directly to another method arrived damaged (A-237) – found and fixed 2026-12-30, for
+  27.1.2.** *What:* `Low(Big(x))` computes with a wrong number, no message. *When:* `Int32`/`UInt32` from a method of a
+  module or a `Shared` method, the second method returns 1 or 2 bytes. *Why:* the memory of the two methods overlaps and was
+  copied in the wrong direction. *Who:* PIC programs built with versions up to 27.1.1. *Risk:* L 3 × I 3 = 9, high.
+  *Release:* yes, 27.1.2; programs for PIC chips should be built again. Test `tests/pic/33_result_as_argument`.
+
+- **Outdated statements in the validation documents – corrected 2026-12-30, for 27.1.2** (de and en: version, number of golden tests, coverage,
+  the test for A-97 that went with the database drivers).
+
+- **A delegate from `WeakAddressOf` went on with a freed object (B-35, found 2026-12-30 while fixing B-34) – fixed
+  2026-12-30 (A-234), for 27.1.2** (access to freed memory when a method ended its own object). Same test.
+
+- **`AddHandler object.Event, WeakAddressOf Method` kept the target object alive (B-34) – fixed 2026-12-30 (A-232), for
+  27.1.2.** The compiler had ignored the `Weak`. Test `tests/lang/100_weak_handler`.
+
+- **C compiler of the package failed when the path of the home folder contains a colon (B-33) – fixed 2026-12-30 (A-233),
+  for 27.1.2.** Cause proven: the path of zig's global cache. It then lies in a private folder for temporary files.
 
 - **Findings of 2026-12-22 from the invoicing program tsFaxTura – fixed 2026-12-23, released in 27.1.0:** `<> Nil` with an empty `Date` raised a NilObjectException (A-211); Tab stop on
   the surface of a ContainerControl, Linux (A-212); Return/Escape did not press the `Default`/`Cancel`
@@ -987,10 +964,9 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
   `Preferences`, `Documents` and `InternetCache` could not be written (shown in the emulator with 27.1.0), on iOS
   `ApplicationData`. Now the app's own folders, see [Files](docs/framework/files.md#specialfolder).
   Still to be checked: `tests/mobile/07_folders` on real devices.
-- **Tests on mobile systems, found with A-231 – open:** the mobile test programs covered the user interface and hardware only;
-  there is no record of the language tests (`tests/lang`) on mobile systems, and `tsbneobasic coverage` does not say on which
-  system an entry was tested. *Risk:* errors that exist only on a phone stay unseen. *Proposal:* an app that runs the
-  suitable language tests on phones and compares with `expected.txt`; coverage per platform.
+- **Tests on mobile systems, found with A-231 – Android done 2026-12-30, for 27.1.2:** the language tests run on a device or
+  emulator (`cargo test -p tsbneobasic --test lang_android -- --ignored`; 83 of 97 cases, the others name their reason), and
+  `tsbneobasic coverage --system android` says what they use of the framework. They found A-238 to A-240.
 
 - **Test of the PDF signatures failed now and then – fixed 2026-12-26 (test only, the product was right).** `pdf_sign.rs` removed
   all zeros at the end of the signature as filling, also a zero byte that belongs to it. *Proof:* 4000 signatures, all valid
@@ -1069,8 +1045,8 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
   `ColumnCount`, `ColumnAt`, `MoveToFirstRow`/`MoveToNextRow`. Anomaly A-188 (high), evidence
   in 07; tests `tests/lang/06_db_net`, `42`, `44`, `63`, `64`, `65`, `89`. *Release:* needed.
 
-- **Findings of 2026-12-11 (PostgreSQL connector `tsbPostgres`, 0.43.0, Linux x64) – to be
-  fixed** (decision tsbSoftware 2026-12-11: "these errors must go"; to be done in a separate
+- **Findings of 2026-12-11 (PostgreSQL connector `tsbPostgres`, 0.43.0, Linux x64) – all
+  fixed or gone, see each number** (decision tsbSoftware 2026-12-11: "these errors must go"; to be done in a separate
   session). Details, proof and reproduction in `frameworkfehler.md` no. 4–11. Rating per 09
   section 2:
   - no. 4 `PostgreSQLDatabase` stores a `MemoryBlock` parameter as the text "MemoryBlock"
@@ -1328,47 +1304,17 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
   warning (A-222), width of `PopupMenu` on GTK (A-217). Not tried: macOS (compiled only), real
   Windows, a 2× display for the icon.
 
-- **Declares: callbacks from C** (request 2026-12-19, planned; the security aspects are still
-  to be evaluated before it is built). Today a method cannot be handed to a C library through
-  a `Declare`: `Ptr(AddressOf M)` gives the address of code with tsbNeoBasic's own calling
-  convention, which C must not call ([declares.md](docs/language/declares.md#callbacks)).
-  Libraries with callback APIs (libpulse, libdbus, GStreamer, libusb hotplug, …) can
-  therefore only be polled from a `Timer` (see `phoneAndroid/lib/tsbMultimedia`, `tsbDBus`):
-  it works with about 10 ms latency, but the bindings are longer and some libraries
-  cannot be used this way.
-  **Plan:** a `Declare` parameter whose type is a `Delegate` becomes a C function pointer. The
-  compiler generates a C-callable thunk per delegate type, as it already does in the other
-  direction for exported libraries ([libraries.md](docs/libraries.md#callbacks)): C calling
-  convention in, convert the arguments (numbers, Booleans, `Ptr`, C strings), call the
-  method, convert the result back. The bound object travels in a `user` pointer (a handle
-  into a table of the runtime, not a raw object address). Thunks per declared signature, so
-  that `user` can sit at any position in the C signature (attribute names the parameter, e.g.
-  `@CallbackUser(2)`).
-  **Threads:** a callback that arrives on the main thread (e.g. from `pa_mainloop_iterate` or
-  `dbus_connection_dispatch`) runs at once. One that arrives on a foreign thread must not run
-  tsbNeoBasic code there: it is queued to the main thread (or to the cooperative scheduler),
-  and the C side gets the default result. A callback whose result C needs at once (e.g.
-  `qsort` compare) is allowed only synchronously on the main thread; from a foreign thread it is
-  a clear runtime error, not undefined behaviour. Attribute per delegate: `@Callback(Queued)` /
-  `@Callback(Synchronous)`.
-  **Lifetime:** the runtime keeps the object alive while C holds the pointer. Release explicitly
-  with `CallbackHandle.Release` or automatically through a C release function where the API
-  has one. A call through a released handle is ignored and logged, never a jump into freed
-  memory.
-  **Security aspects to evaluate first:** (1) a C library can call the thunk with any
-  arguments: strings and pointers from C are foreign data. Define what is checked (NULL,
-  UTF-8, lengths), and make `Ptr` arguments raw `Ptr` only, never objects. (2) `user` handles
-  must not be guessable or forgeable (table index plus generation counter, checked on
-  every call). (3) Exceptions must not unwind through C frames: catch them in the thunk, pass
-  them to `UnhandledException`, and return the default. (4) Reentrancy: C calls back while
-  tsbNeoBasic is inside the `Declare` (the cooperative scheduler, locks of the runtime).
-  (5) Calls after the program has started to end (`atexit`, library threads). (6) Signal
-  handlers (`signal`, `sigaction`): refuse them, because no tsbNeoBasic code may run there.
-  (7) Effect on the secret and safety checks of the compiler and on the documentation
-  (validation 04/09: native code may now call into the program).
-  **Tests:** a small C test library with synchronous, stored, foreign-thread, released and
-  exception-throwing callbacks, for both code generators and Linux/Windows/macOS. Then a
-  libpulse binding with `pa_stream_set_write_callback` as an example in the docs.
+- **Declares: callbacks from C** (request 2026-12-19) – **done 2026-12-30, for 27.1.2.** A `Declare`
+  parameter of a delegate type becomes a C function pointer ([declares.md](docs/language/declares.md#callbacks);
+  `crates/tsbnb_sema/src/callback.rs`, `runtime/tsbnb_rt/src/ccb.rs`). Instead of the planned `user`
+  handle each delegate type has 32 C functions of its own: nothing C passes is taken for an object, so there
+  is nothing to guess or forge, no attribute is needed, and functions without a `user` parameter (`qsort`) work.
+  Security aspects as evaluated: texts are copied, NULL is `""`, pointers stay `Ptr`; exceptions end in the
+  callback; foreign threads only leave a copy of the arguments for the main thread (at most 100,000 waiting);
+  released callbacks, objects that are gone and calls while the program ends do nothing; signal handlers are
+  refused. Tests: `tests/lang/101_c_callbacks`, `crates/tsbneobasic/tests/callbacks.rs` (Linux),
+  `tests/win32/callbacks/run.sh` (Windows under Wine, 2026-12-30). A libpulse binding as a larger example:
+  `examples/pulse_devices`. *Still to be checked:* macOS and real Windows.
 - **Web app crashes when idle: `malloc(): unaligned tcache chunk`** (request 2026-12-05, high
   priority; further details announced for 2026-12-06): a web program stopped with this error
   from `malloc` while no client was using it. It means corrupted heap memory (double free,
@@ -1414,7 +1360,8 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
   file's folder, an own URL scheme (`WKURLSchemeHandler`) that serves the files, the narrower
   `allowFileAccessFromFileURLs` preference; compare with what such a page may load under GTK and
   Win32. Then fix it, test it on the Mac (pictures and file links work; what the page must not
-  read, it cannot) and remove the note from 04 and 09.
+  read, it cannot) and remove the note from 04 and 09. **Not in 27.1.2 (2026-12-30):** the way is an own URL scheme (`WKURLSchemeHandler`);
+  it changes every address such a page reports and can only be checked on a Mac.
 - **Barcodes and QR codes** – **done 2026-12-20** (27.1.0): class `Barcode` (picture,
   drawing), `barcode` in Typst text, report element `ReportBarcode` with designer; own crate
   `runtime/tsbnb_barcode` without dependencies (docs: graphics.md, pdf.md; evidence in 07). Left
@@ -1476,13 +1423,13 @@ runtime, and its SBOM must name the licence; today `tsbAndroidPhone` carries a p
   85 %); found and fixed A-165 to A-169 (`Graphics.Transparency`, UDP port sharing and lost
   errors with `RouterHops`/`SendToSelf` without effect, `HTTPSecureSocket.CertificateFile`/
   `ConnectionType` and the SMTP/POP3 TLS version not passed on, ESP32 control geometry after
-  `Align` and a `TextChanged` for the constructor's text). Left: mobile and its hardware
-  classes (built only: the Android emulator crashes on this machine), PIC, the server
+  `Align` and a `TextChanged` for the constructor's text). **Mobile done 2026-12-30:** `tests/mobile/08_api`
+  checks itself in the Android emulator (`-gpu swangle_indirect`); covered are 156 of 156 entries of the mobile
+  framework and 90 of 112 of its hardware classes (the rest needs a Bluetooth partner or a user). Left: PIC, the server
   databases' SSL settings (need private servers, `tests/db_server`), OpenGL.
-- `quick-xml` 0.38 (RUSTSEC-2026-0194/0195, denial of service with foreign CSL citation
-  styles) comes with Typst through `hayagriva`/`citationberg`: update when they use
-  `quick-xml` ≥ 0.41 (see docs/validation 06). Checked 2026-12-05: `citationberg` 0.7.0 (the
-  newest) still needs `quick-xml` 0.38.
+- `quick-xml` 0.38 (RUSTSEC-2026-0194/0195, denial of service with foreign CSL citation styles) – **fixed 2026-12-30, for
+  27.1.2**: `third_party/citationberg` is citationberg 0.7.0 with `quick-xml` 0.42, source unchanged. Remove the copy when a
+  published version uses `quick-xml` ≥ 0.41.
 - Built-in drivers removed 2026-12-11. MySQL/MariaDB and Microsoft SQL Server have source drivers
   (tsbMySQL, tsbMSSQL). ODBC: no driver. Oracle: not supported, by
   decision (undocumented network protocol, see Done recently).

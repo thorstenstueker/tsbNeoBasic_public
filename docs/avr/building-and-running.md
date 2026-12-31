@@ -2,7 +2,7 @@
 
 Contents: [project settings](#project-settings) · [building](#building) ·
 [the IDE](#in-the-ide) · [the simulator](#the-simulator) ·
-[flashing with avrdude](#flashing-with-avrdude) · [clock and fuses](#clock-and-fuses) ·
+[flashing](#flashing) · [clock and fuses](#clock-and-fuses) ·
 [looking up classes](#looking-up-classes-and-members) · [problems and solutions](#problems-and-solutions)
 
 ## Project settings
@@ -16,9 +16,11 @@ The settings are lines in the project file (`.tsbnbproj`). In the IDE you set th
 | `MCU` | – | the chip, for example `ATmega328P`, `ATtiny85` or `AVR128DA48`. Case does not matter. |
 | `ClockHz` | classic chips: 1 MHz (internal 8 MHz / 8); tinyAVR, megaAVR 0, AVR Ex: 3.333 MHz; AVR Dx: 4 MHz | The CPU clock in Hz. On the newer chips the startup code sets the clock to this value. On classic chips it must match the clock the fuses give, see [clock and fuses](#clock-and-fuses). |
 | `Baud` | 9600 | Speed of the serial port (`Print`, `Input`, `Serial`). |
+| `SerialLineEnd` | `LF` | The end of a line sent by `Print`: `LF`, or `CRLF` for terminal programs that need a carriage return. |
 | `VccMillivolts` | 5000 | The supply voltage: the reference of `AnalogInput.Millivolts`. |
 | `IntegerBits` | 32 | Width of `Integer`: 16 makes programs smaller and faster, but `Integer` then ends at 32767. |
 | `SerialPin` | PB1, else PA1, PD1, PC1 | Only for chips without a serial port: the pin `Print` sends on. |
+| `Programmer`, `ProgrammerBaud` | what suits the chip | How the chip is written, see [flashing](#flashing). |
 | `SerialRxPin` | none | Only for chips without a serial port: the pin `Input` receives on, for example `PB2`. |
 
 Example for an Arduino Uno:
@@ -123,33 +125,41 @@ free RAM, so that the stack does not run into the heap.
 The simulator is for testing logic and output. Timing-critical code, real sensors and
 electrical questions need the chip.
 
-## Flashing with avrdude
+## Flashing
 
-Flashing from the IDE is planned. Until then, avrdude writes the HEX file. avrdude is free
-software (GPL) and not part of tsbNeoBasic: install it yourself (Linux: package `avrdude`;
-Windows and macOS: from the avrdude project's releases).
+`tsbneobasic flash` builds the project, writes it to the chip, reads it back and compares. In the
+IDE choose the board in the toolbar (instead of *Simulator*) and press **Run**.
 
-| Hardware | Command |
-|---|---|
-| Arduino Uno, Nano (new bootloader) | `avrdude -c arduino -P /dev/ttyACM0 -b 115200 -p m328p -U flash:w:build/atmega328p/MyProject.hex:i` |
-| Arduino Nano (old bootloader) | the same with `-b 57600` |
-| Arduino Mega 2560 | `avrdude -c wiring -P /dev/ttyACM0 -b 115200 -p m2560 -D -U flash:w:build/atmega2560/MyProject.hex:i` |
-| Arduino Leonardo, Micro | press reset twice (the bootloader waits 8 s), then `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:build/atmega32u4/MyProject.hex:i` |
-| Arduino Nano Every | `avrdude -c jtag2updi -P /dev/ttyACM0 -p m4809 -U flash:w:build/atmega4809/MyProject.hex:i` |
-| USBasp (ISP) | `avrdude -c usbasp -p m328p -U flash:w:build/atmega328p/MyProject.hex:i` |
-| AVRISP mkII (ISP) | `avrdude -c avrispmkii -P usb -p m328p -U flash:w:…hex:i` |
-| Arduino as ISP | `avrdude -c stk500v1 -P /dev/ttyACM0 -b 19200 -p t85 -U flash:w:build/attiny85/MyProject.hex:i` |
-| UPDI with a USB serial adapter (tinyAVR, megaAVR 0, AVR Dx/Ex) | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1614 -U flash:w:build/attiny1614/MyProject.hex:i` |
+```sh
+tsbneobasic flash MyProject --port /dev/ttyACM0
+tsbneobasic flash MyProject --port COM3 --monitor COM3      # then show the serial output
+```
 
-- The part name after `-p` is avrdude's: `m328p`, `m2560`, `t85`, `t1614`, `avr128da48` …
-  `avrdude -p ?` lists them all.
-- Serial ports are `/dev/ttyACM0` or `/dev/ttyUSB0` on Linux, `COM3` etc. on Windows, and
-  `/dev/cu.usbmodem…` or `/dev/cu.usbserial…` on macOS.
+| Hardware | `--programmer` | Without the option it is used for |
+|---|---|---|
+| Arduino Uno, Nano (bootloader, STK500 version 1) | `arduino` | ATmega without USB |
+| Arduino Mega 2560 (bootloader, STK500 version 2) | `wiring` | ATmega640/1280/1281/2560/2561 |
+| Arduino Leonardo, Micro (bootloader, AVR109) | `avr109` | ATmega16U4/32U4, AT90USB |
+| an Arduino with the sketch *ArduinoISP* | `arduino-isp` | ATtiny |
+| USB serial adapter at the UPDI pin | `updi` | tinyAVR 0/1/2, megaAVR 0, AVR Dx/Ex |
+| USBasp, AVRISP mkII, Nano Every … | `usbasp`, `avrispmkii`, `jtag2updi` … | – |
+
+- The last row calls **avrdude**, because these programmers need its USB drivers. avrdude is free
+  software (GPL) and not part of tsbNeoBasic: install it yourself.
+- `--baud 57600` for an Arduino Nano with the old bootloader.
+- Serial ports are `/dev/ttyACM0` or `/dev/ttyUSB0` on Linux (your user must be in the group
+  `dialout`), `COM3` etc. on Windows, and `/dev/cu.usbmodem…` or `/dev/cu.usbserial…` on macOS.
+- The project settings `Programmer` and `ProgrammerBaud` keep both for the project (IDE: **Project →
+  Build settings …**).
+- Before anything is written the signature of the chip is compared with the chip of the project.
 - **A UPDI adapter** is a USB serial adapter with a 470 Ω–1 kΩ resistor from its TX to the
   chip's UPDI pin; RX goes straight to the UPDI pin.
 - **Flashing with ISP or UPDI** erases the whole chip, the EEPROM included unless the EESAVE fuse
   is set. It also removes an Arduino bootloader; to put the bootloader back, use the Arduino IDE
-  (*Burn Bootloader*).
+  (*Burn Bootloader*). A chip that is locked against reading is erased when it is opened over UPDI.
+
+These protocols are tested against simulated programmers (avrdude writes to the same ones), not yet
+with real boards.
 
 ## Clock and fuses
 
@@ -164,7 +174,7 @@ options are fuses: bits that stay on the chip and are set separately.
 | an Arduino board (16 MHz crystal, fuses set by the bootloader) | 16 MHz | `16000000` |
 | a 3.3 V Pro Mini | 8 MHz | `8000000` |
 
-You can change the clock of a bare ATmega328P with avrdude and an ISP programmer:
+You can change the clock of a bare ATmega328P with an ISP programmer:
 
 | Low fuse | Clock |
 |---|---|
@@ -172,8 +182,14 @@ You can change the clock of a bare ATmega328P with avrdude and an ISP programmer
 | `0xE2` | internal 8 MHz |
 | `0xFF` | external crystal of 8 MHz or more |
 
-For example `avrdude -c usbasp -p m328p -U lfuse:w:0xE2:m`, then `ClockHz = 8000000`. Other chips
-have other fuse bits: look in the data sheet or in `devices/avr/<chip>.mcu`, section `[fuse LOW]`.
+For example `tsbneobasic flash MyProject --programmer arduino-isp --port /dev/ttyACM0 --fuse CKDIV8=1`
+(or `avrdude -c usbasp -p m328p -U lfuse:w:0xE2:m`) gives `0xE2`, then `ClockHz = 8000000`. `--fuse` changes
+one field of a fuse and leaves the others; it can be given several times. Other chips
+have other fuse bits: look in the data sheet or in `devices/avr/<chip>.mcu`, section `[fuse LOW]`. A bit
+is 1 when it is *not* programmed. A setting is given by its name or its number; where Microchip uses a name
+twice, only by its number (the message lists them). In the IDE, **Fuses …** beside the chosen board reads
+the fuses of the chip, shows every field with its meaning, and writes what you change. Settings after which the chip could no longer be programmed
+(`RSTDISBL`, `SPIEN`, `DWEN`, `RSTPINCFG`, `UPDIPINCFG`) are refused.
 **Set fuses with care:** a fuse that selects a crystal the board does not have stops the chip
 until a crystal or an outside clock is connected.
 

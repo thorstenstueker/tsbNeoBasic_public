@@ -19,10 +19,10 @@ native paths.
 ### Creating
 
 ```basic
-Var here As New FolderItem                          // current working directory
-Var cfg As New FolderItem("/etc/hostname")          // absolute or relative path
-Var url As New FolderItem("file:///tmp/a.txt", FolderItem.PathModes.URL)
-Var log As FolderItem = SpecialFolder.Temporary.Child("run.log")
+Dim here As New FolderItem                          // current working directory
+Dim cfg As New FolderItem("/etc/hostname")          // absolute or relative path
+Dim url As New FolderItem("file:///tmp/a.txt", FolderItem.PathModes.URL)
+Dim log As FolderItem = SpecialFolder.Temporary.Child("run.log")
 ```
 
 | Constructor | Description |
@@ -148,9 +148,9 @@ with an update of the app. Start every path with one of these folders; a path li
 does not lead to the app's area.
 
 ```basic
-Var appDir As FolderItem = SpecialFolder.ApplicationData.Child("InvoiceTool")
+Dim appDir As FolderItem = SpecialFolder.ApplicationData.Child("InvoiceTool")
 If Not appDir.Exists Then appDir.CreateAsFolder
-Var settings As FolderItem = appDir.Child("settings.json")
+Dim settings As FolderItem = appDir.Child("settings.json")
 ```
 
 ---
@@ -189,11 +189,11 @@ in the file (UTF-8 is expected); with an encoding, the bytes are decoded into UT
 | Close | `Sub Close()` | Closes the file (also done automatically when the stream is released). |
 
 ```basic
-Var f As FolderItem = SpecialFolder.Documents.Child("names.txt")
-Var t As TextInputStream = TextInputStream.Open(f)
-Var n As Integer
+Dim f As FolderItem = SpecialFolder.Documents.Child("names.txt")
+Dim t As TextInputStream = TextInputStream.Open(f)
+Dim n As Integer
 While Not t.EOF
-  Var line As String = t.ReadLine.Trim
+  Dim line As String = t.ReadLine.Trim
   If line <> "" Then n = n + 1
 Wend
 t.Close
@@ -220,7 +220,7 @@ Writes text files.
 | Close | `Sub Close()` | Closes the file. |
 
 ```basic
-Var out As TextOutputStream = TextOutputStream.Create(SpecialFolder.Temporary.Child("report.csv"))
+Dim out As TextOutputStream = TextOutputStream.Create(SpecialFolder.Temporary.Child("report.csv"))
 out.Delimiter = EndOfLine.Windows      // CR LF for a spreadsheet program
 out.WriteLine("item;amount")
 out.WriteLine("paper;12.40")
@@ -261,7 +261,7 @@ Reads and writes binary files. Multi-byte values use the byte order given by `Li
 
 ```basic
 Function PNGSize(f As FolderItem, ByRef w As Integer, ByRef h As Integer) As Boolean
-  Var b As BinaryStream = BinaryStream.Open(f)
+  Dim b As BinaryStream = BinaryStream.Open(f)
   b.LittleEndian = False
   If b.Read(8) <> ChrB(137) + "PNG" + ChrB(13) + ChrB(10) + ChrB(26) + ChrB(10) Then
     b.Close
@@ -290,11 +290,11 @@ Describes a kind of file for the filters of the file dialogs.
 FileTypes convert to a filter string, and `+` combines several of them:
 
 ```basic
-Var csv As New FileType
+Dim csv As New FileType
 csv.Name = "CSV tables"
 csv.Extensions = "csv"
-Var txt As New FileType
+Dim txt As New FileType
 txt.Name = "Text"
 txt.Extensions = "txt;log"
-Var f As FolderItem = FolderItem.ShowOpenFileDialog(csv + txt)
+Dim f As FolderItem = FolderItem.ShowOpenFileDialog(csv + txt)
 ```

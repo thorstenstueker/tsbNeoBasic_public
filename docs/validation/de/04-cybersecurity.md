@@ -119,6 +119,7 @@ Programm und dem Betriebssystem bzw. lokalen Benutzern; (4) die Lieferkette des 
 | `TSBNB_WEB_CSP` | Skript-Teil der Content-Security-Policy: `report` (Standard), `enforce`, `off` | `enforce`, sobald das Programm ohne gemeldete Verstöße läuft |
 | `TSBNB_WEB_SESSION_LIMIT` | Sitzungsende ohne Anfrage des Browsers (Standard 60 s) | – |
 | `TSBNB_WEB_EXIT_AFTER` | beendet den Server nach N Anfragen (für Tests) | im Betrieb nicht setzen |
+| `TSBNB_DEBUG` | nur Programme, die mit `--debugger` gebaut sind (F5 der IDE): Port und Schlüssel des Debuggers auf `127.0.0.1`; das Programm verbindet sich dorthin, öffnet selbst keinen Port und entfernt die Variable sofort. Wer sie setzt, steuert das Programm – wie jeder, der es startet | solche Builds nicht weitergeben; Release-Builds und gewöhnliche Debug-Builds enthalten keinen Debugger-Code |
 | `TSBNB_PRINT_FILE` | Druck in eine PDF-Datei statt auf den Drucker (für Tests) | im Betrieb nicht setzen |
 | `SSL_CERT_FILE`, `http_proxy`, `https_proxy`, `no_proxy` | Trust-Store und Proxy für ausgehende Verbindungen | in der Betriebsumgebung festlegen |
 | `TSBNB_NO_GUI` | ohne Oberfläche | – |

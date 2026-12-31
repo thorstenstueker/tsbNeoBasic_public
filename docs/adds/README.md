@@ -11,7 +11,9 @@ it is written in the folder of each Add.
 
 1. Unpack `addInstall.zip`. It is attached to the release of tsbNeoBasic, next to the packages of the
    compiler; `addInstall.zip.sha256` checks it.
-2. Copy the folder of the Add **into the project folder**, next to the `.tsbnbproj`. Do not copy the
+2. In the IDE: **Insert → Insert Add …**, choose the unpacked folder and tick the Adds
+   ([IDE](../ide.md#inserting-adds)). Or `tsbneobasic adds insert`
+   ([command line](../cli.md#adds-source-code-that-extends-a-project)). Or by hand: copy the folder of the Add **into the project folder**, next to the `.tsbnbproj`. Do not copy the
    whole folder `addInstall/`: some Adds contain the same classes for different project types.
 3. Build. tsbNeoBasic compiles every `.tsbnb` file below the project folder.
 

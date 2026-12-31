@@ -18,11 +18,11 @@ ring ebenfalls erfasst ist.
 
 ## Ergebnis und Bewertung (Stand 09.12.2026, Version 0.43.0)
 
-**Schwachstellen: fünf. Zwei (`quick-xml`) nur in PDF-Programmen und nur bei fremden Zitierstilen; drei (`serde_json`) nicht ausnutzbar, siehe unten; in 27.0.0 ist `serde_json` auf 1.0.157 und seine drei Meldungen entfallen (aktuelle Liste: generated/audit.md):**
+**Schwachstellen: seit 27.1.2 keine offene. Die zwei Meldungen zu `quick-xml` 0.38 sind behoben (Kopie von `citationberg` mit `quick-xml` 0.42, `third_party/citationberg`), die drei zu `serde_json` seit 27.0.0 (aktuelle Liste: generated/audit.md). Bis 27.1.1:**
 
 | Paket | Meldung | Verwendung | Bewertung | Maßnahme |
 |---|---|---|---|---|
-| `quick-xml` 0.38.4 | RUSTSEC-2026-0194 (quadratische Laufzeit bei doppelten Attributnamen), RUSTSEC-2026-0195 (unbegrenzter Speicher für Namensraum-Deklarationen im `NsReader`) | nur über Typst → `hayagriva` → `citationberg`: Lesen von CSL-Zitierstilen (XML), wenn der Typst-Text eines `PDFDocument` eine CSL-Datei lädt (`bibliography(…, style: "x.csl")`); die eingebauten Stile werden nicht als XML gelesen. Nur Programme mit `PDFDocument` enthalten den Code | Dienstverweigerung (Rechenzeit, Speicher), nur wenn ein Programm CSL-Dateien aus fremder Quelle verarbeitet. Risiko gering | keine CSL-Dateien aus fremder Quelle laden; aktualisieren, sobald `hayagriva`/`citationberg` `quick-xml` ≥ 0.41 verwenden (Roadmap „Open“) |
+| `quick-xml` 0.38.4 | RUSTSEC-2026-0194 (quadratische Laufzeit bei doppelten Attributnamen), RUSTSEC-2026-0195 (unbegrenzter Speicher für Namensraum-Deklarationen im `NsReader`) | nur über Typst → `hayagriva` → `citationberg`: Lesen von CSL-Zitierstilen (XML), wenn der Typst-Text eines `PDFDocument` eine CSL-Datei lädt (`bibliography(…, style: "x.csl")`); die eingebauten Stile werden nicht als XML gelesen. Nur Programme mit `PDFDocument` enthalten den Code | Dienstverweigerung (Rechenzeit, Speicher), nur wenn ein Programm CSL-Dateien aus fremder Quelle verarbeitet. Risiko gering | behoben in 27.1.2: `citationberg` als Kopie mit `quick-xml` 0.42, Quelltext unverändert; mit älteren Versionen keine CSL-Dateien aus fremder Quelle laden |
 
 Die Office-Klassen (0.35.0: `XLSXWorkbook`, `SpreadsheetReader`, `DOCXDocument`) bringen
 keinen Befund. Ihr Writer `docx-rs` 0.4.22 hängt an `zip` 8.6 mit acht Meldungen

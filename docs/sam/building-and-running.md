@@ -16,6 +16,7 @@ The settings are lines in the project file (`.tsbnbproj`). In the IDE you set th
 | `MCU` | – | the chip, for example `ATSAMD21G18A`. Case does not matter. |
 | `ClockHz` | 48 MHz; SAM L21, L22: 16 MHz | the CPU clock in Hz, see [clock](#clock) |
 | `Baud` | 9600 | speed of the serial port |
+| `SerialLineEnd` | `LF` | The end of a line sent by `Print`: `LF`, or `CRLF` for terminal programs that need a carriage return. |
 | `VccMillivolts` | 3300 | the supply voltage: the reference of `AnalogInput.Millivolts` |
 | `IntegerBits` | 32 | width of `Integer`: 16 or 32 |
 | `SerialTX`, `SerialRX` | chosen by the compiler | pins of the serial port |
@@ -136,9 +137,18 @@ output until Ctrl+C. The port is opened before the transfer, so the first lines 
 PICkit): write the `.hex` file with the manufacturer's tools, MPLAB X IPE or Microchip Studio. Leave
 `BootloaderBytes` at 0. This overwrites a bootloader that is on the chip.
 
-**Arduino Zero and MKR boards** come with the SAM-BA bootloader, which takes 8192 bytes. Set
-`BootloaderBytes = 8192` and write the `.bin` file with the Arduino project's `bossac`, at offset
-0x2000. bossac is not part of tsbNeoBasic.
+**Arduino Zero and MKR boards** (SAM D21) come with the SAM-BA bootloader at their USB port. It takes
+8192 bytes:
+
+1. Set `BootloaderBytes = 8192`.
+2. Press the reset button twice quickly; the board then waits in the bootloader (its LED fades in and out).
+3. `tsbneobasic flash MyProject --port /dev/ttyACM0` (Windows: `--port COM3`) builds, erases the flash behind the
+   bootloader, writes the program and compares it. In the IDE, choose the port in the toolbar and press *Run*.
+
+As long as an Arduino sketch is on the board, step 2 is not needed: the port itself starts the bootloader. A program made
+with tsbNeoBasic does not use USB, so after it the button is needed, and `Print` appears at the pins of the serial port,
+not at the USB port. The chip is asked for its number first; another one than a SAM D21 is not changed. The bootloader
+itself is never written. **Not yet tried on a board** (tested against a bootloader played after its source).
 
 ## Testing on a board
 

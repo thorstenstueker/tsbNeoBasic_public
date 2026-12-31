@@ -32,7 +32,7 @@ unchanged.
 * [Writing a driver](#writing-a-driver)
 
 ```basic
-Var db As New SQLiteDatabase            // from tsbDBsqlite
+Dim db As New SQLiteDatabase            // from tsbDBsqlite
 db.DatabaseFile = SpecialFolder.ApplicationData.Child("shop.sqlite")
 If Not db.Connect Then
   Print "cannot open: " + db.ErrorMessage
@@ -101,7 +101,7 @@ A `RowSet` is the result of a query. `RecordSet` is the classic name; it is a su
 
 ```basic
 // cursor style with in-place editing
-Var rs As RowSet = db.SelectSQL("SELECT * FROM product WHERE stock = 0")
+Dim rs As RowSet = db.SelectSQL("SELECT * FROM product WHERE stock = 0")
 While Not rs.AfterLastRow
   rs.EditRow
   rs.Column("stock").Value = 50       // restock
@@ -152,7 +152,7 @@ a RowSet. `DatabaseRecord` is the classic name for building rows (with typed set
 | PictureColumn | `Sub PictureColumn(name As String, Assigns p As Picture)` | Web projects: stores a picture. |
 
 ```basic
-Var r As New DatabaseRow
+Dim r As New DatabaseRow
 r.Column("title") = "Pencil HB"
 r.Column("price") = 0.8
 r.Column("stock") = 400
@@ -182,15 +182,15 @@ Type constants: `SQLITE_NULL`, `SQLITE_BLOB`, `SQLITE_BOOLEAN`, `SQLITE_DOUBLE`,
 If values are passed to `SelectSQL`/`ExecuteSQL`, they are used instead of the bound ones.
 
 ```basic
-Var ps As SQLitePreparedStatement = db.Prepare("UPDATE product SET price = ? WHERE id = ?")
-Var ids() As Integer = Array(3, 8, 11)
+Dim ps As SQLitePreparedStatement = db.Prepare("UPDATE product SET price = ? WHERE id = ?")
+Dim ids() As Integer = Array(3, 8, 11)
 For Each id As Integer In ids
   ps.ExecuteSQL(1.99, id)
 Next
 
-Var q As SQLitePreparedStatement = db.Prepare("SELECT title FROM product WHERE title LIKE ?")
+Dim q As SQLitePreparedStatement = db.Prepare("SELECT title FROM product WHERE title LIKE ?")
 q.Bind(0, "Note%")
-Var found As RowSet = q.SelectSQL
+Dim found As RowSet = q.SelectSQL
 ```
 
 ---
@@ -246,7 +246,7 @@ Class MemRows Inherits RowSet
     Return (mValues.Ubound + 1) \ (mNames.Ubound + 1)
   End Function
   Function ColumnAt(index As Integer) As DatabaseColumn
-    Var r As New DatabaseRow
+    Dim r As New DatabaseRow
     r.Column(mNames(index)) = mValues(mPos * (mNames.Ubound + 1) + index)
     Return r.Column(mNames(index))
   End Function

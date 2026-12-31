@@ -61,6 +61,7 @@ End Class
 | `Int32`, `UInt32` | 4 bytes | ±2,147,483,647, 0…4,294,967,295 |
 | `Integer`, `UInteger` | 2 bytes, or 4 with `IntegerBits = 32` | like `Int16`, or like `Int32` |
 | `Int64`, `UInt64` | as wide as `Integer` | **not 64 bits:** 100000 in an `Int64` becomes −31072 at the default width |
+| `Single`, `Double` | 4 bytes | both 32 bits: about 7 digits, up to 3.4e38; see [below](#floating-point) |
 | `String` | 2 bytes, with a buffer `StringBytes` + 3 | the address of a text, see [Strings and Print](#strings-and-print) |
 | classes, interfaces | 2 bytes | the fixed address of the object |
 | arrays | 2 bytes | the fixed address of the array |
@@ -74,9 +75,37 @@ End Class
 - **Multiplication and division** are helper routines. Division by a constant power of two is a
   shift.
 
-Not available: `Single`, `Double`, `Currency`, `Variant`, `Structure`, `Ptr`/`MemoryBlock`.
-Instead of floating point, use fixed point: millivolts instead of volts, tenths of a degree in an
-`Int16`, as `AnalogInput.Millivolts` does.
+
+Not available: `Currency`, `Variant`, `Structure`, `Ptr`/`MemoryBlock`.
+
+### Floating point
+
+`Single` and `Double` are the same type here: 32 bits, as on the AVR chips, with about 7 digits. The chip has no
+instructions for them, so the program gets routines that compute with whole numbers. They come into the program
+only when it uses them, and they are slow:
+
+| A program with | Program memory (PIC16F1939) | Time of one call at 16 MHz, about |
+|---|---|---|
+| none of it, `Print` of a whole number | 1,400 words | |
+| `+` and `-` | 3,000 words | 0.4 ms |
+| `*`, or `/` | 2,700 words | 1 ms |
+| `Sqrt` | 2,600 words | 1 ms |
+| `Str` of a floating point number | 4,600 words | 10 ms |
+| `Sin` (also `Cos`) | 5,700 words | 16 ms |
+| `Log` | 6,900 words | 28 ms |
+| `Pow`, `^` | 10,000 words | 50 ms, whole powers up to 10 faster |
+
+The parts are shared: a program with all four operations, comparisons and `Str` needs about 6,000 words.
+
+- **Available:** `+ - * /`, `Mod`, `^`, comparisons, `Str`, `Val`, conversion from and to whole numbers, `Abs`, `Sign`,
+  `Round`, `Floor`, `Ceil`, `Sqrt`, `Pow`, `Exp`, `Log`, `Sin`, `Cos`, `Tan`, `ASin`, `ACos`, `ATan`, `ATan2`, `Min`, `Max`, `Rnd`.
+- Sums, products, quotients and roots are rounded correctly; the other functions are exact to the last digit or two.
+  Angles should stay below about 10,000.
+- **Where whole numbers do, use them:** millivolts instead of volts, tenths of a degree in an `Int16`, as
+  `AnalogInput.Millivolts` does.
+- An integer type is often enough for the result: `Dim percent As Integer = level / 1023 * 100`.
+- **Not on baseline chips** (PIC10F2xx, PIC12F5xx, PIC16F5x): the build says so.
+- An interrupt routine and the main program cannot both compute with floating point (the build says so).
 
 ## Operators
 
@@ -84,7 +113,7 @@ Instead of floating point, use fixed point: millivolts instead of volts, tenths 
 |---|---|
 | `+ - *` | integer arithmetic |
 | `\` `Mod` | integer division and remainder: `300 \ 7` is 42, `300 Mod 7` is 6 |
-| `/` | not available: it gives a floating point number. Use `\`. |
+| `/` `^` | give a floating point number, see [Floating point](#floating-point); for whole numbers use `\` |
 | `= <> < > <= >=` | on numbers, Booleans and strings |
 | `+` on strings | joins them, see [Strings and Print](#strings-and-print) |
 | `And Or Xor Not` | logical on `Boolean`, bitwise on integers: `(flags And &h04) <> 0` |
@@ -136,7 +165,8 @@ Variables that only ever get constants take 2 bytes.
 | `Uppercase`, `Lowercase` | A–Z only; other letters stay as they are |
 | `NthField`, `CountFields` | instead of `Split` |
 | `Chr`, `ChrB`, `Asc`, `AscB`, `Hex`, `Oct`, `Bin` | |
-| `Val`, `ToInteger` | whole numbers: assign the result to an integer variable or use `CType(Val(s), Int32)`. `"12.7"` gives 12, `"&hFF"` gives 0. |
+| `Val`, `ToInteger` | assigned to an integer variable or as `CType(Val(s), Int32)` a short routine for whole numbers: `"12.7"` gives 12. Else a `Double`: `"-3.25e2"` gives −325. `"&hFF"` gives 0. |
+| `Input` | waits for a line from the serial port; the end of the line is not part of it. What is longer than `StringBytes` is lost. |
 
 ```vb
 Dim command As String = "set;speed;40"
@@ -147,11 +177,10 @@ End If
 ```
 
 - **A zero byte ends a text**, so `ChrB(0)` adds nothing. Keep binary data in a `UInt8` array.
-- **Not available:** `Input`, `Split`, `Join`, `Format`. Read bytes with `Serial.ReadByte` and append them
-  with `ChrB`.
+- **Not available:** `Split`, `Join`, `Format`. Use `NthField`, `CountFields` and `Str`.
 - **Baseline chips** (PIC10F2xx, PIC12F5xx, PIC16F5x) have too little RAM and call stack for texts made
   at run time. There, `Print` joins texts, and constant texts can be compared and asked for `Len` or `AscB`.
-- `Print` takes a string, so a number needs `Str`: `Print Str(42)`. It ends the line with LF.
+- `Print` takes a string, so a number needs `Str`: `Print Str(42)`. It ends the line with LF (with CR and LF when the project has `SerialLineEnd = CRLF`).
 - An `Interrupt Sub` may not use strings.
 
 ## Arrays

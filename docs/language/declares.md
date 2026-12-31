@@ -99,6 +99,7 @@ Library names are resolved the way existing projects write them:
 | `CFStringRef` | on macOS and iOS a Core Foundation string (`CFStringRef`); on other targets a UTF-8 C string |
 | a structure | pointer to the structure's memory |
 | `ByRef` numeric / `Ptr` parameter | pointer to the variable |
+| a delegate | a C function pointer (see [Callbacks](#callbacks)) |
 
 Other types (objects, arrays, `Variant`) are rejected: "parameter type … is not supported in
 external `Declare`s".
@@ -165,10 +166,79 @@ End If
 
 ## Callbacks
 
-A delegate can be converted to `Ptr`, which yields the address of the compiled method
-([delegates-events.md](delegates-events.md#delegates-and-pointers)). Methods are compiled with
-tsbNeoBasic's own calling convention, however, and are not guaranteed to be callable from C
-code. Passing method addresses to native libraries as callbacks is therefore not supported.
+Many C libraries call back: they take the address of a function. Declare that parameter with a
+**delegate** type ([delegates-events.md](delegates-events.md)) and pass `AddressOf` a method, or a
+delegate:
+
+```basic
+Module Sorting
+  Delegate Function Comparer(a As Ptr, b As Ptr) As Int32
+
+  Function Upwards(a As Ptr, b As Ptr) As Int32
+    Return a.Int32 - b.Int32
+  End Function
+End Module
+
+Declare Sub qsort Lib "libc" (base As Ptr, count As Int64, size As Int64, compare As Sorting.Comparer)
+Dim numbers As New MemoryBlock(12)
+numbers.Int32Value(0) = 30
+numbers.Int32Value(4) = 10
+numbers.Int32Value(8) = 20
+qsort(numbers, 3, 4, AddressOf Sorting.Upwards)
+```
+
+The method can belong to a module, a class or an object; the object needs no `user` pointer (pass
+`Nil` for the library's *user data*). `Nil` as the delegate is `NULL`.
+
+**Types.** The delegate has the parameters of the C function type: numbers, `Boolean` (C's `bool`),
+`Color`, `Ptr`, and `String` or `CString` for `const char *` (UTF-8, copied; `NULL` gives `""`). The
+result is a number, `Boolean`, `Color` or `Ptr`. For everything else (structures, output parameters)
+use `Ptr`. As in every `Declare`, C's `int` is `Int32`.
+
+**How long.** The library may keep the function pointer. The program therefore keeps the delegate and
+its object until you call
+
+```basic
+System.ReleaseCallback(myDelegate)
+```
+
+when the library does not use it any more; a call that comes later does nothing. Each delegate type
+has 32 such places at a time; the same method of the same object takes one, however often you pass
+it. When all are taken, the call raises an `UnsupportedOperationException`. Callbacks to methods of
+modules and of objects that live as long as the program need no release. With `WeakAddressOf` the
+object is not kept; when it is gone, the callback does nothing (the place still has to be released).
+
+**Threads.** On a thread of the program (the main thread or a `Thread`) the method runs at once,
+inside the C function. On a **thread of the library** it does not: the arguments are copied and the
+method runs a moment later on the main thread, like the event of a timer or a socket. The library
+gets 0, `False` or `Nil` at once. So:
+
+- a console program has to call `App.DoEvents` for that, as for timers;
+- a `Ptr` argument may point to memory the library has freed or changed by then. Such a library
+  needs a way to call on your thread (`…_iterate`, `…_dispatch`), or the data as `CString`;
+- a callback whose result matters does not work from a thread of the library.
+
+In a [shared library](../libraries.md) there is no event loop: a call from another thread waits until
+the library is free, and then runs on that thread.
+
+**Exceptions** never go through the C function: `App.UnhandledException` gets them, and the library
+gets 0.
+
+**Not possible:** signal handlers (`signal`, `sigaction`) – they interrupt the program anywhere, also
+inside the runtime; the compiler refuses them. After the program has begun to end (`atexit`),
+callbacks do nothing. Callbacks do not exist on microcontrollers.
+
+A larger example is in the folder `examples/pulse_devices` of the source code: a small binding of
+libpulse (Linux) that lists the sound outputs and inputs. It shows one callback for a single answer,
+one that is called for each entry of a list, a loop of the library that runs on the program's thread,
+and pointers inside a C structure (`info.Ptr(16).CString(0)`: the text a `char *` at offset 16 points
+to; `info.CString(16)` would read the text at that place itself).
+
+> The library decides what it passes. Treat numbers, texts and above all pointers from it as data
+> from outside: check lengths before you read through a `Ptr`.
+
+Converting a delegate to `Ptr` ([delegates-events.md](delegates-events.md#delegates-and-pointers))
+gives the address of the method's own code, which C must not call.
 
 ## Warning: Declare is direct access to native code
 

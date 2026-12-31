@@ -42,8 +42,8 @@ opaque**, 255 fully transparent.
 | `c.Cyan`, `c.Magenta`, `c.Yellow` | Double | CMY components, 0–1. |
 
 ```basic
-Var accent As Color = HSV(0.58, 0.7, 0.9)
-Var shade As Color = RGB(accent.Red \ 2, accent.Green \ 2, accent.Blue \ 2)
+Dim accent As Color = HSV(0.58, 0.7, 0.9)
+Dim shade As Color = RGB(accent.Red \ 2, accent.Green \ 2, accent.Blue \ 2)
 Print Str(shade.Red) + "," + Str(shade.Green) + "," + Str(shade.Blue)
 ```
 
@@ -95,14 +95,14 @@ Web programs also have `FolderItem.OpenAsPicture` and `DatabaseColumn.PictureVal
 ### Example: a bar chart as PNG file
 
 ```basic
-Var values() As Integer = Array(12, 30, 22, 41, 18)
-Var p As New Picture(320, 200)
-Var g As Graphics = p.Graphics
+Dim values() As Integer = Array(12, 30, 22, 41, 18)
+Dim p As New Picture(320, 200)
+Dim g As Graphics = p.Graphics
 g.DrawingColor = Color.White
 g.FillRectangle(0, 0, p.Width, p.Height)
-For i As Integer = 0 To values.LastIndex
+For i As Integer = 0 To values.Ubound
   g.DrawingColor = HSV(i / 5, 0.6, 0.85)
-  Var h As Integer = values(i) * 4
+  Dim h As Integer = values(i) * 4
   g.FillRectangle(20 + i * 60, 180 - h, 40, h)
   g.DrawingColor = Color.Black
   g.FontSize = 11
@@ -178,8 +178,8 @@ the same on every system.
 Sub DrawBadge(g As Graphics, x As Integer, y As Integer, label As String)
   g.FontSize = 14
   g.Bold = True
-  Var w As Double = g.TextWidth(label) + 16
-  Var h As Double = g.TextHeight + 8
+  Dim w As Double = g.TextWidth(label) + 16
+  Dim h As Double = g.TextHeight + 8
   g.DrawingColor = &c2E7D32
   g.FillRoundRectangle(x, y, w, h, 10)
   g.DrawingColor = Color.White
@@ -202,11 +202,11 @@ Direct pixel access to a picture (`p.RGBSurface`).
 
 ```basic
 // convert to gray
-Var s As RGBSurface = p.RGBSurface
+Dim s As RGBSurface = p.RGBSurface
 For y As Integer = 0 To p.Height - 1
   For x As Integer = 0 To p.Width - 1
-    Var c As Color = s.Pixel(x, y)
-    Var l As Integer = (c.Red * 30 + c.Green * 59 + c.Blue * 11) \ 100
+    Dim c As Color = s.Pixel(x, y)
+    Dim l As Integer = (c.Red * 30 + c.Green * 59 + c.Blue * 11) \ 100
     s.Pixel(x, y) = RGB(l, l, l, c.Alpha)
   Next
 Next
@@ -250,21 +250,21 @@ from `Object2D`.
 `Contains(x, y)` tells whether a point is inside a shape: the rectangle, the rounded rectangle without its cut corners, the oval, the wedge of an arc, the closed figure (even-odd rule), any object of a group (their positions are relative to the group), a pixmap's rectangle; a curve and a text contain no point.
 
 ```basic
-Var dial As New Group2D
-Var face As New OvalShape
+Dim dial As New Group2D
+Dim face As New OvalShape
 face.Width = 100
 face.Height = 100
 face.FillColor = &cF5F5F5
 face.BorderColor = &c333333
 dial.AddObject(face)
-Var hand As New RectShape
+Dim hand As New RectShape
 hand.Width = 4
 hand.Height = 45
 hand.Y = -20
 hand.FillColor = &cC62828
 dial.AddObject(hand)
 
-Var p As New Picture(120, 120)
+Dim p As New Picture(120, 120)
 p.Graphics.DrawObject(dial, 60, 60)
 ```
 
@@ -276,9 +276,9 @@ Barcodes and QR codes as pictures, in every project type except ESP32. In PDF do
 reports use [the function `barcode` or the element `ReportBarcode`](pdf.md#barcodes-and-qr-codes).
 
 ```basic
-Var code As New Barcode(Barcode.Types.EAN13, "400638133393")
-Var p As Picture = code.ToPicture          // with the light margin and the text 4006381333931
-Var qr As New Barcode(Barcode.Types.QRCode, "https://example.com", Barcode.ErrorCorrections.High)
+Dim code As New Barcode(Barcode.Types.EAN13, "400638133393")
+Dim p As Picture = code.ToPicture          // with the light margin and the text 4006381333931
+Dim qr As New Barcode(Barcode.Types.QRCode, "https://example.com", Barcode.ErrorCorrections.High)
 qr.Draw(g, 20, 20, 120, 120)               // in a Paint event, in the ForeColor
 ```
 

@@ -75,9 +75,9 @@ While a program waits for input, its threads continue to run.
 
 ```basic
 // filter: number every line of the input
-Var n As Integer
+Dim n As Integer
 While Not StdIn.EOF
-  Var line As String = StdIn.ReadLine
+  Dim line As String = StdIn.ReadLine
   n = n + 1
   Print Format(n, "0000") + "  " + line
 Wend
@@ -112,13 +112,13 @@ Handles Function Run(args() As String) As Integer
   Print "Celsius to Fahrenheit. Empty line ends."
   Do
     StdOut.Write("> ")
-    Var s As String = Input
+    Dim s As String = Input
     If s.Trim = "" Or StdIn.EOF Then Exit
     If Not IsNumeric(s) Then
       StdErr.WriteLine("not a number: " + s)
       Continue
     End If
-    Var c As Double = Val(s)
+    Dim c As Double = Val(s)
     Print Format(c, "-0.0") + " °C = " + Format(c * 9 / 5 + 32, "-0.0") + " °F"
   Loop
   Return 0

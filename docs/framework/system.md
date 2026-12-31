@@ -33,8 +33,9 @@ in [console.md](console.md), [desktop.md](desktop.md) and [web.md](web.md).
 | `System.Random` | Random | A new random number generator. |
 | `System.NetworkInterfaceCount` | Integer | Number of network adapters. |
 | `System.GetNetworkInterface(i)`, `System.NetworkInterface(i)` | NetworkInterface | Adapter information (see [networking.md](networking.md#networkinterface)). |
-| `System.FontCount`, `System.FontAt(i)`, `System.Font(i)` | Integer / String | Installed font families. |
+| `System.FontCount`, `System.FontAt(i)`, `System.Font(i)` | Integer / String | Installed font families, sorted. Read once, when first used. |
 | `System.IsFunctionAvailable(name, lib)` | Boolean | `True` if the native library `lib` exists and exports `name` (see [declares.md](declares.md)). |
+| `System.ReleaseCallback(delegate)` | – | A native library no longer uses this callback: its calls do nothing from now on, the program no longer keeps the object (see [Callbacks](../language/declares.md#callbacks)). |
 | `System.Beep` | – | Plays the system alert sound (desktop). |
 | `System.Cursors` | object | Standard mouse cursors (see below). |
 | `System.MouseX`, `System.MouseY` | Integer | Desktop programs: mouse position on the screen. |
@@ -46,7 +47,7 @@ in [console.md](console.md), [desktop.md](desktop.md) and [web.md](web.md).
 | `System.Network` | Object | `Nil`. |
 
 ```basic
-Var home As String = System.EnvironmentVariable("HOME")
+Dim home As String = System.EnvironmentVariable("HOME")
 If home = "" Then home = System.EnvironmentVariable("USERPROFILE")
 System.DebugLog("started in " + home)
 ```
@@ -60,12 +61,12 @@ application class; `args(0)` is the program itself.
 
 ```basic
 Handles Function Run(args() As String) As Integer
-  If args.LastIndex < 1 Then
+  If args.Ubound < 1 Then
     StdErr.WriteLine("usage: wordcount <file>")
     Return 2
   End If
-  Var f As New FolderItem(args(1))
-  Var t As TextInputStream = TextInputStream.Open(f)
+  Dim f As New FolderItem(args(1))
+  Dim t As TextInputStream = TextInputStream.Open(f)
   Print Str(t.ReadAll.Split(" ").Count)
   Return 0     // exit code of the process
 End Function
@@ -112,16 +113,16 @@ Windows by `cmd /C`.
 
 ```basic
 // synchronous
-Var sh As New Shell
+Dim sh As New Shell
 sh.TimeOut = 10000
 sh.Execute("df -h /")
 If sh.ExitCode = 0 Then Print sh.Result
 
 // asynchronous, collecting output while it runs
-Var job As New Shell
+Dim job As New Shell
 job.Mode = Shell.ModeAsynchronous
 job.Execute("ping -c 3 127.0.0.1")
-Var output As String
+Dim output As String
 While job.IsRunning
   App.DoEvents(100)
   output = output + job.ReadAll
@@ -162,8 +163,8 @@ below are about one thing only – data that does not come from the program itse
 
 ```basic
 // safe: fixed program, value checked against its exact form
-Var addr As String = AddressField.Text
-Var re As New RegEx
+Dim addr As String = AddressField.Text
+Dim re As New RegEx
 re.SearchPattern = "^[0-9]{1,3}(\.[0-9]{1,3}){3}$"
 If re.Search(addr) = Nil Then
   MsgBox("not an IPv4 address")
@@ -190,9 +191,12 @@ Linux, `afplay` on macOS).
 | Volume, Pan | `Property … As Integer` | Stored; not applied by the players. |
 
 ```basic
-Var ding As Sound = Sound.Open(SpecialFolder.Resources.Child("ding.wav"))
+Dim ding As Sound = Sound.Open(SpecialFolder.Resources.Child("ding.wav"))
 ding.Play
 ```
+
+A sound of the project (`Sound Ding = "Resources/ding.wav"` in the project file) is in the program and played by its
+name: `Ding.Play`, `Ding.Stop`.
 
 ---
 
@@ -464,12 +468,12 @@ user's login:
 | Android, ESP32 | none: every operation raises `KeychainException` with -25291 |
 
 ```basic
-Var item As New KeychainItem
+Dim item As New KeychainItem
 item.ServiceName = "MyApp"
 item.AccountName = "anna@example.com"
 item.Label = "MyApp mail login"
 Try
-  Var pw As String = System.Keychain.FindPassword(item)
+  Dim pw As String = System.Keychain.FindPassword(item)
 Catch e As KeychainException
   If e.ErrorNumber = -25300 Then System.Keychain.AddPassword(item, newPassword)
 End Try
@@ -501,12 +505,12 @@ in it is dropped).
 in VBScript): unknown members are looked up at run time.
 
 ```basic
-Var excel As New OLEObject("Excel.Application", True)   ' True: a new instance
+Dim excel As New OLEObject("Excel.Application", True)   ' True: a new instance
 excel.Visible = True
-Var book As OLEObject = excel.Workbooks.Add
+Dim book As OLEObject = excel.Workbooks.Add
 book.ActiveSheet.Range("A1").Value = "Total"
-Var count As Integer = excel.Workbooks.Count
-Var name As String = book.Value("Name")
+Dim count As Integer = excel.Workbooks.Count
+Dim name As String = book.Value("Name")
 ```
 
 * `New OLEObject(progID[, newInstance])` creates the object (`"Scripting.Dictionary"`,
@@ -546,12 +550,12 @@ logged-in user; Windows: the joystick API, which includes XInput pads; macOS: HI
 pads and multi-axis controllers).
 
 ```basic
-Var m As New GameInputManager
+Dim m As New GameInputManager
 For i As Integer = 0 To m.DeviceCount - 1
-  Var pad As GameInputDevice = m.Device(i)
+  Dim pad As GameInputDevice = m.Device(i)
   pad.Poll
   For j As Integer = 0 To pad.ElementCount - 1
-    Var e As GameInputElement = pad.Element(j)
+    Dim e As GameInputElement = pad.Element(j)
     Print pad.Name + ": " + e.Name + " = " + Str(e.Value)
   Next
 Next

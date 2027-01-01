@@ -19,6 +19,6 @@ Rust-Bibliothek `zip` beruht); Code dafür kompiliert nach Umbenennen der Klasse
 AES kommt aus dem Projekt **tsbaes** (`../tsbaes`, Datei `TsbAes.tsbnb`); `Zip/TsbAes.tsbnb` ist eine
 Kopie, `tests/run-tests.sh` und `tools/package.sh` prüfen, dass sie gleich ist.
 
-Version 1.0.1 (2026-12-14), enthält tsbaes 1.0.1. Pakete: `tools/package.sh 1.0.0` → `dist/`.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; 2026-12-14), enthält tsbaes 27.0.0. Pakete: `tools/package.sh 1.0.0` → `dist/`.
 
 Stand: 2026-12-14, geprüft mit tsbNeoBasic 27.0.0 (Linux x64, Windows x64 unter Wine).

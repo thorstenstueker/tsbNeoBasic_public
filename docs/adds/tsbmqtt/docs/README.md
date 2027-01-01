@@ -1,6 +1,6 @@
 # tsbMQTT – Dokumentation
 
-Version 1.0.0, Stand 2026-12-24, geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine)
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0), Stand 2026-12-24, geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine)
 und Eclipse Mosquitto 2.1.4.
 
 ## Was ist MQTT?

@@ -103,6 +103,12 @@ blocking calls). Data races between BASIC threads are therefore excluded. Helper
 the runtime (socket connections, web server, shell output) do not touch BASIC objects; they
 pass data through channels and locked buffers.
 
+Exception: web programs in the max performance mode (`WebMode = MaxPerformance`, off by default;
+new 2027-01-01, not released). There each session has its own lock and its own module data, and
+sessions run at the same time. Data of `App` is protected by a second lock that the compiler sets;
+the runtime's state by a third one; reference counters are atomic. Data races are excluded as long
+as no object of `App` is handed to a session and no object of a session to `App` (C-43).
+
 ## 8 Error and abort paths
 
 | Situation | Behavior |

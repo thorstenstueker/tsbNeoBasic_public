@@ -116,6 +116,7 @@ Programm und dem Betriebssystem bzw. lokalen Benutzern; (4) die Lieferkette des 
 | `--bind`, `TSBNB_WEB_BIND` | Lauschadresse (Standard alle) | in U1 die Adresse im Gerätenetz; HTTP mit Proxy auf `127.0.0.1` |
 | `TSBNB_WEB_READ_TIMEOUT` | Frist für eine vollständige Anfrage (Standard 30 s) | nur für große Uploads erhöhen |
 | `TSBNB_WEB_MAX_CONNECTIONS`, `TSBNB_WEB_MAX_PER_IP`, `TSBNB_WEB_MAX_SESSIONS` | Obergrenzen (Standard 512, 64 je Adresse, 4096; `0` keine) | in U1 z. B. wenige Sitzungen; in U2/U3 nach Last |
+| `TSBNB_WEB_MAX_WAITING`, `TSBNB_WEB_MAX_WAITING_PER_IP` | offene Seiten, die auf Änderungen warten, gesamt und je Adresse (Standard 4096, 1024; `0` keine) | wie die Sitzungen |
 | `TSBNB_WEB_CSP` | Skript-Teil der Content-Security-Policy: `report` (Standard), `enforce`, `off` | `enforce`, sobald das Programm ohne gemeldete Verstöße läuft |
 | `TSBNB_WEB_SESSION_LIMIT` | Sitzungsende ohne Anfrage des Browsers (Standard 60 s) | – |
 | `TSBNB_WEB_EXIT_AFTER` | beendet den Server nach N Anfragen (für Tests) | im Betrieb nicht setzen |

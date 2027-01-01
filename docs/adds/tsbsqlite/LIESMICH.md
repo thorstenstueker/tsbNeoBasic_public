@@ -1,6 +1,6 @@
 # tsbsqlite – SQLite für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.1.1 (Code-Release von tsbDBsqlite) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer
+Version 27.0.0 (seit 2026-12-30, vorher 1.1.1; Code-Release von tsbDBsqlite) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer
 (hat keinen eigenen SQLite-Treiber mehr) · Projektarten: Konsole, Desktop, Web, Bibliothek
 
 SQLite-Engine im Programm selbst, mit dem originalen Dateiformat, mit Verschlüsselung. Der Adapter
@@ -9,9 +9,10 @@ unverändert. Keine DLL (`.so`/`.dll`/`.dylib`), kein Modul `tsbDBsqliteLibrary`
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbsqlite/`.
+Den Ordner `tsbsqlite/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch. Den Ordner
-unverändert lassen. Neue Version: Ordner löschen, neue Zip entpacken, neu bauen.
+unverändert lassen. Neue Version: Ordner löschen,
+neuen Ordner aus `addInstall/` kopieren, neu bauen.
 
 | Ordner | Inhalt |
 |---|---|

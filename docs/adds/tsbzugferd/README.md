@@ -12,5 +12,5 @@ Reiner tsbNeoBasic-Quelltext, keine Bibliothek neben dem Programm.
 | `tests/run-tests.sh`, `tests/pruefen.py` | Test mit Validator und unabhängiger Prüfung |
 | `ROADMAP.md` | Stand, behobene Mängel, offene Punkte |
 
-Version 1.0.0, Stand 2026-12-24. Geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine) und dem
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0), Stand 2026-12-24. Geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine) und dem
 Validator Mustang 2.27.0. Freigegeben am 2026-12-24.

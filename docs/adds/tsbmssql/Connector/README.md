@@ -2,7 +2,7 @@
 
 Kurzanleitung. Die ausführliche Dokumentation steht in [`../docs/`](../docs/README.md).
 
-Version 1.0.0. Voraussetzung: tsbNeoBasic 27.0.0 oder neuer. SQL Server 2012 oder neuer (TDS 7.4;
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer. SQL Server 2012 oder neuer (TDS 7.4;
 geprüft mit 2022 und 2025, ältere Versionen ungeprüft);
 verschlüsselt (TLS) nur mit TDS 8.0: SQL Server 2025, SQL Server 2022 unter Windows, Azure SQL.
 

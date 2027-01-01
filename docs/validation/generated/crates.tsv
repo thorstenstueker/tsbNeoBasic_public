@@ -367,13 +367,13 @@ toml	0.8.23	0da3a5fdee8dd5aa0ad2cc251380f23109c548b514af5b90737446487c9e89860ab5
 toml_datetime	0.6.11	d650d916c7d8827b6dc130d7690bc7584d26d5be0a35f94c6a37291b7f2d5aa94cd16762be23e27aec4a7c36271c62ce145a64aedaa9f89ed69df82ac5c8db48	https://github.com/toml-rs/toml	
 toml_edit	0.22.27	844832ab59928dab567b3084f7458a9a8ab1ad0065ff057c1203bedcfa9bafe4c7a36e723340c73279e56bf797dd7fdad6d78e4a2bf6666a414d6c44f750f466	https://github.com/toml-rs/toml	
 toml_write	0.1.2	240b04a964fb49f36d8ef5cecd7123018c19a084caa3f64098790b96e85491918a32cc8ef78412c4d8b82034a616706f8c7bf023435a28be3fac3ae00c453894	https://github.com/toml-rs/toml	
-tsbnb_barcode	27.1.2			
-tsbnb_office	27.1.2			
-tsbnb_pdf	27.1.2			
-tsbnb_pdfnorm	27.1.2			
-tsbnb_project	27.1.2			
-tsbnb_str	27.1.2			
-tsbnb_syntax	27.1.2			
+tsbnb_barcode	27.2.0			
+tsbnb_office	27.2.0			
+tsbnb_pdf	27.2.0			
+tsbnb_pdfnorm	27.2.0			
+tsbnb_project	27.2.0			
+tsbnb_str	27.2.0			
+tsbnb_syntax	27.2.0			
 ttf-parser	0.25.1	2483f485ade8a764a279173a3431d7fbfa7c14466c458e44a3a09d249781d200a6880f98f424b3dc1718ffde4988c8be4eb1ada7b255c7ae3b6639449a299c9c	https://github.com/harfbuzz/ttf-parser	Caleb Maclennan;Laurenz Stampfl;Yevhenii Reizner;خالد حسني (Khaled Hosny)
 two-face	0.4.5	68a677c599953af73058317b891709d66c12ec4e9dbed070a8bcf5b3492cfc69f28dff7ad0cb03447aa0a33e74537499a8117c113c8be47acfd3172fbe2b8d80	https://github.com/CosmicHorrorDev/two-face	
 typed-arena	2.0.2	33f43488ff63ab763e4330d124e3290ece41e50ab78b6f12dae3a2be4d7f5bdf6ec876ab3b1f8cd81874e335fc41f3a2254994f250d3d6aba682fce557a6a399	https://github.com/SimonSapin/rust-typed-arena	The typed-arena developers

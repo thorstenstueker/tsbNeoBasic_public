@@ -115,6 +115,7 @@ operating system or local users; (4) the supply chain of the tool.
 | `--bind`, `TSBNB_WEB_BIND` | listening address (default all) | in U1 the address in the device network; HTTP with proxy on `127.0.0.1` |
 | `TSBNB_WEB_READ_TIMEOUT` | deadline for a complete request (default 30 s) | increase only for large uploads |
 | `TSBNB_WEB_MAX_CONNECTIONS`, `TSBNB_WEB_MAX_PER_IP`, `TSBNB_WEB_MAX_SESSIONS` | upper limits (default 512, 64 per address, 4096; `0` none) | in U1 e.g. few sessions; in U2/U3 according to load |
+| `TSBNB_WEB_MAX_WAITING`, `TSBNB_WEB_MAX_WAITING_PER_IP` | open pages waiting for changes, all and per address (default 4096, 1024; `0` none) | as the sessions |
 | `TSBNB_WEB_CSP` | script part of the Content Security Policy: `report` (default), `enforce`, `off` | `enforce` once the program runs without reported violations |
 | `TSBNB_WEB_SESSION_LIMIT` | session end without a request from the browser (default 60 s) | – |
 | `TSBNB_WEB_EXIT_AFTER` | stops the server after N requests (for tests) | do not set in operation |

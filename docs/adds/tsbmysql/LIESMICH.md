@@ -1,6 +1,6 @@
 # tsbmysql – MySQL/MariaDB für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; MySQL 8.0+ oder MariaDB 10.6+ ·
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; MySQL 8.0+ oder MariaDB 10.6+ ·
 Projektarten: Konsole, Desktop, Web, Bibliothek
 
 Klassen `MySQLCommunityServer` und `MySQLPreparedStatement`, die tsbNeoBasic seit 27.0.0 nicht mehr
@@ -9,7 +9,7 @@ ohne libmysqlclient.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbmysql/`.
+Den Ordner `tsbmysql/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch. Es müssen immer
 alle acht Dateien in `Connector/` im Projekt sein.
 

@@ -1,7 +1,7 @@
 # tsbwebchart – Diagramme für tsbNeoBasic-Webprogramme (Prelude-Erweiterung)
 
-Version: keine eigene Versionsnummer festgelegt (Stand 2026-12-12; `TsbChart` und `TsbChartSeries`
-sind dieselben Dateien wie in tsbdesktopchart 1.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer ·
+Version 27.0.0 (seit 2026-12-30, vorher ohne Nummer; `TsbChart` und `TsbChartSeries`
+sind dieselben Dateien wie in tsbdesktopchart 27.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer ·
 Projektart: Web (Web 1)
 
 Dieselben Diagramme wie tsbdesktopchart, im Browser: das Steuerelement `TsbWebChartView`
@@ -9,8 +9,8 @@ Dieselben Diagramme wie tsbdesktopchart, im Browser: das Steuerelement `TsbWebCh
 
 ## Einbinden
 
-Die Zip im Projektordner des Web-Projekts (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner
-`tsbwebchart/`. tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
+Den Ordner `tsbwebchart/` aus `addInstall/` in den Projektordner des Web-Projekts kopieren (neben die `.tsbnbproj`).
+tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 | Datei | Inhalt |
 |---|---|

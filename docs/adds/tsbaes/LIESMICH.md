@@ -1,15 +1,16 @@
 # tsbaes – AES für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web, Bibliothek
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web, Bibliothek
 
 Klasse `TsbAes`: AES-128/192/256 mit ECB, CBC (PKCS#7) und CTR. Reiner tsbNeoBasic-Quelltext, keine
 Bibliothek neben dem Programm.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbaes/`.
+Den Ordner `tsbaes/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch, ein Eintrag in
-der Projektdatei ist nicht nötig. Neue Version: Ordner löschen, neue Zip entpacken, neu bauen.
+der Projektdatei ist nicht nötig. Neue Version: Ordner löschen,
+neuen Ordner aus `addInstall/` kopieren, neu bauen.
 
 ## Abhängigkeiten
 

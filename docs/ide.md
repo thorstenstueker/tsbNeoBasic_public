@@ -130,6 +130,7 @@ right. Its values are settings of the project file and apply when the program st
 | **Theme** | Web, Mobile | `Theme = Standard \| Glass` | the look of the controls: the standard look or see-through glass (light and dark as *Appearance* says); `App.Theme` switches it while the program runs. The mobile designer shows the glass look too |
 | **Port** | Web | `WebPort = 8000` | the HTTP port (empty: 8080; `--port` at start wins) |
 | **Largest upload (MiB)** | Web | `WebMaxUpload = 20` | the largest file a `WebFileUploader` takes (empty: 256; `--maxupload` at start wins); it is kept in memory until `UploadComplete` |
+| **Mode** | Web | `WebMode = MaxPerformance` | *Compatibility* (default, no line in the project file): all actions run one after the other. *Max performance*: actions of different sessions run at the same time; every session has its own module data ([framework/web.md](framework/web.md#max-performance-mode)). Applies from the next build |
 | **Microcontroller** | Embedded | `MCU`, `ClockHz`, `Baud`, `SerialLineEnd`, `IntegerBits`, `SerialPin` (AVR, PIC), `SerialRxPin` (AVR), `SerialTX` … `EepromBytes` (SAM), `EspChip` … (ESP32) | ESP32 or a chip without an operating system (AVR, PIC, SAM); see below |
 
 **Microcontroller (embedded projects):** choose *ESP32* or *chip without an operating

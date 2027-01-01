@@ -1,6 +1,6 @@
 # tsbplot_mobile – Messwerte plotten für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.0 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektart: Mobile (Android, iOS)
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektart: Mobile (Android, iOS)
 
 Steuerelement `TsbMobilePlotView` (`Inherits MobileCanvas`, Maße in dp, Cursor folgt dem Finger) mit dem Zeichenkern `TsbPlot` und `TsbPlotTrace`: X- und Y-Skala
 festlegbar, eine oder mehrere Messwertlinien, **Scope-Modus** (immer vom Anfang bis zum Ende der
@@ -9,7 +9,7 @@ oder fest). Werte werden jederzeit angehängt.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbplot_mobile/`.
+Den Ordner `tsbplot_mobile/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch. Dann im Layout:
 
 ```text

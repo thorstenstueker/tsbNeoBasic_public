@@ -14,7 +14,7 @@ ohne libpq. Bis 1.0.x hieß die Klasse `TsbPostgreSQLDatabase`.
 | `tools/package.sh` | baut die Release-Pakete (zip, tar.gz, SHA256SUMS) in `dist/` |
 | `ROADMAP.md` | Stand, Entscheidungen, Grenzen und Funde mit Risikobewertung |
 
-Version 1.0.0 (2026-12-11). Pakete: `tools/package.sh 1.0.0` → `dist/`.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0; 2026-12-11). Pakete: `tools/package.sh 1.0.0` → `dist/`.
 
 Voraussetzung: PostgreSQL 15 oder neuer, Datenbanken in der Kodierung `UTF8`.
 

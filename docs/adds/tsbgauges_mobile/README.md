@@ -17,7 +17,7 @@ Programm übersetzt.
 `TsbGauge` ist in allen drei Paketen dieselbe Datei: Sie zeichnet auf jedes `Graphics`. Die Views
 sind nur dünne Hüllen (Steuerelement, Größe, Maus/Finger).
 
-Version 1.0.1 (2026-12-14), geprüft mit tsbNeoBasic 27.0.0 unter Linux x64 (Desktop, Web,
+Version 27.0.1 (seit 2026-12-31, vorher 27.0.0), geprüft mit tsbNeoBasic 27.0.0 und 27.1.1 unter Linux x64 (Desktop, Web,
 Konsole) und Android x86_64 im Emulator (Mobile). Siehe ROADMAP.md.
 
 ---

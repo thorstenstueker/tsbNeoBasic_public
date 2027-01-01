@@ -104,6 +104,13 @@ und blockierende Aufrufe). Datenwettläufe zwischen BASIC-Threads sind damit aus
 Hilfs-Threads der Runtime (Socket-Verbindungen, Webserver, Shell-Ausgabe) berühren keine
 BASIC-Objekte; sie übergeben Daten über Kanäle und gesperrte Puffer.
 
+Ausnahme: Web-Programme im Max-Performance-Modus (`WebMode = MaxPerformance`, standardmäßig aus;
+neu 01.01.2027, nicht veröffentlicht). Dort hat jede Sitzung ihre eigene Sperre und eigene
+Moduldaten, und Sitzungen laufen gleichzeitig. Daten von `App` schützt eine zweite Sperre, die der
+Compiler setzt, den Zustand der Runtime eine dritte; Referenzzähler sind atomar. Datenwettläufe
+sind ausgeschlossen, solange kein Objekt von `App` an eine Sitzung und kein Objekt einer Sitzung an
+`App` weitergegeben wird (C-43).
+
 ## 8 Fehler- und Abbruchpfade
 
 | Situation | Verhalten |

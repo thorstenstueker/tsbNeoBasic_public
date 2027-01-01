@@ -23,7 +23,7 @@ vergleicht die Ausgabe Zeile für Zeile mit festen Sollwerten (`Adapter/Test/Exp
 Sollwerte sind am 2026-12-11 aus dem Adapter 1.0.0 aufgenommen; dessen Ausgabe war bis dahin Zeile
 für Zeile gleich der der eingebauten `SQLiteDatabase` von tsbNeoBasic bis 0.43.0 (gegen die bis
 1.0.0 verglichen wurde). Das Ändern von Zeilen mit BLOBs, `CreateBlob`/`OpenBlob` und `BackUp`
-werden gegen feste Sollwerte geprüft. Stand 1.1.0: 83 Prüfungen, 0 Fehler.
+werden gegen feste Sollwerte geprüft. Stand 27.0.0: 97 Prüfungen, 0 Fehler.
 
 ### SQLiteBlob
 

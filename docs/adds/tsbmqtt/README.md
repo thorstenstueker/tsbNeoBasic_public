@@ -12,5 +12,5 @@ Projekt, ohne Bibliothek neben dem Programm.
 | `tests/run-tests.sh`, `tests/fault_broker.py` | Test gegen Eclipse Mosquitto und gegen einen eigenen Prüf-Server |
 | `ROADMAP.md` | Stand, Entscheidungen, offene Punkte |
 
-Version 1.0.0, Stand 2026-12-24. Geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine)
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0), Stand 2026-12-24. Geprüft mit tsbNeoBasic 27.1.0 (Linux x64, Windows x64 unter Wine)
 und Mosquitto 2.1.4. Freigegeben am 2026-12-24.

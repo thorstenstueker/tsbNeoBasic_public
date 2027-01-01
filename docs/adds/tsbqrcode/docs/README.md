@@ -1,6 +1,6 @@
 # tsbQrCode – Dokumentation
 
-Version 1.0.1, freigegeben am 2026-12-14. Stand: 2026-12-14, geprüft mit tsbNeoBasic 27.0.0
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1), freigegeben am 2026-12-14. Stand: 2026-12-14, geprüft mit tsbNeoBasic 27.0.0
 (Linux x64, Windows x64 unter Wine).
 
 tsbQrCode erzeugt **2D-Codes und Strichcodes** in tsbNeoBasic-Programmen:

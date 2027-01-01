@@ -105,6 +105,7 @@ Die Zeit ist eine Zahl in der Einheit der X-Skala (meist Sekunden). Für Echtzei
 ```sh
 tools/sync.sh                                        # Source/ → Tests und Beispiele
 tsbneobasic test Tests/CoreTest                      # Tests des Kerns
+Tests/run-tests.sh                                   # dazu Bedienung am Desktop und in Chrome
 tsbneobasic run Tests/CoreTest -- /tmp/plots         # Beispielbilder aller Modi als PNG
 tsbneobasic build Examples/Desktop/01_Messung
 tsbneobasic build Examples/Web/01_Messung

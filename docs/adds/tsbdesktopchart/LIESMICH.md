@@ -1,6 +1,6 @@
 # tsbdesktopchart – Diagramme für tsbNeoBasic-Desktopprogramme (Prelude-Erweiterung)
 
-Version 1.0.0 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Desktop; ohne
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Desktop; ohne
 `TsbChartView` auch Konsole (Bilder/PNG)
 
 Säulen, Balken, gestapelt, Linien, Flächen, Torte, Ring, Streuung und Kombinationen, mit Tooltip,
@@ -8,8 +8,8 @@ Klick, hell/dunkel und PNG-Export. Reiner tsbNeoBasic-Quelltext.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner
-`tsbdesktopchart/`. tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners
+Den Ordner `tsbdesktopchart/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
+tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners
 automatisch.
 
 | Datei | Projektart |

@@ -1,6 +1,6 @@
 # tsbmssql – Microsoft SQL Server für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.0 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; SQL Server 2012 oder neuer (TLS nur
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; SQL Server 2012 oder neuer (TLS nur
 mit TDS 8.0: SQL Server 2025, 2022 unter Windows, Azure SQL) · Projektarten: Konsole, Desktop, Web
 
 Klasse `MSSQLServerDatabase` mit `MSSQLServerPreparedStatement`: bestehender Code kompiliert
@@ -8,7 +8,7 @@ unverändert. TDS-Protokoll direkt über `SSLSocket`, ohne ODBC und FreeTDS.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbmssql/`.
+Den Ordner `tsbmssql/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 ## Abhängigkeiten

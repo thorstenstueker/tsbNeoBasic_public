@@ -36,7 +36,7 @@ In console programs, call `App.DoEvents` in a loop while you wait (see the examp
 | BytesLeftToSend | `Function BytesLeftToSend() As Integer` | Bytes written and not yet handed to the operating system. `Write` returns at once; a background thread sends. |
 | LocalAddress | `Computed LocalAddress As String` (read-only) | This computer's first non-loopback IPv4 address. |
 | RemoteAddress | `Computed RemoteAddress As String` (read-only) | The peer's address. |
-| Write | `Sub Write(data As String)` | Sends bytes. On a socket that is not connected the data is lost (no exception), as in API 1; check `IsConnected` first. |
+| Write | `Sub Write(data As String)` | Sends bytes. On a socket that is not connected the data is lost (no exception), as in API 1; check `IsConnected` first. Each `Write` is sent at once; write a request in one piece where you can, that saves packets. |
 | Read | `Function Read(count As Integer, enc As TextEncoding = Nil) As String` | Takes the first `count` received bytes; the rest stays in the buffer for the next `Read`/`ReadAll`. |
 | ReadAll | `Function ReadAll(enc As TextEncoding = Nil) As String` | Takes all received bytes. |
 | Lookahead | `Function Lookahead(enc As TextEncoding = Nil) As String` | Received bytes without removing them. |

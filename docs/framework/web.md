@@ -20,6 +20,7 @@ tsbNeoBasic implements the Web 1 framework.
 * [Controls](#controls)
 * [WebTimer](#webtimer)
 * [WebFile, WebPicture, file uploads](#webfile-webpicture-file-uploads)
+* [Max performance mode](#max-performance-mode)
 * [WebSessionContext](#websessioncontext)
 
 ---
@@ -65,8 +66,9 @@ names the addresses the program listens on. Options (also with a single dash):
 | `TSBNB_WEB_READ_TIMEOUT` | Seconds a client has to send a complete request (default 30). A slower client is disconnected. |
 | `--maxupload=N` (or `TSBNB_WEB_MAX_UPLOAD`) | The largest file a `WebFileUploader` takes, in MiB (overrides the project setting `WebMaxUpload`; default 256). A larger file is refused without being read (`413`); the uploader raises `UploadError`. Uploaded files are kept in memory until `UploadComplete`, each upload running at the same time needs its size: on a device with little memory choose a small value. Requests other than uploads stay limited to 16 MiB. |
 | `TSBNB_WEB_RESOURCE_KEEP` | Seconds a served picture or file that no control shows any more is kept after it was last made or loaded (default 300). Then it is freed, so a page that shows new pictures again and again does not grow. |
-| `TSBNB_WEB_MAX_CONNECTIONS` | Optional: the most connections open at the same time. Above it, new connections get `503 Service Unavailable`. Default: no limit. |
-| `TSBNB_WEB_MAX_SESSIONS` | Optional: the most sessions at the same time. Above it, a browser that would start a new session gets `503`. Default: no limit. |
+| `TSBNB_WEB_MAX_CONNECTIONS` | The most connections open at the same time. Above it, new connections get `503 Service Unavailable`. Default 512, not counting pages that only wait for changes; a value you set counts every connection. `0`: no limit. |
+| `TSBNB_WEB_MAX_WAITING` | The most open pages that wait for changes (each holds one connection). Default 4096, fewer if the system allows the process fewer open files. `0`: no limit. |
+| `TSBNB_WEB_MAX_SESSIONS` | The most sessions at the same time. Above it, a browser that would start a new session gets `503`. Default 4096; `0`: no limit. |
 
 ```text
 ./shopfront --port=8000 --secureport=8443 --certificate=/etc/shopfront/site.pem
@@ -90,7 +92,8 @@ The server protects itself and the sessions as follows; none of this needs confi
 * Limits a single client or a flood cannot exhaust: at most 512 open connections, 64 of them
   from one address (not counted for the computer itself, where a reverse proxy sends all users'
   requests from), and 4096 sessions; above, `503`. A connection over a limit gets no thread of
-  its own. See `TSBNB_WEB_MAX_CONNECTIONS`, `TSBNB_WEB_MAX_PER_IP` and `TSBNB_WEB_MAX_SESSIONS`
+  its own. Open pages that only wait for changes are counted separately (4096, of them 1024 from
+  one address), so they never keep out the actions of other users. See `TSBNB_WEB_MAX_CONNECTIONS`, `TSBNB_WEB_MAX_PER_IP` and `TSBNB_WEB_MAX_SESSIONS`
   in [targets.md](../targets.md) to change them.
 * Every response carries `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
   `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy: same-origin`,
@@ -227,6 +230,77 @@ For login forms and PIN entry there is `LoginThrottle`, for a log that shows lat
 
 ---
 
+## Max performance mode
+
+By default (*compatibility mode*) the code of all sessions runs one action after the other, on one
+core: simple and safe, but a long action makes all other users wait. In the *max performance mode*
+actions of different sessions run at the same time on several cores. Actions of the same session
+still run one after the other, in the order they were triggered.
+
+Switch it on in the IDE (*App properties → Mode*) or in the project file:
+
+```
+WebMode = MaxPerformance
+```
+
+It applies from the next build. Without this line nothing changes for a program.
+
+**The place decides who owns data.** Nothing is marked in the source code:
+
+| Data | Compatibility mode | Max performance mode |
+|---|---|---|
+| properties of `App`, its `Shared` properties and `Static` variables | all sessions | all sessions; actions that use changeable data of `App` run one after the other |
+| properties of modules, `Shared` properties, `Static` variables elsewhere | all sessions | every session has its own |
+| `Session`, pages, controls | the session | the session |
+| a database connection in `App`, used by sessions | works | compile error |
+
+* **`App`.** The first method of an action that uses changeable data of `App` waits until no other
+  action uses it, and keeps it until the action ends. While it sleeps or waits for the network,
+  other actions get their turn with `App`; its data can have changed afterwards. Numbers and texts that only `App.Open` or the
+  constructor sets can be read at any time without waiting. So keep actions that use `App` short. A
+  `Thread` keeps `App` only until the method that uses it returns. The compiler lists this data
+  of `App`.
+* **Session data.** A session starts with a copy of the values as they are after `App.Open`.
+  Numbers, texts, arrays and dictionaries are copied. An object declared with `As New` is made anew
+  for each session; another object set in `App.Open` is `Nil` in the sessions: create it in
+  `Session.Open`. Pictures of the project are an object of each session, too. The compiler lists the variables that become session data.
+* **Databases.** Open the connection in the action, read or save, close it:
+
+  ```
+  Dim db As New PostgreSQLDatabase
+  db.Host = App.DBHost
+  db.DatabaseName = App.DBName
+  db.UserName = App.DBUser
+  db.Password = App.DBPassword
+  If Not db.Connect Then
+    MsgBox("The database cannot be reached.")
+    Return
+  End If
+  Try
+    db.SQLExecute("UPDATE …")
+  Finally
+    db.Close
+  End Try
+  ```
+
+  Connections are then open only while they are needed, so far fewer than there are users. If the
+  server still refuses connections, raise `max_connections` in PostgreSQL. `App` may keep a
+  connection for its own methods, for example to receive notifications for all sessions. The
+  compiler warns about connections kept in `Session`, pages and controls.
+  For several users at the same time use PostgreSQL (tsbPostgres) or MySQL/MariaDB (tsbmysql):
+  SQLite allows only one writer at a time, and saving can fail with "database is locked".
+* **Messages to all sessions.** Code of `App` (a `Timer`, a notification) writes to a page through a
+  [WebSessionContext](#websessioncontext). Ask `Available` first: the session can end at any time.
+* **References.** Do not keep an object or array of `App` in a session: later actions would change
+  it at the same time as others, which can give wrong values or a crash. The compiler warns when
+  it sees such an assignment, but not when the object comes from a function of `App`: return
+  copies there. In the same way, do not store objects of a session in `App`.
+
+`TSBNB_WEB_WORKERS` sets how many actions can run at the same time (default: four per core, at
+least 16, at most 256). With `1`, and in the debugger, actions run one after the other, but every
+session keeps its own data. Every open page holds a connection: for many users raise
+`TSBNB_WEB_MAX_CONNECTIONS`.
+
 ## WebApplication
 
 The application class of a web project inherits from `WebApplication`. There is one
@@ -299,7 +373,7 @@ refers to the session of the user who caused the event.
 | CurrentPage | `Computed CurrentPage As WebPage` (read-only) | The page shown in this session (also for another session than the current one, e.g. one from `App.SessionAtIndex`). |
 | Identifier | `Computed Identifier As String` (read-only) | Unique random ID of the session (32 hex digits), for logs and for finding a session again. It is not the session cookie and does not give access to the session. |
 | Timeout | `Computed Timeout As Integer` | Seconds of inactivity before `TimedOut` (0 = never). |
-| HashTag | `Property HashTag As String` | The `#…` part of the URL. |
+| HashTag | `Property HashTag As String` | The `#…` part of the URL. The browser sends it after the first page has been built: it is still empty in the first page's `Open` and `Shown`; choose the content in `HashTagChanged`. |
 | Title | `Computed Title As String` | Browser window title. |
 | Appearance | `Computed Appearance As AppearanceModes` | Light or dark look of this browser only (`System`: as the browser is set). Without a value of its own the session follows `App.Appearance`; reading gives the mode in effect. While it is set, `App.IsDarkMode` in this session's code answers for it. |
 | Theme | `Computed Theme As Integer` | `WebApplication.ThemeStandard` or `ThemeGlass` for this browser only; without a value of its own the session follows `App.Theme`. |
@@ -316,6 +390,7 @@ refers to the session of the user who caused the event.
 | GMTOffset | `Function GMTOffset() As Double` | The browser's time zone offset in hours. |
 | ClientTime | `Computed ClientTime As DateTime` (read-only) | The browser's clock now, in the browser's time zone; `Nil` until the page has reported it (it has not in `Session.Open`). |
 | ClientTimeZone | `Computed ClientTimeZone As String` (read-only) | The browser's time zone as an IANA name (`Europe/Berlin`); "" if the browser does not say. |
+| ScaleFactor | `Computed ScaleFactor As Double` (read-only) | Pixels of the screen per pixel of the page (2 on many phones and laptops; changes with the zoom), for sharp pictures. 1 until the browser has sent its first event. |
 | MsgBox | `Sub MsgBox(msg As String)` | Shows a message in the browser. |
 | ExecuteJavaScript | `Sub ExecuteJavaScript(code As String)` | Runs JavaScript in the browser. |
 | ShowURL | `Sub ShowURL(url As String, newWindow As Boolean = False)` | Navigates the browser (or opens a new tab). |
@@ -423,8 +498,9 @@ Every page, dialog, container and control derives from `WebControl`.
 | Member | Description |
 |--------|-------------|
 | `Name As String` (read-only) | Name from the layout. |
-| `ControlID As String` (read-only) | ID of the control in the browser, unique across all sessions. Can be passed to your own JavaScript and back (e.g. to find a page again in `HandleURL`). |
+| `ControlID As String` (read-only) | ID of the control in the browser, unique across all sessions. Can be passed to your own JavaScript and back (e.g. to find a page again in `HandleURL`). In JavaScript, `XJ.el(id)` gives the element of the control: `ExecuteJavaScript("XJ.el(" + Field.ControlID + ").select()")`; do not rely on class names or the structure inside. |
 | `Left`, `Top`, `Width`, `Height As Integer` | Position and size. |
+| `ActualWidth`, `ActualHeight As Integer` (read-only) | The size on the screen, if the control handles `Resized`; otherwise `Width` and `Height`. An anchored control grows with the browser window, `Width` and `Height` keep the values set. |
 | `Visible`, `Enabled As Boolean` | State. |
 | `HelpTag As String` | Tooltip. |
 | `Style As WebStyle` | Appearance (see WebStyle). |
@@ -442,9 +518,12 @@ Every page, dialog, container and control derives from `WebControl`.
 |-------|-------------|
 | `Open()`, `Close()` | Created / destroyed. |
 | `Shown()`, `Hidden()` | The page or dialog the control is on is shown / leaves the browser (another page is shown, the dialog is closed). `Hidden` reaches the controls first, then the page or dialog; a dialog's `Dismissed` follows. |
-| `MouseDown(X, Y, Details As MouseEvent)`, `MouseUp`, `MouseMove`, `DoubleClick` | Mouse; `Details` has the button, click count and modifier keys. |
+| `MouseDown(X, Y, Details As MouseEvent)`, `MouseUp`, `MouseMove`, `DoubleClick` | Mouse; `Details` has the button, click count and modifier keys. On a `WebImageView` set `ProtectImage = True` for dragging with the mouse: otherwise the browser drags the picture itself, and `MouseMove` and `MouseUp` do not arrive. |
 | `MouseEnter()`, `MouseExit()` | Hover. |
 | `KeyPressed(Details As KeyEvent)` | A key; `KeyEvent` has `KeyCode`, `Character`, `ShiftKey`, `AltKey`, `ControlKey`, `MetaKey` and constants such as `KeyEnter`, `KeyEscape`, `KeyArrowUp`. |
+| `Resized()` | The size on the screen is known (`ActualWidth`, `ActualHeight`): first when the control appears, then shortly after every change, e.g. of the browser window. Only sent if handled. |
+| `MouseWheel(X, Y, DeltaX, DeltaY As Integer, Details As MouseEvent)` | The mouse wheel or a touch pad over the control; deltas in pixels, down and right are positive, quick turns are added up (at most ten events a second). A control that handles it takes the wheel: the page does not scroll there. |
+| `JavaScriptMessage(Text As String)` | A text from your own JavaScript in the page: `XJ.message(id, text)`, with the `ControlID` of the control. Check it like every input from a browser. |
 | `ContextualMenuAction(Item As WebMenuItem)` | An item of `ContextualMenu` was chosen. |
 | `DropObject(Obj As WebDragItem, Action As Integer, X As Integer, Y As Integer)` | Something was dropped (`Obj.Sender` is the source control, `Obj.Tag` its tag). |
 
@@ -490,6 +569,7 @@ A `WebDialog` is a page-like layout shown on top of the current page.
 | `Show()` | Shows the dialog over the current page. Code continues immediately; react to the result in `Dismissed` or in the dialog's control events. |
 | `Hide()` | Hides it (raises `Dismissed`). |
 | `Close()` | Removes it. |
+| `Width`, `Height` | The size of the dialog, also while it is open. It always stays in the middle of the page (`Left` and `Top` have no effect). |
 | `Dismissed()` (event) | The dialog was hidden. |
 
 ```basic
@@ -568,7 +648,7 @@ End If
 | `WebLink` | A `WebLabel` with `URL As String` and `Target As Integer` (open in the same or a new window). |
 | `WebButton` | `Caption As String`, `AutoDisable` (a click disables the button until the code sets `Enabled = True`); event `Action()`. |
 | `WebSeparator`, `WebRectangle` | Visual elements (use a style for colors and borders). |
-| `WebImageView` | `Picture As Picture` or `URL As String`; `AlignHorizontal`/`AlignVertical` (0 default: centred, 1 left/top, 2 centre, 3 right/bottom), `ProtectImage` (no dragging out, no context menu on the picture). |
+| `WebImageView` | `Picture As Picture` or `URL As String`; `AlignHorizontal`/`AlignVertical` (0 default: centred, 1 left/top, 2 centre, 3 right/bottom), `ProtectImage` (no dragging out, no context menu on the picture; needed for your own dragging with `MouseDown`/`MouseMove`). |
 | `WebProgressWheel` | Activity indicator (`Type`). |
 | `WebProgressBar` | `Value`, `Maximum`, `Indeterminate`. |
 
@@ -576,7 +656,7 @@ End If
 
 | Control | Members |
 |---------|---------|
-| `WebTextField` | `Text`, `Hint`/`CueText` (placeholder), `ReadOnly`, `Password` (hide the input), `Type` (0 normal, 1 password: hidden like `Password`), `TextAlign`, `LimitText` (most characters; 0 no limit), `AutoCapitalize`, `AutoComplete`, `AutoCorrect` (the browser's help while typing), `HasFocusRing`; events `TextChanged()`, `GotFocus()`, `LostFocus()`. |
+| `WebTextField` | `Text`, `Hint`/`CueText` (placeholder), `ReadOnly`, `Password` (hide the input), `Type` (0 normal, 1 password: hidden like `Password`), `TextAlign`, `LimitText` (most characters; 0 no limit), `AutoCapitalize`, `AutoComplete`, `AutoCorrect` (the browser's help while typing), `HasFocusRing`; `LiveUpdate` (milliseconds: `TextChanged` also comes while the user types, this long after the last key, e.g. 300 for a search; 0, the default: off); events `TextChanged()` (when the user leaves the field or presses Enter; while typing only with `LiveUpdate`), `GotFocus()`, `LostFocus()`. |
 | `WebSearchField` | A text field styled as search field. |
 | `WebTextArea` | Multi-line text field; adds `AppendText(s)`. |
 
@@ -801,4 +881,5 @@ End Sub
 | Member | Description |
 |--------|-------------|
 | `Constructor(s As WebSession)` | Enters the session. |
+| `Available As Boolean` | The session is still open. It can end between `App.SessionAtIndex` and here. |
 | `Destructor` | Leaves it again (when the object is released). |

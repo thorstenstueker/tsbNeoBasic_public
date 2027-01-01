@@ -260,8 +260,10 @@ Further options of the web server (all programs, HTTP and HTTPS):
 | `--bind=<address>` or `TSBNB_WEB_BIND` | Listen only on this address (default: all addresses, `0.0.0.0`). |
 | `TSBNB_WEB_READ_TIMEOUT` | Seconds a client has to send a complete request (default 30). Slower connections are closed. |
 | `TSBNB_WEB_RESOURCE_KEEP` | Seconds a picture or file that no control shows any more is kept (default 300). |
-| `TSBNB_WEB_MAX_CONNECTIONS` | At most this many open connections; more get `503`. Default 512; `0`: no limit. |
-| `TSBNB_WEB_MAX_PER_IP` | At most this many open connections from one address; more get `503`. Default 64; `0`: no limit. Connections from the computer itself (a reverse proxy) are not counted. |
+| `TSBNB_WEB_WORKERS` | Max performance mode: how many actions run at the same time. Default: four per core, 16 to 256; `1`: one after the other. |
+| `TSBNB_WEB_MAX_CONNECTIONS` | At most this many open connections; more get `503`. Default 512, not counting waiting pages; a value you set counts every connection. `0`: no limit. |
+| `TSBNB_WEB_MAX_WAITING`, `TSBNB_WEB_MAX_WAITING_PER_IP` | At most this many open pages that wait for changes, all and from one address. Default 4096 and 1024; `0`: no limit. |
+| `TSBNB_WEB_MAX_PER_IP` | At most this many open connections from one address; more get `503`. Default 64, not counting waiting pages; a value you set counts every connection. `0`: no limit. Connections from the computer itself (a reverse proxy) are not counted. |
 | `TSBNB_WEB_MAX_SESSIONS` | At most this many sessions; new browsers get `503`. Default 4096; `0`: no limit. |
 | `TSBNB_WEB_CSP` | The strict script part of the Content-Security-Policy: `report` (default: violations are printed, nothing is blocked), `enforce`, `off`. See [web.md](framework/web.md#request-limits-and-security). |
 

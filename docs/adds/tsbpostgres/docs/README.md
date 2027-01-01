@@ -1,6 +1,6 @@
 # tsbPostgres – Dokumentation
 
-Version 1.1.1. Stand: 2026-12-11, geprüft mit tsbNeoBasic 27.0.0 (Entwicklungsstand) gegen
+Version 27.0.0 (seit 2026-12-30, vorher 1.1.1). Stand: 2026-12-11, geprüft mit tsbNeoBasic 27.0.0 (Entwicklungsstand) gegen
 PostgreSQL 18.3. Braucht tsbNeoBasic 27.0.0 oder neuer (TLS, `For Each`).
 
 tsbPostgres ist ein PostgreSQL-Connector für tsbNeoBasic. Er besteht aus zehn Quelltext-Dateien,

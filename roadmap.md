@@ -891,7 +891,85 @@ Open: the text of the EULA itself (LICENSE.md, tsbSoftware); a licence line in t
    path (and once with an AI), and note where they get stuck. That list becomes the next
    doc and diagnostic tasks.
 
+## 10. Web: max performance mode (implemented 2027-01-01, for 27.2.0)
+
+Actions of different sessions run at the same time on several cores. Switched on per project
+(`WebMode = MaxPerformance`, IDE: App properties → Mode); without it every program behaves as before
+(compatibility mode). Rules and examples: [docs/framework/web.md](docs/framework/web.md), "Max
+performance mode"; the assistant knows them (`ai/assistant-context.md`).
+
+**Rules:** `App` belongs to everyone, actions that use its changeable data run one after the other;
+everything else (modules, `Shared`, `Static`, pages, pictures of the project) belongs to the session,
+the place decides; database connections live within one action, a connection of `App` used by
+sessions is a compile error; `App` may keep one for messages to all sessions.
+
+**How it works:** one process, a pool of worker threads, one queue per session (`runtime/…/web/pool.rs`);
+session data blocks copied after `App.Open` (`sessdata.rs`); lock of `App` set by the compiler
+(`crates/tsbnb_sema/src/maxperf.rs`, `par.rs`). In the debugger and with `TSBNB_WEB_WORKERS=1`
+actions run one after the other, the data still belongs to the session.
+
+**Measured** (Ryzen 7 5825U, 16 threads; load generator and database on the same computer; connection opened and closed
+per action; 45 % open a record, 35 % list of 50 rows, 20 % save; one action per user every 10 s; all users logged in):
+
+| Mode, database | Users | Median / 95 % |
+|---|---|---|
+| Max performance, PostgreSQL 18 without TLS | 2000 | 8.2 / 9.6 ms |
+| | 3000 | 8.5 / 10.8 ms |
+| | 4000 | 9.7 / 14.3 ms |
+| Max performance, PostgreSQL 18 with TLS | 3000 | 14 / 17 ms (96 / 114 ms before A-256) |
+| Max performance, tsbDBsqlite (WAL, in memory) | 3000 | 3.2 / 24 ms |
+| | 4000 | 1.6 s / 4.3 s (overloaded: one writer at a time) |
+| Compatibility, PostgreSQL 18 without TLS | 500 | 9.0 / 20 ms |
+| | 1000 | 18 / 81 ms |
+| | 2000 | 4.1 s / 4.2 s (overloaded: about 115 actions/s) |
+| Compatibility, tsbDBsqlite (WAL, in memory) | 2000 | 10.5 / 586 ms |
+
+Highest rates with 24 clients without pauses, PostgreSQL / tsbDBsqlite: open a record 1168/s / 4882/s, list 1112/s / 2137/s
+(779/s before the fix A-250), save 423/s / 115/s (all clients change the same few records, so this is the worst case).
+
+**PostgreSQL with a connection per action:** connection and login are included in the times above; an action takes 7.5 to 9 ms
+(12 ms with TLS), most of it waiting. In the compatibility mode this wait holds up everyone (about 115 actions/s in all), in the max performance
+mode only the one session. A program over a network has the network's delay on top, several times per connection.
+
+**Still to do:** waiting pages without a thread of their own; tell about objects of `App` that reach a session through a
+function (C-43); runs on Windows, macOS and ARM.
+
 ## Open
+
+- **Findings from the Add `tsbagenda` (agenda for desktop and web), found 2027-01-01 with 27.1.2. All done 2027-01-01 for
+  27.2.0.** The workarounds in `tsbNeoAdds/Agenda_Desktop/Source` can go once the Add requires 27.2.0.
+
+  | No. | Was | Now |
+  |---|---|---|
+  | FA-1 (A-251) | size, place and style of an open `WebDialog` acted on the gray background | act on the dialog; it stays in the middle |
+  | FA-2 (A-252) | a `ContainerControl` placed in another size than designed left its locked controls unchanged | they follow before `Open` of the window, also with `EmbedWithin` |
+  | FA-3 (A-253) | setting the value a control already has drew again, in `Paint` without end | an unchanged value does nothing |
+  | FA-6, FA-7, FA-9 | `XJ.el(id)`, the arrival of `HashTag` and `ProtectImage` for dragging were not documented | described in `docs/framework/web.md` |
+  | FA-8, FA-11 (A-255) | false warnings: JavaScript as a key, an Add in conflict with itself | gone |
+  | FA-4 | `TextChanged` of web text fields only on leaving the field | `LiveUpdate` (ms after the last key; default off) |
+  | FA-5 | size on the screen, wheel, pixel ratio unknown on the web; no way from JavaScript to a control | `Resized` with `ActualWidth`/`ActualHeight`, `MouseWheel`, `Session.ScaleFactor`, `XJ.message` → `JavaScriptMessage` |
+  | FA-10 (A-254) | two small `Write` calls cost about 40 ms | `TCP_NODELAY` for client and server sockets |
+
+- **tsbDBsqlite: several connections that write block each other with a rollback journal (found 2027-01-01 in a load
+  test; closed by decision of the user 2027-01-01: stays as it is).** *Decision:* for several users at the same time use
+  **tsbpostgres** or **tsbmysql**; the locking of tsbDBsqlite is not changed, no new release. *What:* writers wait until the busy timeout ends (5 s per statement, 15 s per action) and
+  then fail with "database is locked". *When:* proven with 8 sessions in one program and equally with 8 separate programs on
+  one file (15 failed actions each, 17 finished in 35 s); in WAL mode all 64 writes of 8 sessions succeeded. With 4000 simulated
+  users the error also came 15 times in WAL mode (writers waited longer than 5 s). *Why (from the
+  code):* `SqlPager.BeginWrite` takes the read lock and keeps it while it waits for RESERVED, so the writer that holds RESERVED
+  never gets EXCLUSIVE for its commit. Also (only seen in the code, not tested): a plain `BEGIN` (`SqlDatabase.BeginDeferred`)
+  takes the read lock at once, the original only at the first access. *Who:* programs with several writing connections to one
+  SQLite file without WAL. *Risk (proposed):* L 2 × I 3 = 6, medium, accepted. *If it is ever taken up again:* give the read lock
+  back before each pause in `BeginWrite` if the caller has no open transaction that read; that alone does not cover the `BEGIN`
+  case. For a few writers on one file: `PRAGMA journal_mode=WAL`. Same entry: `tsbDBsqlite/ROADMAP.md` in the Adds repository.
+
+- **`SSLSocket` and many logins – done 2027-01-01 for 27.2.0.** TLS connections send at once instead of after up to 10 ms
+  (A-256); a new session no longer looks through the controls of all others (A-257: 4000 logins in 20 s take 1.1 ms each, none
+  refused; before up to 1.7 s, about 750 refused).
+
+- **Web server under load – fixed 2027-01-01 for 27.2.0.** Waiting pages no longer take the connections the
+  actions need (A-249: counted separately, 4096, 1024 from one address; 700 waiting pages tested with the default limits); a list
+  is put together once per answer instead of once per `AddRow` or `Cell` (A-250); `docs/framework/web.md` gives the real limits.
 
 - **Desktop tests under Wine (B-22) – cleared up 2026-12-30, for 27.1.2.** Most deviations were real errors, not Wine. *On
   Windows:* `Activate`, `Deactivate`, `Minimize`, `Maximize`, `Restore`, `Resized` did not come when the program caused them

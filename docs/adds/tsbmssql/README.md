@@ -14,7 +14,7 @@ Microsoft-SQL-Server-Treiber für tsbNeoBasic (ab 27.0.0, das keinen eigenen meh
 | `tools/package.sh` | baut die Release-Pakete (zip, tar.gz, SHA256SUMS) in `dist/` |
 | `ROADMAP.md` | Stand, Entscheidungen, Grenzen und Funde mit Risikobewertung |
 
-Version 1.0.0 (2026-12-12). Pakete: `tools/package.sh 1.0.0` → `dist/`.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0; 2026-12-12). Pakete: `tools/package.sh 1.0.0` → `dist/`.
 
 Voraussetzung: tsbNeoBasic 27.0.0, SQL Server 2012 oder neuer (geprüft: 2022 und 2025). **Verschlüsselt nur mit TDS 8.0**
 (SQL Server 2025, SQL Server 2022 unter Windows, Azure SQL); ältere Server nur unverschlüsselt,

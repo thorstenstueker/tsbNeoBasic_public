@@ -1,6 +1,6 @@
 # tsbgauges_web – Zeigerinstrumente für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Web
+Version 27.0.1 (seit 2026-12-31, vorher 27.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Web
 
 Moderne Zeigerinstrumente: rund (270°, Winkel einstellbar), halbrund (180°), vertikal und
 horizontal; Stil modern oder klassisch, hell oder dunkel; Zonen, Sollwert, Schleppzeiger,
@@ -8,8 +8,8 @@ Mitte-Null, Einstellen mit Maus oder Finger, PNG-Export. Reiner tsbNeoBasic-Quel
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner
-`tsbgauges_web/`. tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners
+Den Ordner `tsbgauges_web/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
+tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners
 automatisch.
 
 | Datei | Projektart |

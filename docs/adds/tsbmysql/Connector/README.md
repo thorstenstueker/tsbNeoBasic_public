@@ -1,6 +1,6 @@
 # MySQLCommunityServer – MySQL und MariaDB in tsbNeoBasic-Programmen
 
-Version 1.0.1 (2026-12-12). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; 2026-12-12). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
 MySQL 8.0 oder neuer bzw. MariaDB 10.6 oder neuer (geprüft: MariaDB 12.3.4 und MySQL 8.4.13,
 siehe `../ROADMAP.md`).
 

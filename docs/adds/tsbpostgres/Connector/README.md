@@ -2,7 +2,7 @@
 
 Kurzanleitung. Die ausführliche Dokumentation steht in [`../docs/`](../docs/README.md).
 
-Version 1.1.1. Voraussetzung: tsbNeoBasic 27.0.0 oder neuer, PostgreSQL 15 oder neuer, Datenbank
+Version 27.0.0 (seit 2026-12-30, vorher 1.1.1). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer, PostgreSQL 15 oder neuer, Datenbank
 in der Kodierung `UTF8`.
 
 Der Connector ist reiner tsbNeoBasic-Quelltext. Er spricht das PostgreSQL-Protokoll 3.0 direkt über

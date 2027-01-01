@@ -569,7 +569,9 @@ How the linker is chosen when `TSBNB_LINKER` is not set is described in
 | `TSBNB_WEB_BIND` | Address a web program listens on if `--bind` is not given (default all, `0.0.0.0`). |
 | `TSBNB_WEB_READ_TIMEOUT` | Seconds a client has to send a complete request to a web program (default 30). |
 | `TSBNB_WEB_RESOURCE_KEEP` | Seconds a web program keeps a picture or file that no control shows any more (default 300). |
+| `TSBNB_WEB_WORKERS` | Web programs in the max performance mode: how many actions run at the same time (default: four per core, 16 to 256) |
 | `TSBNB_WEB_MAX_CONNECTIONS`, `TSBNB_WEB_MAX_PER_IP`, `TSBNB_WEB_MAX_SESSIONS` | Limits of open connections, connections from one address and sessions of a web program (default 512, 64, 4096; `0`: none; above: `503`). |
+| `TSBNB_WEB_MAX_WAITING`, `TSBNB_WEB_MAX_WAITING_PER_IP` | Limits of open pages that wait for changes, all and from one address (default 4096, 1024; `0`: none). |
 | `TSBNB_WEB_CSP` | Strict script part of a web program's Content-Security-Policy: `report` (default), `enforce`, `off`. |
 
 ## Exit codes

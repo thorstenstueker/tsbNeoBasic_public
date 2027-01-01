@@ -9,7 +9,7 @@ und dunklem Aussehen und Export als PNG.
 Die Dateien werden beim Bauen fest in das Programm übersetzt, neben dem Programm liegt keine
 weitere Datei.
 
-Version 1.0.0 (2026-12-12), geprüft mit tsbNeoBasic 27.0.0 unter Linux x64 (GTK 3).
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0; 2026-12-12), geprüft mit tsbNeoBasic 27.0.0 unter Linux x64 (GTK 3).
 
 ![Dashboard](img/screenshot-02-dashboard.png)
 

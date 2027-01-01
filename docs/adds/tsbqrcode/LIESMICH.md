@@ -1,6 +1,6 @@
 # tsbqrcode – QR-Code, Data Matrix, Strichcodes, UDI für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web
 
 Klassen `TsbQRCode` (ISO/IEC 18004), `TsbDataMatrix` (ECC 200), `TsbBarcode` (Code 128, GS1-128,
 EAN-13/8, UPC-A, Code 39, ITF, ITF-14), `TsbGS1`, `TsbUdiLabel`. Ausgabe als Bild, SVG oder Text.
@@ -8,7 +8,7 @@ Reiner tsbNeoBasic-Quelltext.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbqrcode/`.
+Den Ordner `tsbqrcode/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 Wer nur einen Teil braucht, kann Dateien aus `QrCode/` löschen. Dabei die Abhängigkeiten im Modul

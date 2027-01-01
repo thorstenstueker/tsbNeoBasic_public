@@ -108,7 +108,8 @@ Complete in itself: a PIC programmer only needs this part.
 
 - [NeoBasic Adds](adds/README.md) – features as source code to copy into a project: databases (SQLite,
   PostgreSQL, MySQL/MariaDB, SQL Server), AES and ZIP, QR codes and barcodes, second factor, charts,
-  gauges and plots, MQTT, electronic invoices, sound, Banana Pi (documentation in German)
+  gauges and plots, rich text, CSV, command line programs, database migrations, MQTT, electronic
+  invoices, SEPA payments, sound, Banana Pi (documentation in German)
 
 ## Tools
 

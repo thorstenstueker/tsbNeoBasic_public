@@ -1,6 +1,6 @@
 # tsbbananapi – GPIO und Pin-Multiplexer des Banana Pi R40 für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 (freigegeben 2026-12-14; der Test auf dem Board steht noch aus, `ROADMAP.md` T1–T3) · Voraussetzung:
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; freigegeben 2026-12-14; der Test auf dem Board steht noch aus, `ROADMAP.md` T1–T3) · Voraussetzung:
 tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web, Bibliothek · Ziel:
 `linux-armhf` auf dem Banana Pi M2 Ultra / M2 Berry (Allwinner R40), Programm läuft als root (oder
 mit `CAP_SYS_RAWIO`)
@@ -12,9 +12,10 @@ Keine DLL, keine Bibliothek neben dem Programm; nur die `libc` des Systems.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbbananapi/`.
+Den Ordner `tsbbananapi/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch. Den Ordner
-unverändert lassen. Neue Version: Ordner löschen, neue Zip entpacken, neu bauen.
+unverändert lassen. Neue Version: Ordner löschen,
+neuen Ordner aus `addInstall/` kopieren, neu bauen.
 
 Liegt im Projekt schon eine Kopie des Ordners `BananaPiR40GPIO/` (aus BanaapSPI), diese vorher
 löschen, sonst sind `R40Pins` und `R40Gpio` doppelt vorhanden.

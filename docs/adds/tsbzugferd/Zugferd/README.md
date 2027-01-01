@@ -1,6 +1,6 @@
 # tsbZugferd – Dateien für das Projekt
 
-Version 1.0.0. Diesen Ordner in den Projektordner kopieren, neben die `.tsbnbproj`. Alle `.tsbnb`-Dateien
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0). Diesen Ordner in den Projektordner kopieren, neben die `.tsbnbproj`. Alle `.tsbnb`-Dateien
 gehören zusammen. Konsole, Desktop und Web.
 
 ```basic

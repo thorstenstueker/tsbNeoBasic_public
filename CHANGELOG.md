@@ -2,6 +2,50 @@
 
 What changed in each version of tsbNeoBasic (the release notes; the packages are not public).
 
+## tsbNeoBasic 27.2.0 (LTS) (2027-01-01)
+
+Web programs for many users at the same time, faster TLS connections, and corrections.
+
+### New
+
+- **Max performance mode for web programs** (IDE: App properties → Mode; project setting `WebMode = MaxPerformance`). Actions of different sessions run at the same time on several cores. The default stays the compatibility mode: programs without the setting behave as before. In the new mode `App` belongs to all sessions, everything else (modules, `Shared`, `Static`, pages) to the session, and database connections are opened, used and closed within one action. Please read "Max performance mode" in `docs/framework/web.md` before you switch it on.
+  Measured on one computer (Ryzen 7 5825U, PostgreSQL 18, one action per user every 10 s): 4000 users, median 9.7 ms; in the compatibility mode the limit was between 1000 and 2000 users.
+- **Search while typing**: `LiveUpdate` of `WebTextField` and `WebTextArea` raises `TextChanged` while the user types, the given number of milliseconds after the last key. Default: off.
+- **Web controls**: `Resized` with `ActualWidth` and `ActualHeight` (the size on the screen), `MouseWheel`, `JavaScriptMessage` (a text from your own JavaScript through `XJ.message`), and `Session.ScaleFactor`.
+- **Web server limits** `TSBNB_WEB_MAX_WAITING` and `TSBNB_WEB_MAX_WAITING_PER_IP` for open pages.
+
+### Fixed
+
+- Web server: with about 512 open pages no action of any user got through (A-249). Many logins at once were slow or refused (A-257).
+- Web: lists were sent completely for every `AddRow` and every cell (A-250). Size and style of an open `WebDialog` acted on the background (A-251).
+- `SSLSocket`: every `Write` waited up to 10 ms (A-256). Two small `Write` calls in a row cost about 40 ms on all TCP sockets (A-254).
+- Desktop: controls locked to the edges of a `ContainerControl` that is placed in another size than designed (A-252). Setting a position or size to the value it already has no longer draws again (A-253).
+- False warnings about keys in JavaScript texts and about Adds in conflict with themselves (A-255).
+
+### Please check when you update
+
+- Build your programs again to get the corrections.
+- Containers placed in another size than designed: locked controls now follow. If your program corrected this itself by adding the difference, remove that code; setting fixed values does no harm.
+- SQLite allows one writer at a time. For several users at the same time use PostgreSQL (tsbPostgres) or MySQL/MariaDB (tsbmysql).
+
+### Tested
+
+- All automatic tests passed on Linux x64, among them the language tests with both code generators, 32 desktop cases (GTK) and 32 runs in Chrome in each of the two web modes.
+- **Not tested:** real Windows and Mac computers, phones and microcontroller boards. For these systems the packages were only built.
+
+Known limit of the max performance mode: the compiler does not notice objects of `App` that reach a session through the result of a function (C-43); return copies there.
+
+### NeoBasic Adds
+
+The current collection (2027.01.01.1, 28 Adds with source code and documentation in German and English) is attached as `addInstall.zip`. The Adds have their own versions. New in it:
+
+- **Agenda for medical practices and clinics** (`tsbagenda`, `tsbagenda_desktop`, `tsbagenda_web`): appointments, waiting room, patients, beds, shifts, tasks and online booking. It needs a database Add; for several users at the same time use tsbpostgres or tsbmysql.
+- **tsbmysql 27.0.1**: a command took about 41 ms, now 0.1 ms on the same computer. Replace the folder of the Add and build your program again.
+
+This collection was tested with tsbNeoBasic 27.1.2, not again with 27.2.0.
+
+Risk ratings: `docs/validation/en/02-anomalies.md`, A-249 to A-257.
+
 ## tsbNeoBasic 27.1.2 (LTS) (2026-12-31)
 
 **Maintenance release of the LTS version 27.1.** Corrections in the compiler, the runtime and the framework, and new functions, mostly in the IDE and for microcontrollers.
@@ -42,7 +86,7 @@ What changed in each version of tsbNeoBasic (the release notes; the packages are
 - Android emulator (Android 15, x86_64): language tests and the mobile framework.
 - **Not tested:** real Windows and Mac computers, phones and microcontroller boards. The PIC corrections were checked in the simulator.
 
-The NeoBasic Adds are not part of this release.
+The NeoBasic Adds have their own versions; the current collection (2027.01.01.1) is attached as `addInstall.zip`.
 
 Risk ratings: `docs/validation/en/02-anomalies.md`, A-232 to A-248.
 

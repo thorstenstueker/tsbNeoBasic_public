@@ -54,5 +54,8 @@ falschem Hostnamen (abgelehnt), falsches Passwort über TLS.
 | Linux x64 | 2025 ohne TLS (Teil A + B) | 143 bestanden |
 | Windows x64 unter Wine | 2022 + 2025 mit TLS | 158 bestanden |
 
+Am 2026-12-30 mit tsbNeoBasic 27.1.1 wiederholt: Linux x64 und Windows x64 unter Wine, 2022 und 2025 mit TLS, je 158
+bestanden.
+
 Geschwindigkeit (Linux x64, Release-Build, Server auf demselben Rechner): 200 000 Zeilen in ca.
 0,4 s, 1000 Abfragen mit Parameter in ca. 0,13 s.

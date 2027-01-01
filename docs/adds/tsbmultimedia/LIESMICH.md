@@ -1,6 +1,6 @@
 # tsbmultimedia – Ton für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.0 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web (Ton auf dem Server) · Linux, Windows x64, macOS
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web (Ton auf dem Server) · Linux, Windows x64, macOS
 
 Abspielen, Aufnehmen, Durchleiten, Geräteauswahl, Pegel, Töne und WAV-Dateien, auf allen drei
 Systemen mit denselben Klassen. **Stand der Prüfung:** Linux vollständig, Windows unter Wine, macOS
@@ -8,7 +8,7 @@ nur gebaut (siehe `ROADMAP.md`).
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbmultimedia/`.
+Den Ordner `tsbmultimedia/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 ```basic

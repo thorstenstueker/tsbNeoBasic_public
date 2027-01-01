@@ -18,7 +18,7 @@ Projekt, reiner tsbNeoBasic-Quelltext ohne Bibliothek und ohne Netzverkehr:
 | `tools/package.sh` | baut die Release-Pakete (zip, tar.gz, SHA256SUMS) in `dist/` |
 | `ROADMAP.md` | Stand, Entscheidungen, offene Punkte mit Bewertung |
 
-Version 1.0.1, freigegeben am 2026-12-14 (Paket: `tools/package.sh 1.0.0` → `dist/`).
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1), freigegeben am 2026-12-14 (Paket: `tools/package.sh 1.0.0` → `dist/`).
 
 Voraussetzung: tsbNeoBasic 27.0.0 oder neuer.
 

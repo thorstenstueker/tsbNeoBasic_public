@@ -1,6 +1,6 @@
 # tsbzugferd – E-Rechnungen (ZUGFeRD / Factur-X) für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.0 · geprüft mit tsbNeoBasic 27.1.0 · Projektarten: Konsole, Desktop, Web
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0) · geprüft mit tsbNeoBasic 27.1.0 · Projektarten: Konsole, Desktop, Web
 
 Erzeugt die Rechnungs-XML nach EN 16931, bettet sie in ein PDF/A-3 ein und liest sie wieder aus. Dazu ein
 Zusammenführer für PDF-Dateien mit Stempel. Reiner tsbNeoBasic-Quelltext.

@@ -1,6 +1,6 @@
 # tsbgoogleauth – Zweiter Faktor (TOTP, Google Authenticator) für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.0.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
 Systemuhr über NTP · Projektarten: Konsole, Desktop, Web
 
 Klasse `TsbAuthenticator` mit `TsbOtpState` (benutzte Codes, Sperre, Blockade), `TsbSecretVault`
@@ -9,17 +9,18 @@ mit Google Authenticator und anderen TOTP-Apps. Reiner tsbNeoBasic-Quelltext, oh
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner
-`tsbgoogleauth/`. tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
+Den Ordner `tsbgoogleauth/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
+tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 ## Abhängigkeiten – WICHTIG
 
 - **Braucht tsbqrcode** (Klasse `TsbQRCode`, Datei `QrCode/TsbQRCode.tsbnb`) für den QR-Code des
-  Einrichtungs-Links (`ProvisioningQR`). `tsbqrcode.zip` ebenfalls im Projektordner entpacken.
+  Einrichtungs-Links (`ProvisioningQR`). Den Ordner `tsbqrcode/` ebenfalls in den
+  Projektordner kopieren.
 - In diesem Paket fehlt `Authenticator/TsbQRCode.tsbnb` absichtlich. Das Quell-Repository liefert
   eine Kopie mit, `Authenticator/README.md` und `docs/einbinden.md` führen sie deshalb noch auf. Bei
   den Prelude-Erweiterungen kommt jede Klasse nur aus einem Paket, sonst wäre `TsbQRCode` doppelt im
-  Projekt. Die Kopie ist byte-gleich mit `TsbQRCode.tsbnb` aus tsbqrcode 1.0.1.
+  Projekt. Die Kopie ist byte-gleich mit `TsbQRCode.tsbnb` aus tsbqrcode 27.0.0.
 
 ## Dokumentation
 

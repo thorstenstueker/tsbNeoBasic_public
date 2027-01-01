@@ -2,7 +2,7 @@
 
 Kurzanleitung. Die ausführliche Dokumentation steht in [`../docs/`](../docs/README.md).
 
-Version 1.0.1. Voraussetzung: tsbNeoBasic 27.0.0 oder neuer, richtig gestellte
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer, richtig gestellte
 Systemuhr.
 
 Das Modul ist reiner tsbNeoBasic-Quelltext: TOTP nach RFC 6238, kompatibel mit Google

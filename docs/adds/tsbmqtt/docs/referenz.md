@@ -90,7 +90,7 @@ aus diesen Aufrufen.
 
 ### Konstanten
 
-`kVersion` = `"1.0.0"`, die Zustände (siehe `State`) und die Fehlercodes `kErr…` (siehe
+`kVersion` = `"27.0.0"`, die Zustände (siehe `State`) und die Fehlercodes `kErr…` (siehe
 [fehler.md](fehler.md)).
 
 `SocketConnected`, `SocketError`, `SocketData` und `Tick` sind nur für die internen Klassen da.

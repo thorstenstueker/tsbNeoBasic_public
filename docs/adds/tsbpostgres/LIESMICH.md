@@ -1,6 +1,6 @@
 # tsbpostgres – PostgreSQL für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 1.1.1 · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; PostgreSQL 15 oder neuer, Datenbank in
+Version 27.0.0 (seit 2026-12-30, vorher 1.1.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; PostgreSQL 15 oder neuer, Datenbank in
 der Kodierung `UTF8` · Projektarten: Konsole, Desktop, Web, Bibliothek
 
 Klasse `PostgreSQLDatabase` (bis 1.0.x `TsbPostgreSQLDatabase`) mit vorbereiteten Anweisungen, Large
@@ -9,7 +9,7 @@ unverändert. Protokoll 3.0 direkt über `SSLSocket`, ohne libpq.
 
 ## Einbinden
 
-Die Zip im Projektordner (neben der `.tsbnbproj`) entpacken. Es entsteht der Ordner `tsbpostgres/`.
+Den Ordner `tsbpostgres/` aus `addInstall/` in den Projektordner kopieren (neben die `.tsbnbproj`).
 tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automatisch.
 
 ## Abhängigkeiten

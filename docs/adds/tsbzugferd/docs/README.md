@@ -1,6 +1,6 @@
 # tsbZugferd – Dokumentation
 
-Version 1.0.0, Stand 2026-12-24, geprüft mit tsbNeoBasic 27.1.0 und dem Validator Mustang 2.27.0.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.0), Stand 2026-12-24, geprüft mit tsbNeoBasic 27.1.0 und dem Validator Mustang 2.27.0.
 
 ## Was ist eine ZUGFeRD-Rechnung?
 

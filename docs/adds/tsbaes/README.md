@@ -19,6 +19,6 @@ benutzt werden kann.
 | `docs/` | **Dokumentation**: Einstieg in `docs/README.md` |
 | `ROADMAP.md` | Stand, Entscheidungen, Grenzen und Funde mit Risikobewertung |
 
-Version 1.0.1 (2026-12-14). Pakete: `tools/package.sh 1.0.0` → `dist/`.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; 2026-12-14). Pakete: `tools/package.sh 1.0.0` → `dist/`.
 
 Stand: 2026-12-14, geprüft mit tsbNeoBasic 27.0.0 (Linux x64, Windows x64 unter Wine).

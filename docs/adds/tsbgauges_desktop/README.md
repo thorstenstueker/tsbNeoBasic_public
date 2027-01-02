@@ -33,7 +33,7 @@ MeinProjekt/
   MeinProjekt.tsbnbproj
   App.tsbnb
   MainWindow.tsbnb
-  tsbGauges_Desktop/      ← aus tsbGauges_Desktop-1.0.0.zip
+  tsbGauges_Desktop/      ← aus tsbGauges_Desktop-27.0.1.zip
     TsbGauge.tsbnb
     TsbGaugeView.tsbnb
 ```

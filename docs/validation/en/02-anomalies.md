@@ -283,7 +283,18 @@ in version 0.22.1; A-20 and A-21 were fixed after 0.22.1. A-43 to A-60 were fixe
 ## B Open anomalies and limitations
 
 The former entries were fixed (A-43 to A-60) or are defined behavior (C-28 to C-37); B-21
-(outdated user documentation) is closed with the corrected documentation. B-23 and B-24 were closed in 27.0.0 (A-190, A-191), B-25 to B-32 since 27.1.0 (A-223 to A-230), B-22 and B-33 to B-35 since 27.1.2 (A-241 to A-248, A-233, A-232, A-234). No entry is open at present.
+(outdated user documentation) is closed with the corrected documentation. B-23 and B-24 were closed in 27.0.0 (A-190, A-191), B-25 to B-32 since 27.1.0 (A-223 to A-230), B-22 and B-33 to B-35 since 27.1.2 (A-241 to A-248, A-233, A-232, A-234).
+
+Open in 27.2.0, found on 2027-01-02. The list is not complete: further findings of the internal review of
+the same day still have to be rated and entered.
+
+| No. | Area | Effect | Risk relevance | What the user can do |
+|---|---|---|---|---|
+| B-36 | Runtime, `Picture.FromData`/`Open` (GIF, BMP) | a manipulated file with wrong sizes in its header ends the program and cannot be caught; on the web all sessions | high for pictures from foreign sources | check pictures first with the Add `tsbimagecheck`, or accept only PNG and JPEG (first bytes) |
+| B-37 | Runtime web server, `Session` in `App.HandleURL`, `HandleSpecialURL`, timers and sockets of `App` | returns the session active last instead of `Nil`, so possibly that of another user | high if the program checks rights or returns data there | do not use `Session` there; look the session up with a random ticket ([web.md](../../framework/web.md)) |
+| B-38 | Code generator, `Try … Catch … Finally` | if the `Catch` arm itself raises an exception (`Raise e`), `Finally` does not run | high if `Finally` switches something off or releases it | put `Finally` into an outer `Try` without a `Catch` ([exceptions.md](../../language/exceptions.md)) |
+| B-39 | Runtime web server, uploads | memory is reserved by the announced size; requests made for this purpose can use it up and end the program, above all on 32-bit systems. Normal use is not affected | high in open networks, otherwise low | set `--maxupload` or `WebMaxUpload` to a small value, also without an uploader |
+| B-40 | Runtime, JPEG in shades of grey | `Picture.FromData` returns `Nil`, the picture is missing | medium | save in color or as PNG |
 
 ## C Intentional deviations and defined behavior
 

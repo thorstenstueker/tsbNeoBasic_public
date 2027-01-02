@@ -83,6 +83,11 @@ The server protects itself and the sessions as follows; none of this needs confi
   `431 Request Header Fields Too Large`; a request body over 16 MiB with `413 Content Too Large`.
   Only a file uploaded by a `WebFileUploader` of an open session may be larger (up to
   `WebMaxUpload` / `--maxupload`); it has the read time for each part instead of for the whole file.
+* **Set `WebMaxUpload` / `--maxupload` as small as the program allows**, for example `--maxupload=8` for photos,
+  above all on 32-bit systems and devices with little memory, and also when the program has no uploader.
+  The server reserves the memory for an upload as soon as its size is announced (up to 27.2.0), so with the default of
+  256 MiB a few requests made for this purpose can use up the memory and end the program. Normal use is
+  not affected: 120 users at the same time need about 11 MB.
 * Requests that could be read in two ways (request smuggling through a proxy) are refused: a
   `Transfer-Encoding` (`501`; browsers send bodies with `Content-Length`), a second
   `Content-Length` or one that is not only digits, white space before the colon, a header line
@@ -489,6 +494,67 @@ Handles Function HandleSpecialURL(Request As WebRequest) As Boolean
 End Function
 ```
 
+### Whose request is it? Do not use Session here
+
+`HandleURL`, `HandleSpecialURL` and the timers and sockets of `App` belong to no session. Up to 27.2.0
+`Session` is **not** `Nil` there as it should be: it is the session that was active last, so possibly that of **another
+user**, even if a stranger without any login sends the request. Never decide with it who may see or do
+something, and do not read or change data through it. In the events of pages and controls `Session` is always the right
+one.
+
+Instead, give every session a random ticket, put it into the address, and look the session up with it:
+
+```basic
+// Session.tsbnb
+Class Session Inherits WebSession
+  Property Ticket As String
+  Property UserName As String          // set by your login
+  Handles Sub Open()
+    Ticket = EncodeHex(Crypto.GenerateRandomBytes(16))
+    App.Tickets.Value(Ticket) = Me.Identifier
+  End Sub
+  Handles Sub Close()
+    If App.Tickets.HasKey(Ticket) Then App.Tickets.Remove(Ticket)
+  End Sub
+End Class
+```
+
+```basic
+// App.tsbnb
+Class App Inherits WebApplication
+  Property Tickets As Dictionary
+  Handles Sub Open(args() As String)
+    Tickets = New Dictionary
+  End Sub
+
+  Function FindSession(ticket As String) As Session
+    If ticket = "" Or Not Tickets.HasKey(ticket) Then Return Nil
+    Dim id As String = Tickets.Value(ticket)
+    For i As Integer = 0 To SessionCount - 1
+      Dim s As WebSession = SessionAtIndex(i)
+      If s <> Nil And s.Identifier = id Then Return Session(s)
+    Next
+    Return Nil
+  End Function
+
+  Handles Function HandleURL(Request As WebRequest) As Boolean
+    If Request.Path <> "report" Then Return False
+    Dim s As Session = FindSession(Request.GetParameter("t"))     // /report?t=<Ticket>
+    If s Is Nil Or s.UserName = "" Then
+      Request.Status = 403
+      Request.Print("not allowed")
+    Else
+      Request.Print("report for " + s.UserName)
+    End If
+    Return True
+  End Function
+End Class
+```
+
+Whoever knows the ticket gets the data until the session ends. An address can be seen in logs and in the history of the
+browser: use HTTPS and do not pass such links on. Code of `App` that has to work with a session uses a
+[WebSessionContext](#websessioncontext).
+
 ---
 
 ## WebControl: common members
@@ -858,6 +924,20 @@ Handles Sub Uploader1.UploadComplete(Files() As WebUploadedFile)
   Next
   StatusLabel.Text = Str(Files.Count) + " file(s) received"
 End Sub
+```
+
+**Check uploaded pictures before opening them.** A file from a visitor can be built wrong on purpose; `Filter`, the
+file name and `MIMEType` come from the browser and prove nothing. Up to 27.2.0 a manipulated GIF or BMP can end
+the program in `Picture.FromData`, with all sessions, and `Try … Catch` does not help. Use the Add
+**tsbimagecheck**: its `TsbImageUploader` takes the place of the `WebFileUploader`, checks every file before it is
+opened, hands over only pictures that passed and throws the others away. Without the Add, take PNG and JPEG only and
+decide by the first bytes, before calling `Picture.FromData`:
+
+```basic
+Function MayBeOpened(data As String) As Boolean
+  If LeftB(data, 4) = ChrB(&h89) + "PNG" Then Return True
+  Return LeftB(data, 2) = ChrB(&hFF) + ChrB(&hD8)        // JPEG
+End Function
 ```
 
 ---

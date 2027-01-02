@@ -30,7 +30,7 @@ tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automati
 |---|---|
 | `README.md` | Anleitung für das Web: Einbauen, `TsbWebChartView`, Unterschiede zum Desktop |
 | `ROADMAP.md` | offene Punkte W-1 bis W-3 (Mausereignisse, feste Größe, Textmaße) |
-| `docs/tsbchart-referenz/README.md` | **Referenz von `TsbChart` und `TsbChartSeries`** (Titel, Achsen, Legende, Farben, Zahlenformat, Diagrammarten): die Anleitung von tsbdesktopchart 1.0.0, Abschnitte 3–5 gelten hier unverändert; `TsbChartView` dort ist das Desktop-Gegenstück zu `TsbWebChartView` |
+| `docs/tsbchart-referenz/README.md` | **Referenz von `TsbChart` und `TsbChartSeries`** (Titel, Achsen, Legende, Farben, Zahlenformat, Diagrammarten): die Anleitung von tsbdesktopchart 27.0.0, Abschnitte 3–5 gelten hier unverändert; `TsbChartView` dort ist das Desktop-Gegenstück zu `TsbWebChartView` |
 
 `README.md` nennt `Examples/`: Die Beispielprojekte liegen im Quell-Repository
 tsbWebChart, nicht in diesem Paket.

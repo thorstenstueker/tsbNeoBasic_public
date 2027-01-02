@@ -2,7 +2,7 @@
 
 Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer · Projektarten: Konsole, Desktop, Web, Bibliothek
 
-Klasse `TsbZipArchive` (Member wie das frühere eingebaute `ZIPArchive`): Archive erstellen, lesen,
+Klasse `TsbZipArchive` (Member wie das eingebaute `ZIPArchive`): Archive erstellen, lesen,
 ändern, entpacken, mit Passwort (WinZip-AES-256/192/128, auf Wunsch ZipCrypto). Reiner
 tsbNeoBasic-Quelltext.
 
@@ -33,6 +33,6 @@ tsbNeoBasic übersetzt jede `.tsbnb`-Datei unterhalb des Projektordners automati
 | `ROADMAP.md` | Stand, Entscheidungen, Grenzen, Funde mit Risikobewertung |
 
 Hinweis für KI-Assistenten: Vor Code mit `TsbZipArchive` `docs/referenz.md` und
-`docs/sicherheit.md` lesen. Code für das alte `ZIPArchive` kompiliert nach Umbenennen der Klasse.
+`docs/sicherheit.md` lesen. Code für das eingebaute `ZIPArchive` kompiliert nach Umbenennen der Klasse.
 
 Nicht enthalten: Testprogramm, Testskripte, Projektdateien (siehe Quell-Repository `tsbzip`).

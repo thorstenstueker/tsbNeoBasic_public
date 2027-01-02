@@ -6,6 +6,30 @@ What changed in each version of tsbNeoBasic (the release notes; the packages are
 
 Web programs for many users at the same time, faster TLS connections, and corrections.
 
+### Known problems and how to protect your program (added 2027-01-02)
+
+Found after the release, not corrected yet. Details: `docs/validation/en/02-anomalies.md`, B-36 to B-40.
+
+| Problem | What to do until it is corrected |
+|---|---|
+| **Pictures from foreign sources** (B-36): a manipulated GIF or BMP can end the program when it is opened, on the web with all sessions. `Try … Catch` does not help. | Use the new Add **tsbimagecheck**: it checks uploaded pictures before they are opened and throws bad ones away. Or accept only PNG and JPEG, decided by the first bytes. |
+| **`Session` in `App.HandleURL`, `HandleSpecialURL` and timers of `App`** (B-37) can be the session of another user. | Do not use it there. Find the session with a random ticket; complete example in `docs/framework/web.md`. |
+| **`Finally`** (B-38) does not run when the `Catch` arm itself raises an exception, for example with `Raise e`. | Put `Finally` into an outer `Try` without a `Catch`; example in `docs/language/exceptions.md`. |
+| **Web uploads** (B-39): requests made for this purpose can use up the memory, above all on 32-bit systems. Normal use is not affected. | Start with a small `--maxupload`, for example `--maxupload=8`, also when the program has no uploader. |
+| **JPEG in shades of grey** (B-40) is not opened, `Picture.FromData` returns `Nil`. | Save in color or as PNG. |
+
+### Bekannte Probleme und wie Sie Ihr Programm schützen (ergänzt am 02.01.2027)
+
+Nach dem Release gefunden, noch nicht behoben. Einzelheiten: `docs/validation/de/02-anomalien.md`, B-36 bis B-40.
+
+| Problem | Was bis zur Korrektur hilft |
+|---|---|
+| **Bilder aus fremder Quelle** (B-36): Ein manipuliertes GIF oder BMP kann das Programm beim Öffnen beenden, im Web mit allen Sitzungen. `Try … Catch` hilft nicht. | Das neue Add **tsbimagecheck** verwenden: Es prüft hochgeladene Bilder vor dem Öffnen und verwirft schlechte. Oder nur PNG und JPEG annehmen, erkannt an den ersten Bytes. |
+| **`Session` in `App.HandleURL`, `HandleSpecialURL` und Timern von `App`** (B-37) kann die Sitzung eines anderen Benutzers sein. | Dort nicht verwenden. Die Sitzung über ein zufälliges Ticket suchen; vollständiges Beispiel in `docs/framework/web.md`. |
+| **`Finally`** (B-38) läuft nicht, wenn der `Catch`-Zweig selbst eine Ausnahme auslöst, zum Beispiel mit `Raise e`. | `Finally` in ein äußeres `Try` ohne `Catch` setzen; Beispiel in `docs/language/exceptions.md`. |
+| **Uploads im Web** (B-39): Absichtlich gebaute Anfragen können den Speicher erschöpfen, vor allem auf 32-Bit-Systemen. Der normale Betrieb ist nicht betroffen. | Mit kleinem `--maxupload` starten, zum Beispiel `--maxupload=8`, auch wenn das Programm keinen Uploader hat. |
+| **JPEG in Graustufen** (B-40) wird nicht geöffnet, `Picture.FromData` liefert `Nil`. | In Farbe oder als PNG speichern. |
+
 ### New
 
 - **Max performance mode for web programs** (IDE: App properties → Mode; project setting `WebMode = MaxPerformance`). Actions of different sessions run at the same time on several cores. The default stays the compatibility mode: programs without the setting behave as before. In the new mode `App` belongs to all sessions, everything else (modules, `Shared`, `Static`, pages) to the session, and database connections are opened, used and closed within one action. Please read "Max performance mode" in `docs/framework/web.md` before you switch it on.
@@ -37,12 +61,15 @@ Known limit of the max performance mode: the compiler does not notice objects of
 
 ### NeoBasic Adds
 
-The current collection (2027.01.01.1, 28 Adds with source code and documentation in German and English) is attached as `addInstall.zip`. The Adds have their own versions. New in it:
+The current collection (2027.01.02, 29 Adds with source code and documentation in German and English) is attached as `addInstall.zip`. The Adds have their own versions. New in it:
 
+- **tsbimagecheck 27.0.0**: checks uploaded pictures before the program opens them, for web pages with `TsbImageUploader`. Documentation: `docs/adds/tsbimagecheck/`.
 - **Agenda for medical practices and clinics** (`tsbagenda`, `tsbagenda_desktop`, `tsbagenda_web`): appointments, waiting room, patients, beds, shifts, tasks and online booking. It needs a database Add; for several users at the same time use tsbpostgres or tsbmysql.
 - **tsbmysql 27.0.1**: a command took about 41 ms, now 0.1 ms on the same computer. Replace the folder of the Add and build your program again.
 
-This collection was tested with tsbNeoBasic 27.1.2, not again with 27.2.0.
+`tsbimagecheck` was tested with tsbNeoBasic 27.2.0, the other Adds with 27.1.2, not again with 27.2.0.
+
+**Deutsch:** Die aktuelle Sammlung (2027.01.02, 29 Adds) enthält neu **tsbimagecheck 27.0.0**: prüft hochgeladene Bilder, bevor das Programm sie öffnet, auf Webseiten mit `TsbImageUploader`. `tsbimagecheck` wurde mit 27.2.0 geprüft, die übrigen Adds mit 27.1.2.
 
 Risk ratings: `docs/validation/en/02-anomalies.md`, A-249 to A-257.
 
@@ -86,7 +113,7 @@ Risk ratings: `docs/validation/en/02-anomalies.md`, A-249 to A-257.
 - Android emulator (Android 15, x86_64): language tests and the mobile framework.
 - **Not tested:** real Windows and Mac computers, phones and microcontroller boards. The PIC corrections were checked in the simulator.
 
-The NeoBasic Adds have their own versions; the current collection (2027.01.01.1) is attached as `addInstall.zip`.
+The NeoBasic Adds have their own versions; the current collection (2027.01.02; new: `tsbimagecheck` checks uploaded pictures, tested with 27.2.0 only) is attached as `addInstall.zip`.
 
 Risk ratings: `docs/validation/en/02-anomalies.md`, A-232 to A-248.
 

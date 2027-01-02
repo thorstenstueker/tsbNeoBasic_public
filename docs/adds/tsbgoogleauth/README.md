@@ -16,7 +16,7 @@ Sperre und Blockade gegen Durchprobieren, strenge Eingabe, Vergleich in konstant
 | `tools/package.sh` | baut die Release-Pakete (zip, tar.gz, SHA256SUMS) in `dist/` |
 | `ROADMAP.md` | Stand, Entscheidungen, Grenzen und Funde mit Risikobewertung |
 
-Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; freigegeben 2026-12-14). Pakete: `tools/package.sh 1.0.0` → `dist/`.
+Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; freigegeben 2026-12-14). Pakete: `tools/package.sh 27.0.0` → `dist/`.
 
 Voraussetzung: tsbNeoBasic 27.0.0 oder neuer, Systemuhr über NTP.
 

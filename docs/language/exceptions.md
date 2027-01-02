@@ -40,9 +40,10 @@ Rules:
 * `Catch e` without a class catches every exception; `e` is then typed `RuntimeException`.
   A bare `Catch` (no variable, no class) also catches everything.
 * An exception that no arm matches continues upwards (after the `Finally` block has run).
-* The `Finally` block runs in every case: after the `Try` block completes, after a `Catch` arm,
-  when an exception leaves the block, and when the block is left with `Return`, `Exit` or
-  `Continue`.
+* The `Finally` block runs after the `Try` block completes, after a `Catch` arm,
+  when an exception that no arm matches leaves the block, and when the block is left with `Return`, `Exit` or
+  `Continue`. **Exception:** up to 27.2.0 it does **not** run when the `Catch` arm itself raises an exception, see
+  [below](#finally-when-the-catch-arm-raises).
 * A `Try` block may have only `Finally` and no `Catch`.
 * Variables declared in the `Try` block remain visible in the `Catch` and `Finally` blocks.
 * `Try` blocks can be nested.
@@ -55,6 +56,39 @@ Function ReadPort(text As String) As Integer
     Print "parsed " + text        ' also runs on the Return above
   End Try
 End Function
+```
+
+### Finally when the Catch arm raises
+
+If a `Catch` arm passes the exception on with `Raise`, or something it calls raises one, the `Finally` block of the
+same `Try` is skipped (up to 27.2.0):
+
+```basic
+Try
+  PumpOn
+  Measure                     // raises an exception
+Catch e As RuntimeException
+  WriteLog(e.Message)
+  Raise e                     // passed on
+Finally
+  PumpOff                     // does NOT run
+End Try
+```
+
+Code that must run in every case (close a file, switch off an output) goes into an outer `Try` without a `Catch`:
+
+```basic
+Try
+  Try
+    PumpOn
+    Measure
+  Catch e As RuntimeException
+    WriteLog(e.Message)
+    Raise e
+  End Try
+Finally
+  PumpOff                     // always runs
+End Try
 ```
 
 ## Raise

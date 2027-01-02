@@ -110,7 +110,7 @@ Complete in itself: a PIC programmer only needs this part.
   PostgreSQL, MySQL/MariaDB, SQL Server), AES and ZIP, QR codes and barcodes, second factor, charts,
   gauges and plots, rich text, CSV, command line programs, database migrations, MQTT, electronic
   invoices, SEPA payments, sound, Banana Pi (documentation in German)
-
+  invoices, SEPA payments, sound, Banana Pi, agenda for medical practices, checking uploaded pictures (documentation in English and German)
 ## Tools
 
 - [Command line compiler](cli.md) – `tsbneobasic`: check, build, run, test, trace (traceability

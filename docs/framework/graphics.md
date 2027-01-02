@@ -65,7 +65,7 @@ picture created with `New Picture(width, height)` to draw on.
 | Constructor | `Sub Constructor(width As Integer, height As Integer)` | New pixel picture with an alpha channel, transparent at first. |
 | Constructor | `Sub Constructor(width As Integer, height As Integer, depth As Integer)` | New pixel picture with a color depth, as in the original: white and opaque at first; its transparency is the `Mask`. |
 | Open | `Shared Function Open(f As FolderItem) As Picture` | Loads an image file; raises `IOException` if it cannot be read. |
-| FromData | `Shared Function FromData(data As String) As Picture` | Image from encoded bytes (e.g. a database BLOB); `Nil` if the bytes are no picture. |
+| FromData | `Shared Function FromData(data As String) As Picture` | Image from encoded bytes (e.g. a database BLOB); `Nil` if the bytes are no picture. Check pictures from foreign sources first, see [below](#pictures-from-foreign-sources). |
 | Width, Height | `Property … As Integer` | Size in pixels. |
 | Depth | `Computed Depth As Integer` (read-only) | The depth given to the constructor, otherwise 32. |
 | HasAlphaChannel | `Computed HasAlphaChannel As Boolean` (read-only) | `True` for pictures with an alpha channel (no depth given, or loaded). |
@@ -83,6 +83,17 @@ picture created with `New Picture(width, height)` to draw on.
 | Objects | `Function Objects() As Group2D` | Vector shapes drawn over the picture's pixels whenever it is drawn or encoded (created on first use). |
 | OpenVector | `Shared Function OpenVector(f As FolderItem) As Picture` | Reads an enhanced metafile (EMF) and draws it into a picture of its own size (its frame at 96 dpi): lines, curves, polygons, rectangles, ellipses, arcs, paths, text, bitmaps, pens, brushes, mapping modes, world transforms and clipping. Other vector files (PICT) give `Nil`, as the original on Linux and Windows. |
 | CopyOSHandle | – | Returns `Nil` (no native image handles). |
+
+### Pictures from foreign sources
+
+Pictures that do not come from your own program (uploads, e-mail attachments, downloads, USB sticks) can be manipulated.
+Up to 27.2.0 a GIF or BMP file with wrong sizes in its header can end the program in `Picture.FromData` and
+`Picture.Open`; `Try … Catch` does not help. Check the bytes before: with the Add **tsbimagecheck**
+(`TsbImageCheck.Check`, for web programs also as an uploader), or accept only PNG and JPEG, decided by the first bytes, not by
+the file name (example in [web.md](web.md#webfileuploader)).
+
+JPEG pictures in shades of grey (one color channel) are not decoded up to 27.2.0: `FromData` returns `Nil`. Save them
+in color or as PNG.
 
 The mask, `Transparent` and `Objects` are applied when the picture is drawn (`DrawPicture`) or
 encoded (`Save`, `GetData`, web image views); the picture's own pixels keep their colors, so

@@ -49,7 +49,7 @@ Einzelheiten: [coderelease.md](coderelease.md).
 1. Ins Programm-Projekt kopieren:
    - `tsbDBsqliteLibrary.tsbnb`
    - `SQLiteDatabase.tsbnb`, `TsbRowSet.tsbnb`, `TsbPreparedStatement.tsbnb`,
-     `TsbDatabaseSupport.tsbnb`
+     `TsbDatabaseSupport.tsbnb`, `SQLiteBlob.tsbnb`
 
    Nicht mitkopieren: `Adapter/Test/` und `AdapterTest.tsbnbproj`.
 2. Die Bibliothek in den Ordner `Libs` neben dem fertigen Programm legen:
@@ -63,19 +63,13 @@ Einzelheiten: [coderelease.md](coderelease.md).
 
 ## Umstellen
 
-```basic
-' vorher
-Dim db As New SQLiteDatabase
-' nachher
-Dim db As New SQLiteDatabase
-```
-
-- Variablen und Parameter vom Typ `SQLiteDatabase` werden zu `SQLiteDatabase`.
+- Code für `SQLiteDatabase` bleibt, wie er ist. Nur wer eine Version bis 1.0.x benutzt hat, ersetzt
+  `TsbSQLiteDatabase` durch `SQLiteDatabase`.
 - Code, der mit `Database`, `RowSet`, `RecordSet` oder `SQLitePreparedStatement` arbeitet, bleibt
   unverändert.
-- `For Each row In rs` muss umgeschrieben werden, siehe `TsbRowSet`.
-- Dieselbe Datei in einem Programm **nicht** gleichzeitig mit `SQLiteDatabase` und
-  `SQLiteDatabase` öffnen. Es sind zwei verschiedene Datenbank-Programme. Unter macOS sehen sie
+- `For Each row In rs` geht ab tsbNeoBasic 27.0.0 unverändert, siehe `TsbRowSet`.
+- Dieselbe Datei in einem Programm **nicht** gleichzeitig mit `SQLiteDatabase` und einem
+  anderen SQLite (z. B. `libsqlite3` über `Declare`) öffnen. Es sind zwei verschiedene Datenbank-Programme. Unter macOS sehen sie
   im selben Prozess die Sperren des anderen nicht, die Datei kann dann beschädigt werden.
 - Zwischen mehreren `SQLiteDatabase`-Verbindungen und mehreren Programmen mit tsbDBsqlite wirken
   die Sperren auf allen Systemen wie in SQLite.
@@ -286,9 +280,8 @@ For Each row As DatabaseRow In TsbRowSet(rs).Rows
 Next
 ```
 
-`For Each row In rs` direkt über das Ergebnis **geht nicht**. Das Framework liest dabei seine
-eigenen internen Zeilen. Bei einem nicht leeren Ergebnis endet das Programm ohne Meldung. Ursache
-ist das Framework (Punkt 51).
+`For Each row As DatabaseRow In rs` direkt über das Ergebnis geht ab tsbNeoBasic 27.0.0. Mit 0.43.0
+endete das Programm dabei ohne Meldung (Ursache im Framework, Punkt 51); dort `Rows` benutzen.
 
 ### Ändern der aktuellen Zeile
 
@@ -353,7 +346,7 @@ Hilfsfunktionen des Adapters. Normale Programme brauchen sie nicht.
 | `Function BindOne(st, index As Integer, v As Variant, type As Integer) As Integer` | Bindet einen Wert nach den Tabellen oben. |
 | `Function TextOf(v As Variant) As String` | Text eines Werts, wie er gespeichert wird. Datum als `SQLDateTime`, `MemoryBlock` als UTF-8. |
 | `Function BlobOf(v As Variant) As MemoryBlock` | Bytes eines Werts. |
-| `Function IsUtf8(s As String) As Boolean` | True, wenn die Bytes gültiges UTF-8 sind. Geprüft werden Startbytes (`C2`–`DF`, `E0`–`EF`, `F0`–`F4`) und Folgebytes. Überlange Formen mit 3 oder 4 Bytes, Surrogates und Werte über U+10FFFF werden nicht erkannt. Solche Texte werden als TEXT gespeichert. |
+| `Function IsUtf8(s As String) As Boolean` | True, wenn die Bytes gültiges UTF-8 sind. Geprüft werden Startbytes (`C2`–`DF`, `E0`–`EF`, `F0`–`F4`) und Folgebytes. Seit 1.0.0 streng nach RFC 3629: Überlange Formen, Surrogates und Werte über U+10FFFF gelten als ungültig; solche Werte werden als BLOB gespeichert. |
 | `Function ValueOf(st, i As Integer) As Variant` | Wert der Spalte `i` der aktuellen Zeile: `Int64`, `Double`, `String` oder `Nil`. |
 | `Sub RunToEnd(st, names() As String, rows() As Variant, collect As Boolean)` | Führt die Anweisung bis zum Ende aus. Mit `collect` werden Spaltennamen und Werte gesammelt. Fehler: `DatabaseException`. |
 | `Function QuoteName(name As String) As String` | Setzt einen Namen in `"…"` und verdoppelt innere `"`. |

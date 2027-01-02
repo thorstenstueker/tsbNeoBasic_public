@@ -27,6 +27,8 @@ Klassennamen ohne Modulnamen schreiben: `SQLiteDatabase`, `TsbSQLite`, `TsbState
 
 - **Braucht:** nichts.
 - Verträgt sich mit tsbmysql, tsbmssql und tsbpostgres im selben Projekt (keine gleichen Namen).
+- **Mehrere gleichzeitige Benutzer:** dafür **tsbpostgres** oder **tsbmysql** verwenden. In eine SQLite-Datei schreibt
+  immer nur eine Verbindung; schreiben mehrere gleichzeitig, kann „database is locked“ kommen.
 
 ## Dokumentation
 

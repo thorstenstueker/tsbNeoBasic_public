@@ -4,7 +4,7 @@ Liest CSV-Dateien aus Excel, Banken, Shops und Messgeräten und schreibt solche,
 öffnet. Trennzeichen und Kodierung findet das Add selbst. Felder dürfen Trennzeichen, Anführungszeichen und
 Zeilenumbrüche enthalten (RFC 4180). Ganze Tabellen gehen mit einem Aufruf in die Datenbank oder aus ihr heraus.
 
-Reiner tsbNeoBasic-Quelltext für Konsole, Desktop, Web und Mobile. Braucht kein anderes Add.
+Reiner tsbNeoBasic-Quelltext für Konsole, Desktop, Web, Mobile und Bibliotheken. Braucht kein anderes Add.
 
 ## Verwendung
 

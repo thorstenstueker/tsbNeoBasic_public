@@ -1,8 +1,8 @@
 # MySQLCommunityServer – MySQL und MariaDB in tsbNeoBasic-Programmen
 
-Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; 2026-12-12). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
+Version 27.0.1 (2027-01-01, vorher 27.0.0). Voraussetzung: tsbNeoBasic 27.0.0 oder neuer,
 MySQL 8.0 oder neuer bzw. MariaDB 10.6 oder neuer (geprüft: MariaDB 12.3.4 und MySQL 8.4.13,
-siehe `../ROADMAP.md`).
+siehe `../../ROADMAP.md`).
 
 Der Connector ist reiner tsbNeoBasic-Quelltext. Er spricht das MySQL-Client/Server-Protokoll 4.1
 direkt über `SSLSocket` (TLS über `SSLRequest`), ohne libmysqlclient/Connector-C und ohne
@@ -11,7 +11,7 @@ für `MySQLCommunityServer` und `MySQLPreparedStatement` kompiliert mit diesen D
 
 ## Einbinden
 
-Fertig zum Einbinden liegen die Dateien in `../out/` (auch als ZIP, mit Anleitung); `../tools/package.sh`
+Fertig zum Einbinden liegen die Dateien in `../../out/` (auch als ZIP, mit Anleitung); `../../tools/package.sh`
 erzeugt den Ordner nach Änderungen neu.
 
 Diese Dateien aus diesem Ordner in das Programm-Projekt kopieren (ohne `Test/`, `build/` und
@@ -140,7 +140,7 @@ immer `MYSQL_TYPE_…` verwenden.
 
 ## Test
 
-`../tests/run-tests.sh` legt einen eigenen MariaDB-Server in einem temporären Ordner an (eigener
+`../../tests/run-tests.sh` legt einen eigenen MariaDB-Server in einem temporären Ordner an (eigener
 Port 53306, eigene Benutzer für alle Anmeldearten, Zertifikat für TLS; ein installierter Server
 bleibt unberührt), baut `ConnectorTest.tsbnbproj`, führt den Test aus und hält den Server an.
 220 Prüfungen: Anmeldearten und falsche Passwörter, TLS-Modi, jeder Datentyp in beiden
@@ -153,6 +153,6 @@ Fehlernummern und SQLSTATE, mehrere Ergebnisse und Prozeduren, Transaktionen, 10
 tests/run-tests.sh        # -v zeigt jede Prüfung
 ```
 
-`../tests/run-tests-mysql.sh` macht dasselbe gegen Oracle MySQL in einem podman-Container
+`../../tests/run-tests-mysql.sh` macht dasselbe gegen Oracle MySQL in einem podman-Container
 (Image `mysql:8.4`, anderes mit `MYTEST_IMAGE`; Port 53307; der Container wird danach entfernt).
 Dort 221 Prüfungen: zusätzlich `sha256_password`, ohne den MariaDB-Fall ed25519.

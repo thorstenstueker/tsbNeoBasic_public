@@ -287,7 +287,18 @@ wurden nach 0.28.0 behoben, A-61 bis A-66 nach 0.32.0, A-67 bis A-74 nach 0.33.0
 
 Die bisherigen Einträge wurden behoben (A-43 bis A-60) oder sind festgelegtes Verhalten (C-28 bis
 C-37); B-21 (veraltete Benutzerdokumentation) ist mit der korrigierten Dokumentation geschlossen.
-B-23 und B-24 sind in 27.0.0 geschlossen (A-190, A-191), B-25 bis B-32 seit 27.1.0 (A-223 bis A-230), B-22 und B-33 bis B-35 seit 27.1.2 (A-241 bis A-248, A-233, A-232, A-234). Zurzeit ist kein Eintrag offen.
+B-23 und B-24 sind in 27.0.0 geschlossen (A-190, A-191), B-25 bis B-32 seit 27.1.0 (A-223 bis A-230), B-22 und B-33 bis B-35 seit 27.1.2 (A-241 bis A-248, A-233, A-232, A-234).
+
+Offen in 27.2.0, gefunden am 02.01.2027. Die Aufstellung ist nicht vollständig: weitere Befunde der internen Prüfung
+vom selben Tag sind noch zu bewerten und einzutragen.
+
+| Nr. | Bereich | Auswirkung | Risikorelevanz | Maßnahme des Anwenders |
+|---|---|---|---|---|
+| B-36 | Runtime, `Picture.FromData`/`Open` (GIF, BMP) | eine manipulierte Datei mit falschen Maßen im Kopf beendet das Programm, nicht abfangbar; im Web alle Sitzungen | hoch bei Bildern aus fremder Quelle | Bilder vorher mit dem Add `tsbimagecheck` prüfen oder nur PNG und JPEG annehmen (erste Bytes) |
+| B-37 | Runtime Webserver, `Session` in `App.HandleURL`, `HandleSpecialURL`, Timern und Sockets von `App` | liefert die zuletzt aktive Sitzung statt `Nil`, also möglicherweise die eines anderen Benutzers | hoch, wenn das Programm dort Rechte prüft oder Daten ausgibt | `Session` dort nicht verwenden; Sitzung über ein zufälliges Ticket suchen ([web.md](../../framework/web.md)) |
+| B-38 | Codegenerator, `Try … Catch … Finally` | löst der `Catch`-Zweig selbst eine Ausnahme aus (`Raise e`), läuft `Finally` nicht | hoch, wenn `Finally` etwas abschaltet oder freigibt | `Finally` in ein äußeres `Try` ohne `Catch` setzen ([exceptions.md](../../language/exceptions.md)) |
+| B-39 | Runtime Webserver, Uploads | der Speicher wird nach der angekündigten Größe reserviert; absichtlich gebaute Anfragen können ihn erschöpfen und das Programm beenden, vor allem auf 32-Bit-Systemen. Normalbetrieb nicht betroffen | hoch in offenen Netzen, sonst gering | `--maxupload` bzw. `WebMaxUpload` klein einstellen, auch ohne Uploader |
+| B-40 | Runtime, JPEG in Graustufen | `Picture.FromData` liefert `Nil`, das Bild fehlt | mittel | in Farbe oder als PNG speichern |
 
 ## C Bewusste Abweichungen und festgelegtes Verhalten
 

@@ -936,6 +936,22 @@ function (C-43); runs on Windows, macOS and ARM.
 
 ## Open
 
+- **Code review and security audit of 27.2.0 (2027-01-02) – open, decision of the user needed.** 59 findings (19 high, 33
+  medium, 7 low) with cause, trigger, who is affected, rating (09 method) and proof in the internal report
+  `codeSecurityAudit-2027-01-02.md`. This file is published, so no details here. *Who:* IDE, compiler and built
+  programs, partly also 27.1.x. *Release:* recommended for the high ones; nothing has been changed yet.
+  How programs can protect themselves until then is documented since 2027-01-02 (B-36 to B-39: pictures, `Session` in
+  `HandleURL`, `Finally`, upload size), for pictures with the new Add `tsbimagecheck`.
+
+- **Bugfix: JPEG pictures in shades of grey are not decoded (B-40), found 2027-01-02 with 27.2.0 while testing the Add
+  `tsbimagecheck`. Open, to be fixed (user, 2027-01-02).** *What:* `Picture.FromData` returns `Nil`, the picture is missing.
+  *When:* every JPEG with a single color channel, baseline and progressive (proven with four files on Linux x64; color
+  and CMYK work). *Why:* `decode_jpeg` in `imgcodec.rs` asks the decoder for RGBA; most likely it does not convert one
+  channel to that (not examined yet). *Who:* all kinds of programs that load such files, for example scans and X-ray
+  pictures. *Risk:* 3 × 2 = 6, medium. *Workaround:* save in color or as PNG. *Release:* not needed for this alone,
+  goes into the next maintenance version. *After the fix:* `tsbNeoAdds/tsbImageCheck` (docs, `grey.jpg` in the tests),
+  `docs/framework/graphics.md`, B-40 in the validation documents.
+
 - **Findings from the Add `tsbagenda` (agenda for desktop and web), found 2027-01-01 with 27.1.2. All done 2027-01-01 for
   27.2.0.** The workarounds in `tsbNeoAdds/Agenda_Desktop/Source` can go once the Add requires 27.2.0.
 

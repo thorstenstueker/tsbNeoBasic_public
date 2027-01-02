@@ -1,6 +1,6 @@
 # tsbDBsqlite – Dokumentation
 
-Stand: Version **1.0.0** (2026-12-11), kompatibel zum Dateiformat und zur SQL-Sprache von SQLite 3.56.0.
+Stand: Version **27.0.0** (2026-12-30), kompatibel zum Dateiformat und zur SQL-Sprache von SQLite 3.56.0.
 
 tsbDBsqlite ist eine vollständige SQLite-Umsetzung in tsbNeoBasic. Sie ist **speichersicher**:
 Es gibt keine Pufferüberläufe und keinen Zugriff auf freigegebenen Speicher, weil die ganze Engine
@@ -8,6 +8,9 @@ in einer Sprache mit geprüften Grenzen und Referenzzählung geschrieben ist. Di
 und schreibt normale SQLite-Dateien. Sie arbeitet gleichzeitig mit anderen Programmen auf derselben
 Datei, auch mit dem Original. Dafür nutzt sie dieselben Sperren, dasselbe Rollback-Journal und
 dasselbe WAL-Log.
+
+**Mehrere gleichzeitige Benutzer:** dafür **tsbpostgres** oder **tsbmysql** verwenden. In eine SQLite-Datei schreibt
+immer nur eine Verbindung; schreiben mehrere gleichzeitig, kann „database is locked“ (Code 5) kommen.
 
 ## Zwei Formen
 
@@ -33,7 +36,7 @@ Projekt legt: [coderelease.md](coderelease.md).
 | [coderelease.md](coderelease.md) | **Für tsbNeoBasic-Programme:** tsbDBsqlite als Quellcode ins eigene Projekt legen (Ordner `coderelease/`), ohne DLL. Wo die Dateien liegen, Einbinden, Update, Prüfen. |
 | [bibliothek-api.md](bibliothek-api.md) | Die exportierte Schnittstelle der Bibliothek: `TsbSQLite`, `TsbStatement`, `TsbCursor`. Jede Funktion mit BASIC- und C-Namen. Dazu Fehlercodes und Speicherregeln für C. |
 | [c-api.md](c-api.md) | Die 75 Funktionen `sqlite3_*`, mit denen ein C-Programm die Bibliothek wie `libsqlite3` benutzt. |
-| [adapter.md](adapter.md) | Der BASIC-Projektconnector (`Adapter/`): `SQLiteDatabase`, `TsbRowSet`, `TsbPreparedStatement`, `TsbDatabaseSupport`. Er ersetzt die eingebaute `SQLiteDatabase`. |
+| [adapter.md](adapter.md) | Der BASIC-Projektconnector (`Adapter/`): `SQLiteDatabase`, `TsbRowSet`, `TsbPreparedStatement`, `TsbDatabaseSupport`, `SQLiteBlob`. Er ersetzt die frühere eingebaute `SQLiteDatabase`. |
 | [sql.md](sql.md) | Unterstützte SQL-Anweisungen, Funktionen, PRAGMAs und Grenzwerte. |
 | [verschluesselung.md](verschluesselung.md) | Das Format der Verschlüsselung, ihre Benutzung und ihre Sicherheitseigenschaften. |
 | [anomalien.md](anomalien.md) | Alle bekannten Abweichungen vom Original, Grenzen und offenen Fehler, mit Risiko und Roadmap-Nummer. |
@@ -74,10 +77,10 @@ mit einer eigenen Projektdatei gehören nicht dazu: `Adapter/` und die Tests unt
 1. Den Ordner `coderelease/tsbDBsqlite/` in den Projektordner kopieren. Mehr ist nicht nötig
    (Einzelheiten: [coderelease.md](coderelease.md)).
 
-   Alternativ mit der DLL: `build/<Ziel>/tsbDBsqliteLibrary.tsbnb` und die vier Dateien aus
+   Alternativ mit der DLL: `build/<Ziel>/tsbDBsqliteLibrary.tsbnb` und die fünf Dateien aus
    `Adapter/` (ohne `Test/`) ins Projekt kopieren und die Bibliothek in den Ordner `Libs` neben
    dem fertigen Programm legen.
-2. Statt `SQLiteDatabase` die Klasse `SQLiteDatabase` verwenden:
+2. Die Klasse `SQLiteDatabase` verwenden:
 
 ```basic
 Dim db As New SQLiteDatabase

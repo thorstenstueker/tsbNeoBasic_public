@@ -20,7 +20,7 @@ nachlesen und prüfen.
 | Server | **PostgreSQL 15 oder neuer** (alle derzeit gepflegten Versionen). Getestet mit 15.20 und 18.3, alles bestanden; 16 und 17 nicht eigens geprüft |
 | Datenbank | **Kodierung `UTF8`**. Prüfen: `SELECT datname, pg_encoding_to_char(encoding) FROM pg_database;` (siehe [werte.md](werte.md#kodierung-der-verbindung)) |
 | Anmeldung | `scram-sha-256` empfohlen, mit TLS über eine `hostssl`-Zeile (siehe [sicherheit.md](sicherheit.md)) |
-| tsbNeoBasic | 0.43.0 |
+| tsbNeoBasic | 27.0.0 oder neuer |
 
 ## Die Dokumente
 
@@ -89,7 +89,7 @@ Vollständig: [anomalien.md](anomalien.md).
 
 | Test | Ergebnis |
 |---|---|
-| Teil A: dieselben Schritte mit `PostgreSQLDatabase` und `PostgreSQLDatabase` | 60 Zeilen, 0 Unterschiede |
+| Teil A: dieselben Schritte mit der früheren eingebauten Klasse (0.43.0) und dem Connector | 60 Zeilen, 0 Unterschiede |
 | Teil B: Prüfungen mit erwarteten Werten | 120 Prüfungen, 0 Fehler (PostgreSQL 15.20 und 18.3) |
 | Übersetzen in Konsolen-, Desktop-, Web- und Bibliotheksprojekt | ohne Fehler und ohne Warnung |
 | Geschwindigkeit (Linux x64, Server auf demselben Rechner) | 200 000 Zeilen mit 3 Spalten in ca. 0,25 s; 1000 kleine Abfragen in ca. 0,05 s |

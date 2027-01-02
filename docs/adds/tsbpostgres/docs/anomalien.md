@@ -1,7 +1,7 @@
 # Anomalien: Abweichungen, Grenzen, bekannte Fehler
 
-Stand 2026-12-11. Hier steht alles, worin sich `PostgreSQLDatabase` von der eingebauten
-`PostgreSQLDatabase` unterscheidet, was der Connector nicht kann und welche Fehler bekannt sind.
+Stand 2026-12-11. Hier steht alles, worin sich `PostgreSQLDatabase` von der früheren eingebauten Klasse
+gleichen Namens (tsbNeoBasic bis 0.43.0) unterscheidet, was der Connector nicht kann und welche Fehler bekannt sind.
 Die Nummern verweisen auf `ROADMAP.md`; Risiko als Wahrscheinlichkeit × Auswirkung.
 
 **Grundsatz:** Was fehlt, meldet einen Fehler. Falsche Daten entstehen nicht, und nichts geht still
@@ -27,7 +27,7 @@ Leerzeichen im Namen.
 | `timestamptz` | ohne Bruchteil, ohne Zone | mit Bruchteil, ohne Zone | |
 | `money` | `12.34` | wie der Server, z. B. `$12.34` | |
 | Wartet auf den Server | andere Threads laufen weiter | ebenso (Warten mit `SleepCurrentThread`) | |
-| Unix-Domain-Socket (`Host` = Pfad) | – (ungeprüft) | nicht möglich | nur `TCPSocket` |
+| Unix-Domain-Socket (`Host` = Pfad) | – (ungeprüft) | nicht möglich | nur TCP (`SSLSocket`) |
 | Zusätzlich | – | `SQLState`, `ErrorDetail`, `ErrorHint`, `Notify(name, text)`, `ServerVersion`, `TransactionStatus`, `IsConnected`, `Connection`, `ColumnTypeOid`, `Rows` | |
 
 Gleich (in Teil A des Tests geprüft): Typen und Werte aller anderen Spalten, Parameter ohne Typ,
@@ -46,7 +46,7 @@ Gleich (in Teil A des Tests geprüft): Typen und Werte aller anderen Spalten, Pa
 | 6 | Kein `COPY FROM STDIN` (Fehler), `COPY TO STDOUT` verwirft; kein Kerberos/GSSAPI/SSPI, kein Zertifikat-Login, keine Replikation | niedrig × gering |
 | 7 | `SaveRow`/`RemoveRow` suchen ohne Index | niedrig × gering |
 | 8 | Eine Verbindung nur von einem Thread zugleich | niedrig × mittel |
-| – | `For Each` direkt über ein Ergebnis geht nicht (Framework); `rs.Rows` benutzen | – |
+| – | ~~`For Each` direkt über ein Ergebnis geht nicht~~ – geht ab tsbNeoBasic 27.0.0; mit 0.43.0 `rs.Rows` benutzen | – |
 | – | `SaveRow`/`RemoveRow` nur bei Abfragen auf eine Tabelle mit echten Spalten | – |
 | – | `AddRow` mit `schema.tabelle` nimmt den Punkt als Teil des Namens | – |
 | 9 | Gleiche Werte in mehreren Zeilen: `SaveRow`/`RemoveRow` treffen die erste mit diesen Werten, nicht unbedingt die gelesene (die Daten sind gleich, aber andere Spalten, die nicht gelesen wurden, können sich unterscheiden). Abhilfe: den Primärschlüssel mit lesen | niedrig × mittel |

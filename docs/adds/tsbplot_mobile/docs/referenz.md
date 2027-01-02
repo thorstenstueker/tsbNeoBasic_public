@@ -1,6 +1,6 @@
 # tsbPlot – Referenz
 
-Stand 1.0.0 · tsbNeoBasic 27.0.0 oder neuer
+Stand 27.0.0 · tsbNeoBasic 27.0.0 oder neuer
 
 * [Begriffe](#begriffe)
 * [Die Modi im Detail](#die-modi-im-detail)

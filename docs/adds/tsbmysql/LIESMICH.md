@@ -1,6 +1,6 @@
 # tsbmysql – MySQL/MariaDB für tsbNeoBasic (Prelude-Erweiterung)
 
-Version 27.0.0 (seit 2026-12-30, vorher 1.0.1) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; MySQL 8.0+ oder MariaDB 10.6+ ·
+Version 27.0.1 (seit 2027-01-01, vorher 27.0.0) · Voraussetzung: tsbNeoBasic 27.0.0 oder neuer; MySQL 8.0+ oder MariaDB 10.6+ ·
 Projektarten: Konsole, Desktop, Web, Bibliothek
 
 Klassen `MySQLCommunityServer` und `MySQLPreparedStatement`, die tsbNeoBasic seit 27.0.0 nicht mehr

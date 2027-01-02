@@ -1,6 +1,6 @@
 # tsbMySQL – MySQL und MariaDB in tsbNeoBasic-Programmen
 
-Version 27.0.0 (seit 2026-12-30, vorher 1.0.1; 2026-12-12)
+Version 27.0.1 (2027-01-01, vorher 27.0.0)
 
 Voraussetzungen:
 
@@ -21,7 +21,7 @@ Die acht `.tsbnb`-Dateien in das Projekt legen. Sie können auch zusammen in ein
 liegen. Es gibt zwei Wege:
 
 - die Dateien aus diesem Ordner kopieren, oder
-- `tsbMySQL-27.0.0.zip` im Projektordner entpacken. Das ergibt den Unterordner `tsbMySQL/`.
+- `tsbMySQL-27.0.1.zip` im Projektordner entpacken. Das ergibt den Unterordner `tsbMySQL/`.
 
 | Datei | Inhalt |
 |---|---|

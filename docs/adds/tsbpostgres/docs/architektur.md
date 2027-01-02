@@ -15,7 +15,7 @@ PostgreSQLDatabase ──► TsbPgRowSet, TsbPgPreparedStatement, TsbPgLargeObje
 TsbPgConnection           Protokoll 3.0: Nachrichten bauen und lesen, Anmeldung (TsbPgScram)
   │  Werte ← TsbPgSupport.ValueOf
   ▼
-TsbPgSocket (TCPSocket)   Bytes
+TsbPgSocket (SSLSocket)   Bytes
 ```
 
 - `PostgreSQLDatabase` kennt die Database-API und die Fehlerangaben. Sie entscheidet, welches
@@ -26,7 +26,7 @@ TsbPgSocket (TCPSocket)   Bytes
 
 ## Verbindungsaufbau
 
-1. `TCPSocket.Connect(host, port)`, dann warten, bis `IsConnected` (höchstens `Timeout`).
+1. `SSLSocket.Connect(host, port)`, dann warten, bis `IsConnected` (höchstens `Timeout`).
 2. **StartupMessage**: Protokoll 3.0 (196608), `user`, `database`, `application_name`,
    `client_encoding=UTF8`, `DateStyle=ISO, MDY`.
 3. **Anmeldung** (`Authenticate`): Nachrichten `R` mit Code 0 (OK), 3 (Klartext), 5 (MD5 mit

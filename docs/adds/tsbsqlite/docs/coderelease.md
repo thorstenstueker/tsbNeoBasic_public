@@ -133,7 +133,7 @@ Die vollständigen Tests mit dem Code-Release: `tests/run.sh source` (siehe
 | | Code-Release | DLL |
 |---|---|---|
 | Ausliefern | nur das Programm | Programm + `.so`/`.dll`/`.dylib` passend zum Ziel |
-| Ins Projekt | Ordner `tsbDBsqlite/` | Modul `tsbDBsqliteLibrary.tsbnb` + 4 Adapter-Dateien |
+| Ins Projekt | Ordner `tsbDBsqlite/` | Modul `tsbDBsqliteLibrary.tsbnb` + 5 Adapter-Dateien |
 | Text mit NUL-Bytes oder ungültigem UTF-8 | kommt unverändert an | abgeschnitten am NUL bzw. U+FFFD (Punkt 68) |
 | Fehler | Rückgabewerte, `ErrorCode`/`ErrorMessage`, im Adapter `DatabaseException` | ebenso |
 | C-Schnittstelle `sqlite3_*` | nicht enthalten | enthalten |

@@ -18,11 +18,11 @@ Die Verbindung zu einer Datenbank.
 | Name | Wert | Bedeutung |
 |---|---|---|
 | `SSLDisable` | 0 | ohne TLS |
-| `SSLPrefer` | 1 | ohne TLS (der Connector kann keines) |
+| `SSLPrefer` | 1 | TLS, wenn der Server es anbietet (Zertifikat nicht geprüft), sonst ohne |
 | `SSLAllow` | 2 | ohne TLS |
-| `SSLRequire` | 3 | `Connect` scheitert |
-| `SSLVerifyCA` | 4 | `Connect` scheitert |
-| `SSLVerifyFull` | 5 | `Connect` scheitert |
+| `SSLRequire` | 3 | TLS oder keine Verbindung; Zertifikat nur mit `SSLAuthority` geprüft |
+| `SSLVerifyCA` | 4 | TLS; Zertifikat und Hostname geprüft |
+| `SSLVerifyFull` | 5 | TLS; Zertifikat und Hostname geprüft |
 | `InvRead` | `&h40000` | Large Object zum Lesen öffnen |
 | `InvWrite` | `&h20000` | Large Object zum Schreiben öffnen |
 
@@ -48,8 +48,10 @@ Behandelt wird es in einer Unterklasse (`Handles Sub ReceivedNotification(…)`)
 | `Password` | String | Passwort |
 | `AppName` | String | `application_name` beim Server |
 | `Timeout` | Integer | Sekunden für Verbindung und Anmeldung; 0 oder weniger = 30. Gilt **nicht** für Abfragen |
-| `SSLMode` | Integer | siehe Konstanten |
-| `SSLKey`, `SSLCertificate`, `SSLAuthority`, `SSLAuthorityDirectory` | FolderItem | ohne Wirkung (Verträglichkeit) |
+| `SSLMode` | Integer | siehe Konstanten und [sicherheit.md](sicherheit.md#tls) |
+| `SSLAuthority` | FolderItem | Stammzertifikate (PEM), gegen die das Zertifikat des Servers geprüft wird; `Nil` = die des Systems |
+| `SSLKey`, `SSLCertificate` | FolderItem | Client-Zertifikate gibt es nicht: gesetzt scheitert `Connect`, sobald `SSLMode` TLS verlangt oder bevorzugt |
+| `SSLAuthorityDirectory` | FolderItem | ohne Wirkung (Verträglichkeit) |
 | `SSLCipher` | String | ohne Wirkung |
 | `MultiThreaded` | Boolean | ohne Wirkung |
 | `Error` | Boolean | (von `Database`) True nach einem Fehler, False nach jedem Erfolg |
@@ -286,7 +288,7 @@ Das Protokoll einer Verbindung. Programme erreichen sie über `db.Connection`.
 | `TsbPgResult` | `Names()`, `Oids()`, `Values()` (Zeilen hintereinander), `RowCount`, `CommandTag`, `Parsed`, `ColumnCount()` |
 | `TsbPgParams` | `Texts()`, `IsNull()`, `Formats()` (0 Text, 1 binär), `Oids()`; `Add(…)`, `Count()`, `Signature()` |
 | `TsbPgScram` | `ClientFirst()`, `ClientFinal(serverFirst, password)`, `VerifyFinal(serverFinal)`, `Verified` |
-| `TsbPgSocket` | `TCPSocket` mit `Failed` und `ErrorText` aus dem Ereignis `Error` |
+| `TsbPgSocket` | `SSLSocket` mit `Failed` und `ErrorText` aus dem Ereignis `Error` |
 | `TsbPgSupport` | Modul: `ValueOf`, `AddParam`, `DoubleText`, `DoubleOf`, `ParseInt64`, `DecodeBytea`, `WithoutOffset`, `TextOf`, `BytesOf`, `IsUtf8`, `QuoteIdent`, `SqlName`, `IsSimpleName`, `IsQuotedName`, `IsRelationName`, `Int32BE`, `Int16BE`, `ParseInt32BE`, `CStr`, `Utf8`, `ReadCString`, `BoolText`; Konstanten `kByValue` und Typ-OIDs `kOid…` |
 
 Nützlich für Programme aus `TsbPgSupport`:

@@ -113,10 +113,11 @@ nur zum Ableiten benutzt.
 
 `TsbQRCode.Encode` arbeitet in den Schritten der Norm (ISO/IEC 18004:2015):
 
-1. **Version:** die kleinste von 1–40, deren Datenkapazität (Tabelle 9) Modus (4 Bit), Länge
-   (8 Bit bis Version 9, sonst 16) und die Bytes fasst.
-2. **Daten:** Modus `0100` (Byte), Länge, Bytes, bis zu 4 Null-Bits als Ende, auf ganze Bytes
-   aufgefüllt, dann abwechselnd `0xEC` und `0x11` bis zur Kapazität.
+1. **Modus und Version:** Ziffern, alphanumerisch oder Byte für den ganzen Text (ein `otpauth`-Link
+   braucht immer Byte, weil er Kleinbuchstaben enthält); dazu die kleinste Version von 1–40, deren
+   Datenkapazität (Tabelle 9) Modus (4 Bit), Länge (Byte: 8 Bit bis Version 9, sonst 16) und Daten fasst.
+2. **Daten:** Modus (Byte: `0100`), Länge, Daten (Ziffern in Dreiergruppen zu 10 Bit, Zeichenpaare zu
+   11 Bit, Bytes zu 8 Bit), bis zu 4 Null-Bits als Ende, auf ganze Bytes aufgefüllt, dann abwechselnd `0xEC` und `0x11` bis zur Kapazität.
 3. **Fehlerkorrektur:** Aufteilen in Blöcke (kurze und um ein Byte längere), je Block
    Reed-Solomon über GF(2⁸) mit dem Polynom x⁸+x⁴+x³+x²+1 (0x11D), Generator mit den Nullstellen
    α⁰ … α^(n−1); dann Bytes der Blöcke verschränkt, erst die Daten, dann die Korrektur.

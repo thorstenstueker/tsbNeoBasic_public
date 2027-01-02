@@ -33,9 +33,7 @@ weitere Datei.
 ## Umstellen
 
 ```basic
-' vorher
-Dim db As New PostgreSQLDatabase
-' nachher
+' bis 1.0.x hieß die Klasse TsbPostgreSQLDatabase; Code für PostgreSQLDatabase bleibt, wie er ist
 Dim db As New PostgreSQLDatabase
 
 db.Host = "server"            ' "" = localhost

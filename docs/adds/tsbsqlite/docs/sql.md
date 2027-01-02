@@ -1,6 +1,6 @@
 # SQL-Sprache
 
-Die Bibliothek folgt dem Quellbaum von SQLite 3.56.0. Sie wird mit 1547 Fällen (`tests/SqlTest/cases.sql`)
+Die Bibliothek folgt dem Quellbaum von SQLite 3.56.0. Sie wird mit 1557 Fällen (`tests/SqlTest/cases.sql`)
 gegen das installierte Original 3.54.1 verglichen: dieselben Zeilen, dieselben Fehlercodes,
 dieselben Meldungen. Wo sich 3.54 und 3.56 unterscheiden, gilt 3.56 (Punkt 32).
 

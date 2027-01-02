@@ -75,7 +75,6 @@ Das Skript
 |---|---|---|
 | 2026-12-13 | Linux x64, tsbNeoBasic 27.0.0 (built 2026-12-12) | 362 Prüfungen, 0 Fehler; 3000 Codes gleich der Referenz; 130 QR-Codes vom unabhängigen Decoder gelesen; Konsole, Desktop, Web, Beispiel ohne Fehler und Warnung |
 | 2026-12-13 | Windows x64 unter Wine | 362 Prüfungen, 0 Fehler; 500 Codes gleich der Referenz; QR-Code (PNG aus dem Windows-Programm) gelesen |
-
 | 2026-12-13 | Telefon, Google Authenticator | QR-Code (Version 9-M, vom Bildschirm) gescannt, Eintrag „tsbGoogleAuth Test“ angelegt, Code der App gleich dem Code des Moduls im aktuellen Zeitschritt |
 
 Nicht ausgeführt: macOS, ARM, echtes Windows. **Noch ausstehend:** Scan mit weiteren Apps

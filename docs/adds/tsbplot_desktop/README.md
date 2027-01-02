@@ -110,7 +110,7 @@ tsbneobasic run Tests/CoreTest -- /tmp/plots         # Beispielbilder aller Modi
 tsbneobasic build Examples/Desktop/01_Messung
 tsbneobasic build Examples/Web/01_Messung
 tsbneobasic build Examples/Mobile/01_Messung --target android
-tools/package.sh 1.0.0                               # dist/tsbPlot_*-1.0.0.zip + SHA256SUMS
+tools/package.sh 27.0.0                              # dist/tsbPlot_*-27.0.0.zip + SHA256SUMS
 ```
 
 Mobile-Projekte laufen nur auf Gerät, Android-Emulator oder iOS-Simulator, nicht als Desktop-Fenster.

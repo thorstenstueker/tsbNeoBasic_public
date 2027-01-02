@@ -2,7 +2,7 @@
 
 ## 1. Dateien ins Projekt nehmen
 
-Alle zehn `.tsbnb`-Dateien aus `Connector/` (im Release-Paket `tsbPostgres-1.1.0.zip` oder im
+Alle zehn `.tsbnb`-Dateien aus `Connector/` (im Release-Paket `tsbPostgres-27.0.0.zip` oder im
 Repository) in den Ordner des Programm-Projekts kopieren, oder in einen Unterordner davon.
 tsbNeoBasic nimmt jede `.tsbnb` unter dem Projektordner auf.
 
@@ -49,8 +49,8 @@ Connectors im Projekt kompiliert Code für `PostgreSQLDatabase` unverändert. We
 
 ### `For Each` über ein Ergebnis
 
-Das Framework liest bei `For Each … In rs` seine eigenen internen Zeilen, nicht die des
-Connectors. Daher eine dieser Formen:
+Ab tsbNeoBasic 27.0.0 geht `For Each row As DatabaseRow In rs` direkt. Mit 0.43.0 las das
+Framework dabei seine eigenen internen Zeilen; dort eine dieser Formen (sie gehen auch weiterhin):
 
 ```basic
 ' 1. mit dem Cursor
@@ -87,8 +87,10 @@ Next
 | `Timeout` | Sekunden für Verbindungsaufbau und Anmeldung | 30 |
 | `SSLMode` | `SSLDisable`, `SSLAllow`: ohne TLS; `SSLPrefer`: TLS wenn angeboten; `SSLRequire`: TLS; `SSLVerifyCA`/`SSLVerifyFull`: TLS mit Zertifikats- und Hostnamenprüfung (siehe [sicherheit.md](sicherheit.md)) | `SSLDisable` |
 
-Die Eigenschaften `SSLKey`, `SSLCertificate`, `SSLAuthority`, `SSLAuthorityDirectory`,
-`SSLCipher` und `MultiThreaded` gibt es, damit vorhandener Code übersetzt. Sie wirken nicht.
+Mit `SSLAuthority` (PEM-Datei) gibt das Programm die Stammzertifikate vor, gegen die das Zertifikat
+des Servers geprüft wird; ohne sie gelten die des Systems. Client-Zertifikate (`SSLKey`,
+`SSLCertificate`) gibt es nicht: gesetzt scheitert `Connect` mit TLS. `SSLAuthorityDirectory`,
+`SSLCipher` und `MultiThreaded` gibt es nur, damit vorhandener Code übersetzt; sie wirken nicht.
 
 Beim Anmelden setzt der Connector außerdem `client_encoding = UTF8` und `DateStyle = ISO, MDY`.
 Beides nicht in der Sitzung ändern (siehe [werte.md](werte.md)).
@@ -134,7 +136,7 @@ GRANT CONNECT ON DATABASE firma TO app;
 ## 5. Plattformen
 
 Der Connector wird mit dem Programm für dessen Ziel übersetzt; es gibt nichts Eigenes zu bauen.
-Er benutzt nur `TCPSocket`, `Crypto`, `MemoryBlock` und `RegEx`, die es auf allen Zielen gibt.
+Er benutzt nur `SSLSocket`, `Crypto`, `MemoryBlock` und `RegEx`, die es auf allen Zielen gibt.
 
 | Ziel | übersetzt | Test ausgeführt |
 |---|---|---|
